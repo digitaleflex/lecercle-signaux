@@ -26,7 +26,8 @@ try {
 
 /* Petit serveur local : la page est testée comme chez un hébergeur
    (les polices préchargées, par exemple, ne se chargent pas en file://). */
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+// SITE_ROOT=public npm test : teste l'export publié par Vercel au lieu du dépôt
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", process.env.SITE_ROOT || "");
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",

@@ -137,10 +137,11 @@ Le site est déployé sur **Vercel**, branché sur le dépôt GitHub :
 - **Production** : chaque envoi sur `main` met le site à jour automatiquement.
 - **Prévisualisation** : chaque autre branche reçoit sa propre adresse de test (visible dans Vercel et sur GitHub). On regarde la nouveauté avant de la fusionner dans `main`.
 - **Réglages** (`vercel.json`) :
-  - Vercel lance `npm run build` à chaque déploiement, donc `assets/dist/` est toujours à jour.
-  - `assets/dist/` et `assets/fonts/` sont gardés un an en cache par les navigateurs : ils sont versionnés, une mise à jour change leur adresse.
-  - Quelques en-têtes de sécurité sont ajoutés.
-- **Non publiés** (`.vercelignore`) : la charte graphique (`docs/`) et les README, qui restent consultables sur GitHub.
+  - à chaque déploiement, Vercel lance `node scripts/build.mjs --public`. Le build reconstruit `assets/dist/`, puis copie dans `public/` uniquement ce que le visiteur doit recevoir : `index.html`, `config.js`, `pages/` et `assets/`, sans les README ;
+  - `src/`, `scripts/` et la charte (`docs/`) ne sont donc jamais publiés ;
+  - `assets/dist/` et `assets/fonts/` sont gardés un an en cache par les navigateurs : ils sont versionnés, une mise à jour change leur adresse ;
+  - quelques en-têtes de sécurité sont ajoutés.
+- **Vérifier l'export en local** : `npm run export`, puis `SITE_ROOT=public npm test`.
 - **Dans Vercel**, lors de l'import du projet : laisser « Framework Preset » sur « Other ». Ne rien changer d'autre, `vercel.json` s'en charge.
 - **Domaine** : une fois le domaine branché dans Vercel, mettre son adresse complète dans `og:image` (issue #13).
 - **Systeme.io** : à garder pour le paiement ou l'e-mailing, la page elle-même restant sur Vercel.
