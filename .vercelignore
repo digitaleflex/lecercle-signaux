@@ -1,0 +1,7 @@
+# Fichiers de travail : ils restent sur GitHub mais ne sont pas publiés sur le site.
+# (src/ et scripts/ restent nécessaires : Vercel lance « npm run build ».)
+docs/
+.github/
+README.md
+assets/img/README.md
+assets/fonts/README.md

@@ -132,8 +132,18 @@ Vérifie que `assets/dist/` est à jour, puis ouvre la page dans Chromium : aucu
 
 ## Mise en ligne
 
-- **Netlify, Vercel ou GitHub Pages** : publier le dossier tel quel, aucune configuration n'est nécessaire (`assets/dist/` est déjà construit et versionné).
-- **Systeme.io** : possible, mais plus délicat. Le bloc « Code HTML » ne reçoit que le contenu de `<body>` : les fichiers CSS, JS et les images doivent alors être hébergés ailleurs (Netlify, GitHub Pages) et appelés par leur adresse complète (`https://…/assets/dist/app.css`, `https://…/assets/dist/app.js`, `https://…/config.js`). Le plus simple reste d'héberger la page entière sur Netlify ou GitHub Pages et de garder Systeme.io pour le paiement ou l'e-mailing.
+Le site est déployé sur **Vercel**, branché sur le dépôt GitHub :
+
+- **Production** : chaque envoi sur `main` met le site à jour automatiquement.
+- **Prévisualisation** : chaque autre branche reçoit sa propre adresse de test (visible dans Vercel et sur GitHub). On regarde la nouveauté avant de la fusionner dans `main`.
+- **Réglages** (`vercel.json`) :
+  - Vercel lance `npm run build` à chaque déploiement, donc `assets/dist/` est toujours à jour.
+  - `assets/dist/` et `assets/fonts/` sont gardés un an en cache par les navigateurs : ils sont versionnés, une mise à jour change leur adresse.
+  - Quelques en-têtes de sécurité sont ajoutés.
+- **Non publiés** (`.vercelignore`) : la charte graphique (`docs/`) et les README, qui restent consultables sur GitHub.
+- **Dans Vercel**, lors de l'import du projet : laisser « Framework Preset » sur « Other ». Ne rien changer d'autre, `vercel.json` s'en charge.
+- **Domaine** : une fois le domaine branché dans Vercel, mettre son adresse complète dans `og:image` (issue #13).
+- **Systeme.io** : à garder pour le paiement ou l'e-mailing, la page elle-même restant sur Vercel.
 
 ## Avant de publier : éléments à compléter
 
@@ -147,7 +157,7 @@ Les emplacements à remplir sont des cadres en pointillés marqués **[NEED]** d
 - [ ] La réponse FAQ « Je suis déjà inscrit chez un autre trader »
 - [ ] Le lien du bon de commande (`checkoutUrl`) et la plateforme de paiement Mobile Money
 - [ ] Le vrai compteur des 27 places et la règle après la 27e inscription
-- [ ] Les pages légales (`pages/`) : modèles prêts, à compléter (passages surlignés) et à faire valider par un juriste, puis retirer la ligne `noindex` et l'encadré « Modèle »
+- [ ] Les pages légales (`pages/`) : hébergeur Vercel renseigné, reste à compléter (passages surlignés) et à faire valider par un juriste, puis retirer la ligne `noindex` et l'encadré « Modèle »
 - [ ] La validation de l'avertissement sur les risques du trading (pied de page)
 - [x] L'image de partage `assets/img/partage.jpg` (générée aux couleurs de la marque)
 - [ ] L'adresse complète de `partage.jpg` dans `og:image`, une fois le domaine choisi
