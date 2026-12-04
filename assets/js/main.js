@@ -3,10 +3,11 @@
    1. Vidéo VSL à partir du lien YouTube ou Vimeo
    2. Images : chargées automatiquement depuis assets/img/
    3. Lien du bon de commande sur tous les boutons d'achat
-   4. Compteur des places restantes
+   4. Les 27 places (grille et compteur)
    5. Barre d'achat collante sur mobile
    6. Calculateur de mise
    7. Bouton WhatsApp
+   8. Cases « c'est pour toi si »
    ============================================================ */
 
 (function () {
@@ -102,13 +103,27 @@
     });
   }
 
-  /* 4. Compteur des places -------------------------------------- */
+  /* 4. Les 27 places : une case par place, pleine si elle est prise ---
+     Sans placesRestantes, toutes les cases restent vides et aucun chiffre
+     n'est affiché : on ne montre jamais une rareté inventée. */
   function setCounter() {
-    var counter = document.getElementById("counter");
-    var left = config.placesRestantes;
     var total = config.placesTotal || 27;
-    if (!counter || typeof left !== "number") return;
+    var left = config.placesRestantes;
+    var known = typeof left === "number";
+    var seats = document.getElementById("seats");
+    var counter = document.getElementById("counter");
 
+    if (seats) {
+      var taken = known ? Math.max(0, Math.min(total, total - left)) : 0;
+      for (var i = 0; i < total; i++) {
+        var li = document.createElement("li");
+        if (i < taken) li.className = "is-taken";
+        li.style.animationDelay = i * 30 + "ms"; // les cases se posent une à une
+        seats.appendChild(li);
+      }
+    }
+
+    if (!counter || !known) return;
     counter.textContent =
       left > 0
         ? "Plus que " + left + " place" + (left > 1 ? "s" : "") + " sur " + total
@@ -167,6 +182,23 @@
     button.hidden = false;
   }
 
+  /* 8. « C'est pour toi si » : le visiteur coche ce qui lui ressemble */
+  function setSelfCheck() {
+    var boxes = document.querySelectorAll(".who input");
+    var result = document.getElementById("who-result");
+    if (!boxes.length || !result) return;
+
+    function update() {
+      var n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      result.hidden = n === 0;
+      result.textContent = n + " case" + (n > 1 ? "s" : "") + " sur " + boxes.length +
+        " · Le Cercle a été pensé pour toi.";
+    }
+
+    boxes.forEach(function (b) { b.addEventListener("change", update); });
+  }
+
   setVideo();
   setImages();
   setCheckoutLinks();
@@ -174,4 +206,5 @@
   setStickyBar();
   setCalculator();
   setWhatsApp();
+  setSelfCheck();
 })();

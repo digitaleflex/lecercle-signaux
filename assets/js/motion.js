@@ -2,7 +2,7 @@
    MOTION · animations au défilement et fenêtre « avant de partir »
    1. Apparition des blocs au défilement
    2. Chiffres qui défilent
-   3. Barre de progression, lueur du hero, léger relief du téléphone
+   3. Barre de progression, léger relief du téléphone
    4. Fenêtre « avant de partir »
    Les animations ne tournent que si <html> porte la classe « motion »
    (posée dans le <head>, absente si le téléphone demande moins d'animations).
@@ -27,13 +27,13 @@
 
   /* 1. Apparition au défilement --------------------------------- */
   var REVEAL = [
-    "section h2", ".sub", ".quote-bubble", ".phone", ".imagine-title",
-    ".who", ".prob-box", ".card", ".big-statement", ".step", ".calc",
-    ".offer-head", ".item", ".next-steps li", ".price-box", ".acc",
-    ".compare", ".result", ".guarantee", ".timeline", ".mentor .ph",
-    ".testi-grid > *", ".faq details", ".scarcity", ".final-offer", ".question",
-    ".cta"
-  ].join(",");
+    ".head", "section h2", ".pull", ".phone", ".day li", ".who label",
+    ".needs", ".ledger li", ".say", ".quote", ".until", ".debt", ".shift",
+    ".steps li", ".signature", ".calc", ".offer__item", ".receipt",
+    ".acc li", ".compare", ".equation p", ".stamp", ".timeline li",
+    ".facts div", ".testi > *", ".faq details", ".scarcity", ".final",
+    ".choice p", ".cta"
+].join(",");
 
   function setReveal() {
     var els = document.querySelectorAll(REVEAL);
@@ -46,8 +46,9 @@
     }, { rootMargin: "0px 0px -8% 0px" });
 
     els.forEach(function (el) {
+      if (el.closest("dialog")) return; // la fenêtre de sortie a sa propre animation
       if (el.closest(".hero") || el.closest(".reveal")) {
-        if (!el.matches(".phone, .timeline, .price-box")) return;
+        if (!el.matches(".phone, .receipt, .stamp, .scarcity")) return;
       }
       // Décalage en cascade entre éléments voisins (cartes, FAQ…)
       var i = 0, prev = el.previousElementSibling;
@@ -94,7 +95,7 @@
     observer.observe(list);
   }
 
-  /* 3. Barre de progression, lueur, relief ------------------------ */
+  /* 3. Barre de progression, relief ------------------------------ */
   function setScrollEffects() {
     var bar = document.createElement("div");
     bar.className = "progress";
@@ -124,18 +125,6 @@
       }
     }, { passive: true });
     update();
-
-    var hero = document.querySelector(".hero");
-    if (!hero) return;
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      hero.style.setProperty("--my", (e.clientY - r.top) + "px");
-      hero.style.setProperty("--glow", "1");
-    });
-    hero.addEventListener("pointerleave", function () {
-      hero.style.setProperty("--glow", "0");
-    });
   }
 
   /* 4. Fenêtre « avant de partir » ---------------------------------

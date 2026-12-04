@@ -19,11 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
-<link rel="stylesheet" href="assets/css/conversion.css">
 <link rel="stylesheet" href="assets/css/motion.css">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
@@ -57,52 +56,69 @@
 
 <main>
 
-<!-- Bandeau d'annonce : rappelle dès l'arrivée la rareté des 27 places -->
-<div class="announce">Les 7 accélérateurs sont offerts aux <span class="nowrap">27 premiers inscrits</span></div>
+<!-- Bandeau : la rareté est visible dès la première seconde -->
+<p class="announce">Les 7 accélérateurs sont offerts aux <span class="nowrap">27 premiers inscrits</span></p>
 
 <!-- S1 · HERO -->
-<header class="hero">
+<header class="hero dark">
   <div class="wrap">
-    <img class="hero__logo" src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="190" height="52">
-    <p class="eyebrow">Signaux Forex et indices, vérifiés par IA</p>
-    <h1>Le Cercle <span class="nowrap accent">Signaux X</span></h1>
-    <p class="lead">Le cercle qui te permet, partout en Afrique francophone, d'aller chercher un revenu en plus en copiant chaque jour les trades d'une équipe de traders, vérifiés un par un par une IA.</p>
-    <p class="hero__desc">Avec ton téléphone, sans ordinateur, sans avoir jamais tradé, et une seule envie : arrêter de tourner en rond.</p>
-
-    <div class="video-box">
-      <div class="video-box__label"><span>Regarde la vidéo ci-dessous</span><span class="video-box__sound">Active le son</span></div>
-      <!-- La vidéo se règle dans assets/js/config.js (vslUrl) -->
-      <div class="video" id="vsl">
-        <div class="video__play" aria-hidden="true"></div>
-      </div>
+    <div class="hero__bar">
+      <img src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="170" height="46">
+      <span class="label">Forex · Indices synthétiques</span>
     </div>
 
-    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
-    <div class="trust"><span>Accès immédiat</span><span>Garantie 14 jours</span><span>7 accélérateurs aux 27 premiers</span></div>
+    <h1>Copie les trades d'une équipe pro <em>depuis ton téléphone.</em></h1>
+
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="lead">Chaque jour, une équipe de traders prépare les trades. Une IA les vérifie un par un. <strong>Toi, tu copies en 10 minutes</strong>, partout en Afrique francophone.</p>
+        <p class="muted">Sans ordinateur, sans avoir jamais tradé, et avec une seule envie : arrêter de tourner en rond.</p>
+        <div class="cta">
+          <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+          <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
+        </div>
+      </div>
+
+      <div class="hero__video">
+        <p class="label hero__video-label"><span>▶ Regarde d'abord la vidéo</span><span class="hero__sound">Active le son</span></p>
+        <!-- La vidéo se règle dans assets/js/config.js (vslUrl) -->
+        <div class="video" id="vsl">
+          <div class="video__play" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- Bande de preuves : chiffres repris de la section « Emerson, ton mentor » (à confirmer, issue #11) -->
+<!-- Bandeau défilant : les 5 promesses vérifiables, répétées -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Trades vérifiés par IA</span><span>Note vocale sur chaque signal</span><span>Live chaque semaine</span><span>Registre de tous les trades</span><span>Garantie 14 jours</span>
+    <span>Trades vérifiés par IA</span><span>Note vocale sur chaque signal</span><span>Live chaque semaine</span><span>Registre de tous les trades</span><span>Garantie 14 jours</span>
+  </div>
+</div>
+
+<!-- Chiffres : repris de la section « Emerson, ton mentor » (à confirmer, issue #11) -->
 <div class="proof">
   <ul class="wrap proof__list">
-    <li><b>1 000+</b><span>élèves formés</span></li>
-    <li><b>7 ans</b><span>de la même méthode</span></li>
-    <li><b>10+</b><span>traders dans l'équipe</span></li>
-    <li><b>14 jours</b><span>pour essayer, sans risque</span></li>
+    <li><b>1 000+</b><span class="label">élèves formés</span></li>
+    <li><b>7 ans</b><span class="label">de la même méthode</span></li>
+    <li><b>10+</b><span class="label">traders dans l'équipe</span></li>
+    <li><b>14 jours</b><span class="label">pour essayer</span></li>
   </ul>
 </div>
 
-<!-- S2 + S3 · RECADRAGE + IMAGINE -->
-<section>
-  <div class="wrap two">
-    <div>
-      <!-- Le téléphone ci-dessous est dessiné en HTML. Il est remplacé automatiquement
-           par assets/img/mockups/telephone-signal.(webp|jpg|png) si ce fichier existe. -->
+<!-- S2 + S3 · RECADRAGE + IMAGINE : une journée minutée, pour se projeter -->
+<section class="imagine">
+  <div class="wrap split">
+    <div class="imagine__visual">
+      <!-- Téléphone dessiné en HTML, remplacé automatiquement par
+           assets/img/mockups/telephone-signal.(webp|jpg|png) si ce fichier existe -->
       <div class="slot" data-img="assets/img/mockups/telephone-signal" data-alt="Téléphone avec une alerte de signal du Cercle Signaux X">
         <div class="phone" role="img" aria-label="Exemple d'alerte de signal reçue sur le téléphone : paire EUR/USD, achat, avec le prix d'entrée, le stop, l'objectif, la vérification par Signaux X AI et la note vocale d'Emerson">
           <div class="phone__screen" aria-hidden="true">
             <div class="phone__notch"></div>
-            <div class="phone__app"><img src="assets/brand/favicon.svg" alt="">Cercle Signaux X<small>Exemple</small></div>
+            <div class="phone__app"><img src="assets/brand/favicon.svg" alt="">Cercle Signaux X<small>EXEMPLE</small></div>
             <div class="signal-card">
               <div class="signal-card__head"><span class="signal-card__pair">EUR/USD</span><span class="signal-card__side">ACHAT</span></div>
               <dl>
@@ -117,56 +133,74 @@
           </div>
         </div>
       </div>
-      <div class="quote-bubble quote-bubble--overlap">
-        Ce n'est pas de la loterie.<br>C'est un <strong>système</strong>.<br><br>Et ce système tient maintenant dans ton téléphone, avec le <strong>Cercle Signaux X</strong>.
-      </div>
+      <p class="pull">Ce n'est pas de la loterie. <em>C'est un système.</em> Et ce système tient maintenant dans ton téléphone.</p>
     </div>
+
     <div>
-      <h3 class="imagine-title">Imagine ceci dans 14 jours :</h3>
-      <p class="muted">sans graphiques à déchiffrer, sans nuits blanches, sans être seul</p>
-      <ul class="checks checks--spaced">
-        <li>Ton téléphone sonne. Tu sais que c'est un trade, déjà vérifié.</li>
-        <li>Tu copies, tu colles, en 10 minutes, même à la pause.</li>
-        <li>Tu sais exactement combien mettre sur chaque trade.</li>
-        <li>Tu comprends pourquoi on entre, grâce à la note vocale d'Emerson.</li>
-        <li>Tu as un groupe et des coachs qui répondent à tes questions chaque semaine.</li>
-        <li>Et quand on te dit « encore ton trading ? », tu n'as plus besoin de te cacher.</li>
-      </ul>
+      <p class="head"><span>§ 01</span><span>Dans 14 jours</span></p>
+      <h2>Imagine ceci <em>dans 14 jours</em></h2>
+      <p class="muted">Sans graphiques à déchiffrer, sans nuits blanches, sans être seul.</p>
+      <ol class="day">
+        <li><time>07:42</time><p>Ton téléphone sonne. Tu sais que c'est un trade, <strong>déjà vérifié</strong>.</p></li>
+        <li><time>07:43</time><p>Tu sais exactement <strong>combien mettre</strong> sur ce trade.</p></li>
+        <li><time>12:30</time><p>À la pause, tu copies, tu colles. <strong>10 minutes</strong>, c'est fait.</p></li>
+        <li><time>12:31</time><p>La note vocale d'Emerson t'explique <strong>pourquoi on entre</strong>.</p></li>
+        <li><time>Live</time><p>Chaque semaine, un coach répond à <strong>tes</strong> questions, dans le groupe.</p></li>
+        <li><time>Le soir</time><p>Quand on te dit « encore ton trading ? », <strong>tu n'as plus besoin de te cacher</strong>.</p></li>
+      </ol>
+      <div class="cta">
+        <a class="btn js-cta" href="#offre"><span class="btn__text">Je veux copier mon premier trade</span><span class="btn__go" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
-  <div class="cta"><a class="btn js-cta" href="#offre">Je veux copier mon premier trade</a></div>
 </section>
 
-<!-- S4 · À QUI S'ADRESSE LE CERCLE -->
+<!-- S4 · À QUI S'ADRESSE LE CERCLE : le visiteur coche lui-même (micro-engagement) -->
 <section class="alt">
   <div class="wrap">
-    <div class="who">
-      <h2>À qui s'adresse le Cercle Signaux X ?</h2>
-      <p class="who__intro"><strong>Le Cercle</strong> est fait pour toi si tu veux un revenu en plus, <strong>simple, réaliste et accessible</strong>.</p>
-
-      <div class="profiles">
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><strong>Les salariés</strong> dont le salaire est fini avant la fin du mois, et qui veulent un complément.</div></div>
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><div><strong>Les commerçants et les vendeurs sur WhatsApp</strong> qui veulent une autre source d'argent que leur boutique.</div></div>
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div><strong>Les étudiants</strong> qui enchaînent les petits jobs et qui en ont marre de compter chaque franc.</div></div>
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div><div><strong>Ceux qui ont déjà payé un VIP ou un « coach »</strong>, et qui veulent enfin quelqu'un de sérieux.</div></div>
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><strong>Ceux qui s'intéressent au digital</strong> et cherchent une vraie opportunité, pas une promesse.</div></div>
-      <div class="profile"><div class="profile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div><div><strong>Les débutants complets</strong>, même ceux qui n'ont jamais ouvert une appli de trading.</div></div>
+    <p class="head"><span>§ 02</span><span>Pour qui</span></p>
+    <div class="split">
+      <div>
+        <h2>C'est pour toi <em>si tu te reconnais</em></h2>
+        <p class="lead">Le Cercle est fait pour toi si tu veux un revenu en plus, <strong>simple, réaliste et accessible</strong>. Coche ce qui te ressemble.</p>
+        <p class="who__result label" id="who-result" aria-live="polite" hidden></p>
       </div>
-
-      <div class="need"><strong>Tu n'as PAS besoin de :</strong> savoir lire un graphique, avoir un ordinateur, avoir des heures devant toi.</div>
-      <div class="need"><strong>Tu as simplement besoin de :</strong> ton téléphone, 10 minutes par jour, et l'envie de suivre un cadre.</div>
+      <fieldset class="who">
+        <legend class="label">Je suis…</legend>
+        <label><input type="checkbox"><span><strong>Salarié</strong>, et mon salaire est fini avant la fin du mois.</span></label>
+        <label><input type="checkbox"><span><strong>Commerçant ou vendeur sur WhatsApp</strong>, et je veux une autre source d'argent que ma boutique.</span></label>
+        <label><input type="checkbox"><span><strong>Étudiant</strong>, j'enchaîne les petits jobs et j'en ai marre de compter chaque franc.</span></label>
+        <label><input type="checkbox"><span><strong>Déjà passé par un VIP ou un « coach »</strong>, et je veux enfin quelqu'un de sérieux.</span></label>
+        <label><input type="checkbox"><span><strong>Intéressé par le digital</strong>, je cherche une vraie opportunité, pas une promesse.</span></label>
+        <label><input type="checkbox"><span><strong>Débutant complet</strong>, je n'ai jamais ouvert une appli de trading.</span></label>
+      </fieldset>
     </div>
-    <div class="cta"><a class="btn js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
+
+    <div class="needs">
+      <div>
+        <p class="label">Tu n'as pas besoin de</p>
+        <ul class="struck"><li>lire un graphique</li><li>un ordinateur</li><li>des heures devant toi</li></ul>
+      </div>
+      <div>
+        <p class="label">Tu as seulement besoin de</p>
+        <ul class="needs__yes"><li>ton téléphone</li><li>10 minutes par jour</li><li>l'envie de suivre un cadre</li></ul>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
 <!-- S5 · LE VRAI PROBLÈME -->
 <section>
-  <div class="wrap narrow">
-    <h2>Le vrai problème n'est pas que tu manques d'argent…</h2>
-    <div class="prob-box">
-      <p>Tu t'es peut-être déjà dit : « Si j'avais plus d'argent, je m'en sortirais. » Ou : « Les graphiques, ce n'est pas pour moi. »</p>
-      <p><strong>Le vrai problème, c'est que personne ne t'a jamais donné un cadre.</strong> Des trades déjà choisis, déjà vérifiés, que tu peux copier depuis ton téléphone.</p>
+  <div class="wrap">
+    <p class="head"><span>§ 03</span><span>Le problème</span></p>
+    <div class="narrow">
+      <h2>Le vrai problème n'est pas que tu manques <em>d'argent.</em></h2>
+      <p class="lead">Tu t'es peut-être déjà dit : « Si j'avais plus d'argent, je m'en sortirais. » Ou : « Les graphiques, ce n'est pas pour moi. »</p>
+      <p class="say"><strong>Le vrai problème, c'est que personne ne t'a jamais donné un cadre.</strong> Des trades déjà choisis, déjà vérifiés, que tu peux copier depuis ton téléphone.</p>
       <p>Depuis des mois, tu entends parler de trading. Mais tu ne sais pas à qui faire confiance, ni quoi copier, ni quand. Et pire encore : tu penses que c'est réservé à ceux qui ont de l'argent, du temps, ou un don pour les chiffres.</p>
     </div>
   </div>
@@ -174,57 +208,62 @@
 
 <!-- S6 + S7 · PENDANT CE TEMPS / PERDU -->
 <section class="alt">
-  <div class="wrap two two--top">
-    <div class="card card--white">
-      <h3>Pendant ce temps…</h3>
-      <ul class="checks">
-        <li>Tu vois passer des statuts WhatsApp avec « +300 $ en une matinée ».</li>
-        <li>Tu vois sur TikTok des gens poster leurs retraits, et ils ne sont pas plus intelligents que toi.</li>
-        <li>Tu vois des débutants rejoindre des groupes et avancer. Et toi, tu hésites encore, parce que la dernière fois, on t'a bloqué.</li>
-      </ul>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h3>Pendant ce temps…</h3>
+        <ul class="ledger ledger--num">
+          <li>Tu vois passer des statuts WhatsApp avec « +300 $ en une matinée ».</li>
+          <li>Tu vois sur TikTok des gens poster leurs retraits, et ils ne sont pas plus intelligents que toi.</li>
+          <li>Tu vois des débutants rejoindre des groupes et avancer. Et toi, tu hésites encore, parce que la dernière fois, on t'a bloqué.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tu veux te lancer, mais tu te sens perdu</h3>
+        <ul class="ledger ledger--minus">
+          <li>Tu ne sais pas à qui faire confiance.</li>
+          <li>Tu ne sais pas quoi copier, ni quand.</li>
+          <li>Tu ne sais pas combien mettre.</li>
+          <li>Tu as peur de cramer ton compte, encore.</li>
+          <li>Tu n'as personne à qui poser tes questions.</li>
+          <li>Tu es fatigué de trader le soir, au feeling, pour te refaire.</li>
+        </ul>
+      </div>
     </div>
-    <div class="card card--white">
-      <h3>Tu veux te lancer, mais tu te sens perdu</h3>
-      <ul class="crosses">
-        <li>Tu ne sais pas à qui faire confiance.</li>
-        <li>Tu ne sais pas quoi copier, ni quand.</li>
-        <li>Tu ne sais pas combien mettre.</li>
-        <li>Tu as peur de cramer ton compte, encore.</li>
-        <li>Tu n'as personne à qui poser tes questions.</li>
-        <li>Tu es fatigué de trader le soir, au feeling, pour te refaire.</li>
-      </ul>
+    <p class="pull pull--wide">Et le temps passe. Les autres avancent. <em>Et toi, tu attends encore le bon moment.</em></p>
+    <div class="cta">
+      <a class="btn js-cta" href="#offre"><span class="btn__text">Je veux un cadre clair</span><span class="btn__go" aria-hidden="true">→</span></a>
     </div>
-  </div>
-  <div class="wrap narrow center after-cards">
-    <p class="lead">Et le temps passe. Les autres avancent. Et toi, tu attends encore le bon moment.</p>
-    <div class="cta"><a class="btn js-cta" href="#offre">Je veux un cadre clair</a></div>
   </div>
 </section>
 
-<!-- S8 + S9 · RÉSULTAT / CE N'EST PAS TA FAUTE -->
-<section>
-  <div class="wrap narrow">
-    <p class="big-statement"><span>Résultat :</span><br>tu tournes en rond dans un casino que tu ne contrôles pas</p>
-    <div class="prob-box prob-box--spaced">
+<!-- S8 + S9 · RÉSULTAT / CE N'EST PAS TA FAUTE : la pièce sombre -->
+<section class="dark">
+  <div class="wrap">
+    <p class="head"><span>§ 04</span><span>Le résultat</span></p>
+    <h2 class="statement">Résultat : tu tournes en rond dans un casino <em>que tu ne contrôles pas.</em></h2>
+    <div class="narrow">
       <p>Tu veux un revenu en plus. Tu veux aider ta famille. Tu veux arrêter de dire « la semaine prochaine ».</p>
       <p>Mais tu n'as ni les bons trades, ni la bonne mise, ni personne pour te guider. Alors chaque trade, c'est comme jouer avec des dés truqués : la maison gagne presque à tous les coups, et toi, tu perds sans comprendre pourquoi. <strong>Et sans cadre, même la meilleure volonté du monde ne sert à rien.</strong></p>
     </div>
 
-    <h2 class="h2-spaced">Ce n'est pas ta faute</h2>
-    <p class="center">Personne ne t'a donné un cadre clair qui te dit :</p>
-    <blockquote>« Voici les trades du jour, préparés par une équipe de traders et revus par une IA. Voici combien mettre. Voici pourquoi on entre, et pourquoi on sort. »</blockquote>
+    <h2 class="not-fault">Ce n'est pas <em>ta faute.</em></h2>
+    <p class="muted">Personne ne t'a donné un cadre clair qui te dit :</p>
+    <blockquote class="quote">« Voici les trades du jour, préparés par une équipe de traders et revus par une IA. Voici combien mettre. Voici pourquoi on entre, et pourquoi on sort. »</blockquote>
     <p class="until">Jusqu'à maintenant.</p>
   </div>
 </section>
 
-<!-- S10 · POURQUOI EMERSON A CRÉÉ LE CERCLE -->
-<section class="alt">
-  <div class="wrap two">
+<!-- S10 · POURQUOI EMERSON A CRÉÉ LE CERCLE : l'histoire, par un chiffre -->
+<section>
+  <div class="wrap split">
     <div class="ph ph--portrait" data-img="assets/img/emerson/emerson-pourquoi" data-alt="Emerson, fondateur du Cercle Signaux X"><div><b>[NEED] PHOTO</b>Emerson (portrait, lumière naturelle)<small>assets/img/emerson/emerson-pourquoi</small></div></div>
     <div>
-      <h3 class="h3-lg">Pourquoi Emerson a créé le Cercle Signaux X</h3>
+      <p class="head"><span>§ 05</span><span>L'origine</span></p>
+      <p class="debt"><b>26 000 000</b><span class="label">FCFA de dette, à 18 ans</span></p>
+      <h3>Pourquoi Emerson a créé le Cercle Signaux X</h3>
       <p>Parce qu'il est passé par là. À 18 ans, un coach est parti avec l'argent de ses proches et l'a laissé avec <strong>26 millions de FCFA de dette</strong>. Il a créé le Cercle :</p>
-      <ul class="checks checks--spaced">
+      <ul class="ledger ledger--plus">
         <li>Pour t'éviter de payer encore un VIP qui disparaît.</li>
         <li>Pour t'éviter de cramer ton compte avec une mauvaise mise.</li>
         <li>Pour te donner des trades tous les jours, revus par Signaux X AI.</li>
@@ -235,63 +274,73 @@
   </div>
 </section>
 
-<!-- S11 · LA SOLUTION -->
-<section>
-  <div class="wrap narrow">
-    <h2>La solution</h2>
-    <p>Le Cercle transforme ce que le trading a de plus frustrant, <strong>la peur de se faire avoir et l'impression de jouer au loto</strong>, en un cadre simple.</p>
-    <p>Au lieu de trader seul la nuit, tu arrives dans un espace privé où tout est déjà prêt : les signaux du jour avec leur note vocale, le calculateur, les alertes, le registre de tous nos trades, et un groupe qui avance avec toi.</p>
-    <p>Ici, le trading n'est plus un casino. <strong>C'est un système.</strong> Tu passes de « C'est de la loterie, ce n'est pas pour moi » à « Je sais quoi copier, combien mettre, et pourquoi ».</p>
-    <div class="cta"><a class="btn js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
+<!-- S11 · LA SOLUTION : avant / après -->
+<section class="alt">
+  <div class="wrap">
+    <p class="head"><span>§ 06</span><span>La solution</span></p>
+    <h2>Ici, le trading n'est plus un casino. <em>C'est un système.</em></h2>
+    <div class="split">
+      <div>
+        <p>Le Cercle transforme ce que le trading a de plus frustrant, <strong>la peur de se faire avoir et l'impression de jouer au loto</strong>, en un cadre simple.</p>
+        <p>Au lieu de trader seul la nuit, tu arrives dans un espace privé où tout est déjà prêt : les signaux du jour avec leur note vocale, le calculateur, les alertes, le registre de tous nos trades, et un groupe qui avance avec toi.</p>
+      </div>
+      <dl class="shift">
+        <dt class="label">Avant</dt>
+        <dd class="shift__before">« C'est de la loterie, ce n'est pas pour moi. »</dd>
+        <dt class="label">Dans le Cercle</dt>
+        <dd class="shift__after">« Je sais quoi copier, combien mettre, et pourquoi. »</dd>
+      </dl>
+    </div>
+    <div class="cta">
+      <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
 <!-- S12 · LE MÉCANISME EN 3 ÉTAPES -->
-<section class="alt">
-  <div class="wrap narrow">
-    <h2>Le Cercle Signaux X en 3 étapes simples</h2>
+<section>
+  <div class="wrap">
+    <p class="head"><span>§ 07</span><span>Le mécanisme</span></p>
+    <h2>Le Cercle en <em>3 étapes simples</em></h2>
 
-    <div class="step">
-      <div class="step__num">1</div>
-      <div>
-        <h3>Tu copies <em>(sans chercher, sans deviner)</em></h3>
+    <ol class="steps">
+      <li>
+        <span class="steps__num" aria-hidden="true">01</span>
+        <h3>Tu copies</h3>
+        <p class="label muted">Sans chercher, sans deviner</p>
         <p>Une équipe de plus de 10 traders, dont Emerson, prépare chaque trade avec sa méthode. Signaux X AI revoit chaque trade avant qu'il parte. Ton téléphone sonne : le signal est là.</p>
-        <div class="step__shift">Tu passes de : <i>« Je ne sais pas à qui faire confiance »</i> à <strong>« Chaque trade est vérifié, et je peux tout contrôler dans le registre »</strong>.</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step__num">2</div>
-      <div>
-        <h3>Tu colles <em>(en 10 minutes, même au travail)</em></h3>
+        <p class="steps__shift"><s>« Je ne sais pas à qui faire confiance »</s> → <strong>« Chaque trade est vérifié, et je peux tout contrôler dans le registre »</strong></p>
+      </li>
+      <li>
+        <span class="steps__num" aria-hidden="true">02</span>
+        <h3>Tu colles</h3>
+        <p class="label muted">En 10 minutes, même au travail</p>
         <p>Tu ouvres ton appli, tu colles le trade. Le calculateur te dit exactement combien mettre, selon ce que tu as sur ton compte.</p>
-        <div class="step__shift">Tu passes de : <i>« Je vais encore cramer mon compte »</i> à <strong>« Je sais exactement combien mettre »</strong>.</div>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="step__num">3</div>
-      <div>
-        <h3>Tu encaisses <em>(et tu comprends en chemin)</em></h3>
+        <p class="steps__shift"><s>« Je vais encore cramer mon compte »</s> → <strong>« Je sais exactement combien mettre »</strong></p>
+      </li>
+      <li>
+        <span class="steps__num" aria-hidden="true">03</span>
+        <h3>Tu encaisses</h3>
+        <p class="label muted">Et tu comprends en chemin</p>
         <p>Quand le trade se clôture en gain, l'argent est sur ton compte. Quand il perd, la perte reste petite. La note vocale t'explique chaque trade, et chaque semaine, tu poses tes questions au live.</p>
-        <div class="step__shift">Tu passes de : <i>« Je n'ai personne pour me guider »</i> à <strong>« Chaque semaine, je pose mes questions et j'avance »</strong>.</div>
-      </div>
-    </div>
+        <p class="steps__shift"><s>« Je n'ai personne pour me guider »</s> → <strong>« Chaque semaine, je pose mes questions et j'avance »</strong></p>
+      </li>
+    </ol>
 
-    <p class="center step-summary">En 3 étapes, le Cercle te donne un cadre, une équipe et un système.</p>
-    <p class="signature">Tu copies, tu colles, tu encaisses.</p>
+    <p class="signature">Tu copies, tu colles, <em>tu encaisses.</em></p>
 
     <!-- Calculateur de mise : le pourcentage se règle dans config.js (risquePct) -->
     <div class="calc" id="calc">
-      <h3>Essaie : combien mettre sur un trade ?</h3>
+      <p class="label muted">Essaie l'outil</p>
+      <h3>Combien mettre sur un trade ?</h3>
       <p>Entre ce que tu as sur ton compte de trading. Dans le Cercle, le calculateur fait ce calcul pour chaque signal.</p>
       <div class="calc__row">
-        <div>
-          <label for="calc-capital">Ton capital</label>
+        <div class="calc__cell">
+          <label class="label" for="calc-capital">Ton capital</label>
           <div class="calc__input"><input id="calc-capital" type="text" inputmode="numeric" value="50 000" autocomplete="off"><span>FCFA</span></div>
         </div>
-        <div class="calc__out" aria-live="polite">
-          Risque maximum sur ce trade
+        <div class="calc__cell calc__out" aria-live="polite">
+          <span class="label">Risque maximum sur ce trade</span>
           <b id="calc-result">500 FCFA</b>
         </div>
       </div>
@@ -300,199 +349,222 @@
   </div>
 </section>
 
-<!-- S13 · L'OFFRE -->
-<section id="offre">
+<!-- S13 · L'OFFRE : la valeur s'additionne sur un ticket, puis le vrai prix -->
+<section class="alt" id="offre">
   <div class="wrap">
-    <div class="offer-head">
-      <span class="tag">Une seule option. Simple.</span>
-      <h2>L'offre : le Cercle Signaux X (15 000 FCFA, accès à vie)</h2>
-      <p class="narrow muted">Le cadre complet pour copier, coller et encaisser, avec une équipe derrière toi.</p>
-    </div>
+    <p class="head"><span>§ 08</span><span>Une seule option. Simple.</span></p>
+    <h2>L'offre : le Cercle Signaux X <em>à vie, pour 15 000 FCFA</em></h2>
+    <p class="lead narrow">Le cadre complet pour copier, coller et encaisser, avec une équipe derrière toi.</p>
 
-    <div class="grid-2">
-      <div class="item">
-        <h3>Les signaux de l'équipe</h3>
-        <span class="val">Valeur : 202 800 FCFA par an</span>
-        <ul class="checks">
+    <div class="offer">
+      <article class="offer__item">
+        <div class="offer__top"><h3>Les signaux de l'équipe</h3><span class="label">202 800 FCFA / an</span></div>
+        <ul class="ledger ledger--plus">
           <li>Tous les jours, Forex et indices synthétiques.</li>
           <li>Chaque trade revu par Signaux X AI avant d'être envoyé.</li>
           <li>Une note vocale d'Emerson sur chaque signal : pourquoi on entre, pourquoi on sort.</li>
           <li><strong>Accès à vie</strong>, pas seulement un an.</li>
         </ul>
-      </div>
-      <div class="item">
-        <h3>Le live de la semaine</h3>
-        <span class="val">Valeur : 240 000 FCFA par an</span>
-        <ul class="checks">
+      </article>
+      <article class="offer__item">
+        <div class="offer__top"><h3>Le live de la semaine</h3><span class="label">240 000 FCFA / an</span></div>
+        <ul class="ledger ledger--plus">
           <li>Une fois par semaine.</li>
           <li>Tu poses tes questions à Emerson ou à un coach de l'équipe.</li>
           <li>On te débloque, et tu avances vraiment.</li>
         </ul>
-      </div>
-      <div class="item">
-        <h3>Les fils de rasoir et ton bilan de la semaine</h3>
-        <span class="val">Valeur : 25 000 FCFA</span>
-        <ul class="checks">
+      </article>
+      <article class="offer__item">
+        <div class="offer__top"><h3>Les fils de rasoir et ton bilan de la semaine</h3><span class="label">25 000 FCFA</span></div>
+        <ul class="ledger ledger--plus">
           <li>Les bonnes habitudes de chaque jour.</li>
           <li>Ton bilan, regardé avec toi chaque semaine.</li>
         </ul>
-      </div>
-      <div class="item">
-        <h3>Le groupe et les challenges du mois</h3>
-        <span class="val">Valeur : 20 000 FCFA</span>
-        <ul class="checks">
+      </article>
+      <article class="offer__item">
+        <div class="offer__top"><h3>Le groupe et les challenges du mois</h3><span class="label">20 000 FCFA</span></div>
+        <ul class="ledger ledger--plus">
           <li>Une communauté qui avance avec toi.</li>
           <li>Des challenges qui récompensent les plus disciplinés.</li>
         </ul>
-      </div>
-    </div>
-    <div class="item item--full">
-      <h3>Signaux X AI</h3>
-      <span class="val">Inclus</span>
-      <p>Le bot officiel développé par l'équipe, qui revoit absolument tous les trades.</p>
+      </article>
+      <article class="offer__item">
+        <div class="offer__top"><h3>Signaux X AI</h3><span class="label">Inclus</span></div>
+        <p>Le bot officiel développé par l'équipe, qui revoit absolument tous les trades.</p>
+      </article>
     </div>
 
-    <div class="access"><span>Accès immédiat</span><span>À vie</span><span>100 % sur ton téléphone</span></div>
-    <p class="center narrow"><strong>Dès ton inscription :</strong></p>
-    <ol class="next-steps">
-      <li><b>Tu paies</b>Mobile Money, carte ou crypto, depuis ton téléphone.</li>
-      <li><b>Tu reçois ton accès</b>Tout de suite, avec la vidéo de démarrage.</li>
-      <li><b>Tu copies ton premier signal</b>Le jour même, avec la mise calculée.</li>
-    </ol>
-
-    <div class="price-box">
-      <div>
-        <h3>En résumé, pour 15 000 FCFA, tu obtiens :</h3>
-        <ul class="checks">
-          <li>Les signaux de l'équipe, à vie</li>
-          <li>Le live de la semaine</li>
-          <li>Les fils de rasoir et le bilan</li>
-          <li>Le groupe et les challenges</li>
-          <li>Signaux X AI</li>
+    <div class="split checkout">
+      <div class="receipt">
+        <img class="receipt__brand" src="assets/brand/logo.svg" alt="" width="150" height="41">
+        <p class="receipt__meta">TICKET · ACCÈS À VIE</p>
+        <ul class="receipt__lines">
+          <li><span>Signaux de l'équipe, à vie</span><span>202 800</span></li>
+          <li><span>Live de la semaine</span><span>240 000</span></li>
+          <li><span>Fils de rasoir + bilan</span><span>25 000</span></li>
+          <li><span>Groupe + challenges</span><span>20 000</span></li>
+          <li><span>Signaux X AI</span><span>inclus</span></li>
         </ul>
+        <p class="receipt__total"><span>VALEUR TOTALE</span><s>487 800 FCFA</s></p>
+        <p class="receipt__pay">
+          <span class="label">Tu paies, une seule fois</span>
+          <span class="receipt__price">15 000 FCFA</span>
+          <span class="receipt__day">Soit moins de 42 FCFA par jour la première année</span>
+        </p>
+        <p class="receipt__foot">*** GARANTIE 14 JOURS ***</p>
       </div>
-      <div class="price">
-        <div class="ph ph--price" data-img="assets/img/mockups/cercle" data-alt="Le Cercle Signaux X"><div><b>[NEED] MOCKUP 3D</b>Visuel du Cercle Signaux X<small>assets/img/mockups/cercle</small></div></div>
-        <div class="price__now">15 000 FCFA</div>
-        <div class="price__instead">au lieu de</div>
-        <div class="price__was">487 800 FCFA</div>
-        <div class="price__once">Une seule fois · accès à vie</div>
-        <div class="per-day">Soit moins de 42 FCFA par jour la première année</div>
+
+      <div class="checkout__side">
+        <div class="ph ph--wide" data-img="assets/img/mockups/cercle" data-alt="Le Cercle Signaux X"><div><b>[NEED] MOCKUP 3D</b>Visuel du Cercle Signaux X<small>assets/img/mockups/cercle</small></div></div>
+        <p class="label next-title">Dès ton inscription</p>
+        <ol class="ledger ledger--num next">
+          <li><span><strong>Tu paies</strong> par Mobile Money, carte ou crypto, depuis ton téléphone.</span></li>
+          <li><span><strong>Tu reçois ton accès</strong> tout de suite, avec la vidéo de démarrage.</span></li>
+          <li><span><strong>Tu copies ton premier signal</strong> le jour même, avec la mise calculée.</span></li>
+        </ol>
+        <div class="cta">
+          <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+          <p class="cta__note">Accès immédiat · à vie · 100 % sur ton téléphone</p>
+          <p class="pay">Mobile Money · Wave · Carte · Crypto · paiement sécurisé</p>
+        </div>
       </div>
     </div>
-    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a><ul class="pay" aria-label="Moyens de paiement"><li>Mobile Money</li><li>Wave</li><li>Carte</li><li>Crypto</li><li class="pay__secure">🔒 Paiement sécurisé</li></ul></div>
   </div>
 </section>
 
-<!-- S14 + S15 · LES 7 ACCÉLÉRATEURS -->
-<section class="alt">
+<!-- S14 + S15 · LES 7 ACCÉLÉRATEURS : chaque objection, sa réponse -->
+<section class="dark">
   <div class="wrap">
-    <div class="bridge">
-      <span class="badge-27">Réservé aux 27 premiers</span>
-      <p>Le Cercle te donne le cadre. Mais Emerson veut que tu réussisses vite, parce que plus tu réussis vite, mieux c'est pour lui aussi.</p>
+    <p class="head"><span>§ 09</span><span class="scarce">Réservé aux 27 premiers</span></p>
+    <div class="narrow bridge">
+      <p class="lead">Le Cercle te donne le cadre. Mais Emerson veut que tu réussisses vite, parce que plus tu réussis vite, mieux c'est pour lui aussi.</p>
       <p><strong>Alors si tu rejoins maintenant et que tu fais partie des 27 premiers, il t'ajoute 7 accélérateurs.</strong></p>
     </div>
-    <h2 class="h2-spaced-sm">Les 7 accélérateurs</h2>
-    <p class="sub">Chacun répond à une phrase que tu t'es déjà dite.</p>
+    <h2>Les 7 <em>accélérateurs</em></h2>
+    <p class="muted">Chacun répond à une phrase que tu t'es déjà dite.</p>
 
-    <div class="acc-grid">
-      <div class="acc"><span class="acc__num">Accélérateur 1</span><h3>Le Registre ouvert</h3><span class="val">Valeur : 15 000 FCFA</span><p class="acc__said">« Tous les coachs sont des arnaqueurs. »</p><p>Ici, tu n'as pas à nous croire. Tous nos trades, gagnants et perdants, sont au même endroit. Tu vérifies tout par toi-même.</p></div>
-      <div class="acc"><span class="acc__num">Accélérateur 2</span><h3>Le Démarrage en 10 minutes</h3><span class="val">Valeur : 10 000 FCFA</span><p class="acc__said">« Je n'y connais rien. »</p><p>Une vidéo qui te montre comment créer ton compte, le recharger et copier ton premier signal, sans te perdre.</p></div>
-      <div class="acc"><span class="acc__num">Accélérateur 3</span><h3>Le Système d'alertes</h3><span class="val">Valeur : 10 000 FCFA</span><p class="acc__said">« Avec le boulot, je n'ai pas le temps. »</p><p>Ton téléphone sonne comme pour un appel dès qu'un signal tombe. Tu copies, tu colles, tu retournes à ta journée.</p></div>
-      <div class="acc"><span class="acc__num">Accélérateur 4</span><h3>Le Calculateur de lot</h3><span class="val">Valeur : 10 000 FCFA</span><p class="acc__said">« Je vais encore cramer mon compte. »</p><p>Tu entres ton capital, il te dit exactement combien mettre sur chaque trade.</p></div>
-      <div class="acc"><span class="acc__num">Accélérateur 5</span><h3>Le Journal de trading avec IA</h3><span class="val">Valeur : 15 000 FCFA</span><p class="acc__said">« Je vais refaire les mêmes erreurs. »</p><p>Il te montre les erreurs qui reviennent le plus souvent, et comment ne plus les refaire.</p></div>
-      <div class="acc"><span class="acc__num">Accélérateur 6</span><h3>La Fiche de tracking</h3><span class="val">Valeur : 10 000 FCFA</span><p class="acc__said">« Je vais abandonner, comme d'habitude. »</p><p>Tu vois que tu avances, semaine après semaine. Et tu as une raison de continuer.</p></div>
-    </div>
-    <div class="acc acc--wide"><span class="acc__num">Accélérateur 7</span><h3>Les Redpills</h3><span class="val">Valeur : 10 000 FCFA</span><p class="acc__said">« Chez moi, on dit que c'est de la loterie. »</p><p>Les audios de vérité d'Emerson : comment il a traversé les moments où tout le monde lui disait qu'il allait échouer, comment il a cassé une à une les croyances qu'on lui avait mises dans la tête, et comment il a continué pendant que son entourage essayait de le retenir.</p></div>
+    <ol class="acc">
+      <li><p class="acc__said">« Tous les coachs sont des arnaqueurs. »</p><div><h3>Le Registre ouvert</h3><p>Ici, tu n'as pas à nous croire. Tous nos trades, gagnants et perdants, sont au même endroit. Tu vérifies tout par toi-même.</p><p class="label">Valeur : 15 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Je n'y connais rien. »</p><div><h3>Le Démarrage en 10 minutes</h3><p>Une vidéo qui te montre comment créer ton compte, le recharger et copier ton premier signal, sans te perdre.</p><p class="label">Valeur : 10 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Avec le boulot, je n'ai pas le temps. »</p><div><h3>Le Système d'alertes</h3><p>Ton téléphone sonne comme pour un appel dès qu'un signal tombe. Tu copies, tu colles, tu retournes à ta journée.</p><p class="label">Valeur : 10 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Je vais encore cramer mon compte. »</p><div><h3>Le Calculateur de lot</h3><p>Tu entres ton capital, il te dit exactement combien mettre sur chaque trade.</p><p class="label">Valeur : 10 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Je vais refaire les mêmes erreurs. »</p><div><h3>Le Journal de trading avec IA</h3><p>Il te montre les erreurs qui reviennent le plus souvent, et comment ne plus les refaire.</p><p class="label">Valeur : 15 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Je vais abandonner, comme d'habitude. »</p><div><h3>La Fiche de tracking</h3><p>Tu vois que tu avances, semaine après semaine. Et tu as une raison de continuer.</p><p class="label">Valeur : 10 000 FCFA</p></div></li>
+      <li><p class="acc__said">« Chez moi, on dit que c'est de la loterie. »</p><div><h3>Les Redpills</h3><p>Les audios de vérité d'Emerson : comment il a traversé les moments où tout le monde lui disait qu'il allait échouer, comment il a cassé une à une les croyances qu'on lui avait mises dans la tête, et comment il a continué pendant que son entourage essayait de le retenir.</p><p class="label">Valeur : 10 000 FCFA</p></div></li>
+    </ol>
+    <p class="muted delivery">Livraison : dans ton espace membre, dès ton inscription.</p>
 
-    <p class="center delivery"><strong>Livraison :</strong> dans ton espace membre, dès ton inscription.</p>
-
-    <div class="price-box">
-      <div>
-        <h3>Ce que tu obtiens pour 15 000 FCFA seulement :</h3>
-        <ul class="checks">
-          <li>Le Cercle Signaux X à vie</li>
-          <li>+ les 7 accélérateurs (27 premiers)</li>
+    <div class="split checkout">
+      <div class="receipt">
+        <img class="receipt__brand" src="assets/brand/logo.svg" alt="" width="150" height="41">
+        <p class="receipt__meta">TICKET · 27 PREMIERS INSCRITS</p>
+        <ul class="receipt__lines">
+          <li><span>Le Cercle Signaux X, à vie</span><span>487 800</span></li>
+          <li><span>1 · Registre ouvert</span><span>15 000</span></li>
+          <li><span>2 · Démarrage en 10 min</span><span>10 000</span></li>
+          <li><span>3 · Système d'alertes</span><span>10 000</span></li>
+          <li><span>4 · Calculateur de lot</span><span>10 000</span></li>
+          <li><span>5 · Journal avec IA</span><span>15 000</span></li>
+          <li><span>6 · Fiche de tracking</span><span>10 000</span></li>
+          <li><span>7 · Redpills</span><span>10 000</span></li>
         </ul>
-        <div class="ph ph--box" data-img="assets/img/mockups/cercle-accelerateurs" data-alt="Le Cercle Signaux X et ses 7 accélérateurs"><div><b>[NEED] MOCKUP 3D</b>Visuel « box » du Cercle + 7 accélérateurs<small>assets/img/mockups/cercle-accelerateurs</small></div></div>
+        <p class="receipt__total"><span>VALEUR TOTALE</span><s>567 800 FCFA</s></p>
+        <p class="receipt__pay">
+          <span class="label">Tu paies, une seule fois</span>
+          <span class="receipt__price">15 000 FCFA</span>
+          <span class="receipt__day">Les 7 accélérateurs en plus, sans supplément</span>
+        </p>
+        <p class="receipt__foot">*** GARANTIE 14 JOURS ***</p>
       </div>
-      <div class="price">
-        <div class="price__now">15 000 FCFA</div>
-        <div class="price__instead">au lieu de</div>
-        <div class="price__was">567 800 FCFA</div>
-        <div class="price__once">Une seule fois · accès à vie</div>
-        <div class="per-day">Soit moins de 42 FCFA par jour la première année</div>
+      <div class="checkout__side">
+        <div class="ph ph--wide" data-img="assets/img/mockups/cercle-accelerateurs" data-alt="Le Cercle Signaux X et ses 7 accélérateurs"><div><b>[NEED] MOCKUP 3D</b>Visuel « box » du Cercle + 7 accélérateurs<small>assets/img/mockups/cercle-accelerateurs</small></div></div>
+        <div class="cta">
+          <a class="btn js-cta" href="#offre"><span class="btn__text">Je sécurise ma place parmi les 27</span><span class="btn__go" aria-hidden="true">→</span></a>
+          <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
+        </div>
       </div>
     </div>
-    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je sécurise ma place parmi les 27</a></div>
   </div>
 </section>
 
 <!-- S16 · SEUL OU DANS LE CERCLE -->
 <section>
   <div class="wrap">
-    <h2>Seul, ou dans le Cercle ?</h2>
-    <p class="sub">Voici exactement ce qui change.</p>
-    <div class="compare" role="table">
-      <div class="compare__row compare__row--head" role="row"><div role="columnheader">Ce que tu as</div><div role="columnheader">Seul</div><div role="columnheader">Dans le Cercle</div></div>
-      <div class="compare__row" role="row"><div role="cell">Des trades vérifiés tous les jours</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
-      <div class="compare__row" role="row"><div role="cell">Savoir combien mettre sur chaque trade</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
-      <div class="compare__row" role="row"><div role="cell">Comprendre pourquoi on entre</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
-      <div class="compare__row" role="row"><div role="cell">Quelqu'un à qui poser tes questions chaque semaine</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
-      <div class="compare__row" role="row"><div role="cell">Voir tous les trades, gagnants et perdants</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
-      <div class="compare__row" role="row"><div role="cell">Une garantie de 14 jours</div><div class="no" role="cell" aria-label="Non">✘</div><div class="yes" role="cell" aria-label="Oui">✔</div></div>
+    <p class="head"><span>§ 10</span><span>Le comparatif</span></p>
+    <h2>Seul, ou <em>dans le Cercle ?</em></h2>
+    <p class="muted">Voici exactement ce qui change.</p>
+    <table class="compare">
+      <thead>
+        <tr><th scope="col">Ce que tu as</th><th scope="col">Seul</th><th scope="col">Dans le Cercle</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Des trades vérifiés tous les jours</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+        <tr><th scope="row">Savoir combien mettre sur chaque trade</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+        <tr><th scope="row">Comprendre pourquoi on entre</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+        <tr><th scope="row">Quelqu'un à qui poser tes questions chaque semaine</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+        <tr><th scope="row">Voir tous les trades, gagnants et perdants</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+        <tr><th scope="row">Une garantie de 14 jours</th><td><span aria-hidden="true">✕</span><span class="sr">Non</span></td><td><span aria-hidden="true">✓</span><span class="sr">Oui</span></td></tr>
+      </tbody>
+    </table>
+    <div class="equation">
+      <p><span class="label">Seul</span><s>tu devines + tu espères</s></p>
+      <p><span class="label">Dans le Cercle</span><strong>tu copies + tu colles + tu encaisses + tu comprends</strong></p>
     </div>
-    <div class="result">
-      <div class="result__title">Résultat :</div>
-      <div>
-        <p><strong>Seul</strong> = tu devines + tu espères.</p>
-        <p><strong>Dans le Cercle</strong> = tu copies + tu colles + tu encaisses + tu comprends.</p>
-      </div>
+    <div class="cta">
+      <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
     </div>
-    <div class="cta"><a class="btn js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
   </div>
 </section>
 
-<!-- S17 · GARANTIE -->
+<!-- S17 · GARANTIE : un vrai tampon, et la frise des 14 jours -->
 <section class="alt">
-  <div class="wrap">
-    <div class="guarantee">
-      <div class="seal"><span class="seal__big">14</span>jours<span class="seal__small">Satisfait ou remboursé</span></div>
-      <div>
-        <h2>Garantie 14 jours satisfait ou remboursé</h2>
-        <p>Tu as 14 jours complets pour rejoindre, copier nos signaux et suivre le live. Si tu te dis : « C'est encore comme les autres », tu nous envoies un message, et tu es remboursé sous 7 jours, sans avoir à te justifier.</p>
-        <p><strong>Tu prends zéro risque sur ton inscription : c'est Emerson qui le prend à ta place.</strong></p>
-      </div>
+  <div class="wrap guarantee">
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="stamp-ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text class="stamp__text"><textPath href="#stamp-ring">SATISFAIT OU REMBOURSÉ · SATISFAIT OU REMBOURSÉ ·</textPath></text>
+      </svg>
+      <div class="stamp__core"><b>14</b>jours</div>
     </div>
-    <ol class="timeline">
-      <li><b>Jour 0</b>Tu rejoins et tu copies tes premiers signaux.</li>
-      <li><b>Jusqu'au jour 14</b>Tu testes tout : signaux, notes vocales, live.</li>
-      <li><b>Pas convaincu ?</b>Un message suffit : remboursé sous 7 jours.</li>
-    </ol>
+    <div>
+      <p class="head"><span>§ 11</span><span>Zéro risque</span></p>
+      <h2>Garantie 14 jours <em>satisfait ou remboursé</em></h2>
+      <p>Tu as 14 jours complets pour rejoindre, copier nos signaux et suivre le live. Si tu te dis : « C'est encore comme les autres », tu nous envoies un message, et tu es remboursé sous 7 jours, sans avoir à te justifier.</p>
+      <p class="say"><strong>Tu prends zéro risque sur ton inscription : c'est Emerson qui le prend à ta place.</strong></p>
+      <ol class="timeline">
+        <li><span class="label">Jour 0</span><p>Tu rejoins et tu copies tes premiers signaux.</p></li>
+        <li><span class="label">Jour 1 → 14</span><p>Tu testes tout : signaux, notes vocales, live.</p></li>
+        <li><span class="label">Pas convaincu ?</span><p>Un message suffit : remboursé sous 7 jours.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <!-- S18 · EMERSON, TON MENTOR -->
-<section class="mentor">
-  <div class="wrap two">
-    <div class="ph ph--mentor" data-img="assets/img/emerson/emerson-mentor" data-alt="Emerson, ton mentor"><div><b>[NEED] PHOTO</b>Emerson, ton mentor<small>assets/img/emerson/emerson-mentor</small></div></div>
+<section class="dark mentor">
+  <div class="wrap split">
+    <div class="ph ph--portrait" data-img="assets/img/emerson/emerson-mentor" data-alt="Emerson, ton mentor"><div><b>[NEED] PHOTO</b>Emerson, ton mentor<small>assets/img/emerson/emerson-mentor</small></div></div>
     <div>
-      <h2 class="h2-left">Emerson, ton mentor</h2>
-      <ul class="checks">
-        <li>Plus de 7 ans de trading avec la même méthode. Parti de 26 millions de FCFA de dette, il a tout reconstruit.</li>
-        <li>Parti de 16 élèves, il en a formé plus de 1 000, partout en Afrique francophone.</li>
-        <li>Il dirige une équipe de plus de 10 traders, qui cumulent plus de 15 ans d'expérience.</li>
-      </ul>
-      <div class="why"><strong class="accent">Pourquoi le Cercle ?</strong> Parce qu'Emerson a connu le coach qui disparaît. Il a créé un endroit où ceux qui veulent un revenu en plus copient des trades vérifiés, avec une équipe qui reste.</div>
+      <p class="head"><span>§ 12</span><span>Ton mentor</span></p>
+      <h2>Emerson, <em>ton mentor</em></h2>
+      <dl class="facts">
+        <div><dt>7 ans</dt><dd>de trading avec la même méthode. Parti de 26 millions de FCFA de dette, il a tout reconstruit.</dd></div>
+        <div><dt>1 000+</dt><dd>élèves formés, partis de 16, partout en Afrique francophone.</dd></div>
+        <div><dt>10+</dt><dd>traders dans son équipe, qui cumulent plus de 15 ans d'expérience.</dd></div>
+      </dl>
+      <p class="pull pull--dark">Pourquoi le Cercle ? <em>Parce qu'Emerson a connu le coach qui disparaît.</em> Il a créé un endroit où ceux qui veulent un revenu en plus copient des trades vérifiés, avec une équipe qui reste.</p>
     </div>
   </div>
 </section>
 
 <!-- S19 · TÉMOIGNAGES -->
-<section class="alt">
+<section>
   <div class="wrap">
-    <h2>Ils ont rejoint Emerson, et ils en parlent</h2>
-    <div class="testi-grid">
+    <p class="head"><span>§ 13</span><span>Ils en parlent</span></p>
+    <h2>Ils ont rejoint Emerson, <em>et ils en parlent</em></h2>
+    <div class="testi">
       <div class="ph" data-img="assets/img/temoignages/temoignage-1" data-alt="Témoignage d'un membre du Cercle Signaux X"><div><b>[NEED] CAPTURE</b>Math, maman de deux enfants : elle a commencé à gagner après une seule séance avec Emerson<small>assets/img/temoignages/temoignage-1</small></div></div>
       <div class="ph" data-img="assets/img/temoignages/temoignage-2" data-alt="Témoignage d'un membre du Cercle Signaux X"><div><b>[NEED] CAPTURE</b>Prénom, salarié débutant : premier résultat<small>assets/img/temoignages/temoignage-2</small></div></div>
       <div class="ph" data-img="assets/img/temoignages/temoignage-3" data-alt="Témoignage d'un membre du Cercle Signaux X"><div><b>[NEED] CAPTURE</b>Prénom, ancien arnaqué par un VIP : résultat chiffré<small>assets/img/temoignages/temoignage-3</small></div></div>
@@ -502,9 +574,10 @@
 </section>
 
 <!-- S20 · FAQ -->
-<section>
+<section class="alt">
   <div class="wrap">
-    <h2>Les questions qu'on nous pose</h2>
+    <p class="head"><span>§ 14</span><span>Questions</span></p>
+    <h2>Les questions <em>qu'on nous pose</em></h2>
     <div class="faq">
       <details><summary>« Je n'ai jamais tradé. C'est pour moi ? »</summary><div class="faq__answer">Oui. Tu n'as pas besoin de savoir trader pour commencer : tu copies. La vidéo de démarrage te montre tout, et tu comprends au fur et à mesure grâce aux notes vocales.</div></details>
       <details><summary>« Est-ce que j'ai besoin d'un ordinateur ? »</summary><div class="faq__answer">Non. Tout se fait depuis ton téléphone, en 10 minutes par jour.</div></details>
@@ -520,57 +593,70 @@
   </div>
 </section>
 
-<!-- S21 · DERNIER APPEL -->
-<section class="alt">
-  <div class="wrap narrow center">
-    <h2>Tu es à un seul choix de transformer ton téléphone en source de revenu en plus</h2>
-    <p>Dans quelques minutes, tu peux copier ton premier trade, avec une équipe derrière toi.</p>
-    <p class="unlock-title"><strong>Ce que tu débloques en rejoignant aujourd'hui :</strong></p>
-    <ul class="checks unlock">
-      <li>Un cadre clair, à vie.</li>
-      <li>Des trades vérifiés par Signaux X AI, tous les jours.</li>
-      <li>Des outils prêts : le calculateur, les alertes, le journal.</li>
-      <li>Une équipe qui répond à tes questions chaque semaine.</li>
-      <li>Le registre de tous nos trades, pour tout vérifier.</li>
-    </ul>
-
-    <div class="scarcity">
-      <div class="scarcity__title">⚠ Les 7 accélérateurs sont réservés aux 27 premiers inscrits</div>
-      <p>Pour que l'équipe puisse accompagner le démarrage de chacun.</p>
-      <div class="counter" id="counter" hidden></div>
-    </div>
-
-    <div class="final-offer">
-      <div class="final-offer__name">Le Cercle Signaux X</div>
-      <div class="final-offer__price">15 000 FCFA</div>
-      <p><strong>Une fois, accès à vie</strong><br>+ 7 accélérateurs pour les 27 premiers</p>
-      <div class="per-day">Moins de 42 FCFA par jour la première année</div>
-      <div class="cta cta--tight"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a><ul class="pay" aria-label="Moyens de paiement"><li>Mobile Money</li><li>Wave</li><li>Carte</li><li>Crypto</li><li class="pay__secure">🔒 Paiement sécurisé</li></ul></div>
+<!-- S21 · DERNIER APPEL : les 27 places, visibles case par case -->
+<section class="dark last">
+  <div class="wrap">
+    <p class="head"><span>§ 15</span><span>Dernier appel</span></p>
+    <h2>Tu es à un seul choix de transformer ton téléphone <em>en source de revenu en plus.</em></h2>
+    <div class="split">
+      <div>
+        <p class="lead">Dans quelques minutes, tu peux copier ton premier trade, avec une équipe derrière toi.</p>
+        <p class="label muted unlock-title">Ce que tu débloques en rejoignant aujourd'hui</p>
+        <ul class="ledger ledger--plus">
+          <li>Un cadre clair, à vie.</li>
+          <li>Des trades vérifiés par Signaux X AI, tous les jours.</li>
+          <li>Des outils prêts : le calculateur, les alertes, le journal.</li>
+          <li>Une équipe qui répond à tes questions chaque semaine.</li>
+          <li>Le registre de tous nos trades, pour tout vérifier.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="scarcity">
+          <p class="label scarce">Les 7 accélérateurs sont réservés aux 27 premiers inscrits</p>
+          <!-- Grille générée par main.js à partir de placesTotal et placesRestantes -->
+          <ul class="seats" id="seats" aria-hidden="true"></ul>
+          <p class="counter" id="counter" hidden></p>
+          <p class="muted">Pour que l'équipe puisse accompagner le démarrage de chacun.</p>
+        </div>
+        <div class="final">
+          <p class="label">Le Cercle Signaux X · une fois, accès à vie</p>
+          <p class="final__price">15 000 FCFA</p>
+          <p class="muted">+ 7 accélérateurs pour les 27 premiers · moins de 42 FCFA par jour la première année</p>
+          <div class="cta">
+            <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+            <p class="pay">Mobile Money · Wave · Carte · Crypto · accès immédiat</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- S22 · GARANTIE FINALE -->
+<!-- S22 · GARANTIE FINALE + LA SEULE VRAIE QUESTION -->
 <section>
   <div class="wrap">
-    <div class="guarantee">
-      <div class="seal"><span class="seal__big">100%</span><span class="seal__small">Garantie sécurisée</span></div>
-      <div>
-        <h2>Garantie 100 % sécurisée : 14 jours satisfait ou remboursé</h2>
-        <p>Tu essaies le Cercle pendant 14 jours. Si tu n'es pas satisfait, tu es remboursé sous 7 jours. Sans risque, sans justification, sans discussion.</p>
-      </div>
+    <p class="head"><span>§ 16</span><span>Garantie 100 % sécurisée</span></p>
+    <div class="narrow">
+      <p class="lead"><strong>14 jours satisfait ou remboursé.</strong> Tu essaies le Cercle pendant 14 jours. Si tu n'es pas satisfait, tu es remboursé sous 7 jours. Sans risque, sans justification, sans discussion.</p>
     </div>
-    <p class="question">La seule vraie question : veux-tu rester celui qui regarde les autres poster leurs gains, ou devenir celui qui copie, colle et encaisse, avec une équipe derrière lui ?</p>
-    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
+    <p class="question-intro"><em>La seule vraie question :</em> veux-tu rester…</p>
+    <div class="choice">
+      <p class="choice__a"><span class="label">A</span>celui qui regarde les autres poster leurs gains,</p>
+      <p class="choice__b"><span class="label">B</span>ou celui qui copie, colle et encaisse, avec une équipe derrière lui ?</p>
+    </div>
+    <div class="cta">
+      <a class="btn js-cta" href="#offre"><span class="btn__text">Je choisis B : je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+      <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
+<footer class="footer dark">
   <div class="wrap">
     <img class="footer__logo" src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="150" height="41" loading="lazy">
-    <div class="footer__risk"><b>Avertissement sur les risques :</b> le trading sur le Forex et les indices synthétiques comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les signaux partagés dans le Cercle Signaux X sont fournis à titre éducatif et ne constituent pas un conseil en investissement personnalisé. N'investis que l'argent que tu peux te permettre de perdre.</div>
+    <p class="footer__risk"><b>Avertissement sur les risques :</b> le trading sur le Forex et les indices synthétiques comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les signaux partagés dans le Cercle Signaux X sont fournis à titre éducatif et ne constituent pas un conseil en investissement personnalisé. N'investis que l'argent que tu peux te permettre de perdre.</p>
     <p>Ce site n'appartient pas à Facebook et n'est pas affilié à Facebook Inc. Le contenu de ce site n'a pas été vérifié par Facebook. Facebook est une marque déposée de Meta Platforms, Inc.</p>
     <!-- Liens à renseigner quand les pages existent (issue #8) -->
     <nav class="footer__links" aria-label="Informations légales">
@@ -579,29 +665,28 @@
       <a href="#">Conditions générales de vente</a>
       <a href="#">Politique de remboursement</a>
     </nav>
-    <p>Le Cercle Signaux X · Tous droits réservés</p>
+    <p class="label">Le Cercle Signaux X · Tous droits réservés</p>
   </div>
 </footer>
 
-<!-- Barre CTA collante (mobile) -->
+<!-- Barre d'achat collante (mobile) -->
 <div class="sticky" id="sticky">
-  <div class="sticky__price">15 000 FCFA<small>Accès à vie · Garantie 14 jours</small></div>
-  <a class="btn js-cta" href="#offre"><span class="sticky__long">Je rejoins le Cercle</span><span class="sticky__short">Rejoindre</span></a>
+  <div class="sticky__price">15 000 FCFA<small>À vie · garantie 14 jours</small></div>
+  <a class="btn js-cta" href="#offre"><span class="btn__text"><span class="sticky__long">Je prends ma place</span><span class="sticky__short">Rejoindre</span></span><span class="btn__go" aria-hidden="true">→</span></a>
 </div>
 
 <!-- Fenêtre « avant de partir » : une fois par visiteur, réglable avec popupSortie dans config.js -->
 <dialog class="exit" id="exit" aria-labelledby="exit-title">
   <button class="exit__close" type="button" aria-label="Fermer">×</button>
-  <img class="exit__logo" src="assets/brand/symbole-blanc.svg" alt="" width="54" height="54">
-  <p class="exit__eyebrow">Avant de partir</p>
-  <h2 id="exit-title">Essaie le Cercle 14 jours, sans risque</h2>
+  <p class="label exit__eyebrow">Avant de partir</p>
+  <h2 id="exit-title">Essaie le Cercle 14 jours, <em>sans risque.</em></h2>
   <p>Si ce n'est pas pour toi, tu envoies un message et tu es remboursé sous 7 jours, sans te justifier.</p>
-  <ul class="exit__list">
+  <ul class="ledger ledger--plus">
     <li>Accès immédiat, à vie, pour <span class="nowrap">15 000 FCFA</span></li>
     <li>Ton premier signal copié aujourd'hui</li>
     <li>7 accélérateurs pour les 27 premiers</li>
   </ul>
-  <a class="btn btn--big js-cta" href="#offre">J'essaie sans risque</a>
+  <a class="btn js-cta" href="#offre"><span class="btn__text">J'essaie sans risque</span><span class="btn__go" aria-hidden="true">→</span></a>
   <a class="exit__wa" id="exit-wa" href="#" target="_blank" rel="noopener" hidden>Poser une question sur WhatsApp</a>
   <button class="exit__no" type="button">Non merci</button>
 </dialog>

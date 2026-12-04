@@ -11,14 +11,13 @@ Site statique : HTML, CSS et JavaScript, sans framework ni étape de build.
 ├── index.html                 # La page : 22 sections (S1 à S22)
 ├── assets/
 │   ├── css/
-│   │   ├── base.css           # Variables (couleurs, police), reset, typographie, grilles
-│   │   ├── components.css     # Éléments réutilisés : boutons, listes, prix, garantie, FAQ, barre mobile
-│   │   ├── sections.css       # Styles propres à chaque section, dans l'ordre de la page
-│   │   ├── conversion.css     # Blocs de conversion : téléphone signal, calculateur, garantie, paiement, WhatsApp
-│   │   └── motion.css         # Animations : intro du logo, apparitions, reflet des boutons, fenêtre de sortie
+│   │   ├── base.css           # Système « Le Registre » : couleurs, trois polices, reset, mise en page
+│   │   ├── components.css     # Bouton, listes de registre, téléphone, calculateur, ticket, tampon, 27 places, FAQ, barre mobile
+│   │   ├── sections.css       # Styles propres à chaque section (§ 01 à § 16), dans l'ordre de la page
+│   │   └── motion.css         # Animations : intro du logo, apparitions, ticket imprimé, tampon, fenêtre de sortie
 │   ├── js/
 │   │   ├── config.js          # Réglages : vidéo, lien du bon de commande, compteur des 27 places
-│   │   ├── main.js            # Comportements : vidéo, images, liens d'achat, compteur, barre mobile, calculateur, WhatsApp
+│   │   ├── main.js            # Comportements : vidéo, images, liens d'achat, 27 places, barre mobile, calculateur, WhatsApp, cases à cocher
 │   │   └── motion.js          # Apparitions au défilement, chiffres animés, barre de progression, fenêtre de sortie
 │   ├── brand/                 # Logo, symbole, favicons (SVG + PNG)
 │   └── img/                   # Images : voir assets/img/README.md
@@ -41,7 +40,7 @@ Tout se fait dans `assets/js/config.js` :
 | `vslUrl` | Lien YouTube ou Vimeo de la VSL, transformé automatiquement en lecteur | `""` (vide) |
 | `checkoutUrl` | Lien du bon de commande, appliqué à tous les boutons d'achat | `#offre` (provisoire) |
 | `placesTotal` | Nombre de places donnant droit aux 7 accélérateurs | `27` |
-| `placesRestantes` | Affiche « Plus que X places sur 27 » ; `null` masque le compteur | `null` |
+| `placesRestantes` | Remplit les cases prises dans la grille des 27 et affiche « Plus que X places sur 27 » ; `null` laisse les 27 cases vides, sans chiffre | `null` |
 | `whatsappNumber` | Numéro du bouton « Une question ? » (ex. `"22890123456"`) ; vide = bouton masqué | `""` |
 | `whatsappMessage` | Message déjà écrit à l'ouverture de WhatsApp | texte par défaut |
 | `risquePct` | Pourcentage du capital utilisé par le calculateur de mise (à valider par Emerson) | `1` |
@@ -50,21 +49,22 @@ Tout se fait dans `assets/js/config.js` :
 ## Animations
 
 - **Intro** : le logo se dessine (1,7 s), une seule fois par visite.
-- **Défilement** : les blocs apparaissent en douceur, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le prix se barre en direct, la frise de garantie se remplit.
-- **Finitions** : reflet sur les boutons d'achat, barre de progression en haut de l'écran, lueur qui suit le doigt dans le haut de page, léger relief du téléphone sur ordinateur.
+- **Défilement** : les filets se tracent, les blocs apparaissent, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le ticket s'imprime puis sa valeur se barre, le tampon de garantie s'appose, les 27 cases se posent une à une.
+- **Finitions** : bandeau défilant sous le haut de page, reflet sur les boutons d'achat, barre de progression en haut de l'écran, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
 
-Aucune bibliothèque : environ 17 Ko de CSS et de JavaScript (environ 5 Ko une fois compressés par l’hébergeur). Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
+Aucune bibliothèque : environ 15 Ko de CSS et de JavaScript (environ 5 Ko une fois compressés par l’hébergeur). Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
 
-## Identité visuelle
+## Identité visuelle : le système « Le Registre »
 
 La charte complète est dans [`docs/charte-graphique.html`](docs/charte-graphique.html) (et en PDF). En bref :
 
-- **Couleurs** (variables en haut de `assets/css/base.css`) : Nuit `#0A1628` pour les fonds sombres et les titres, Signal `#19C37D` réservé aux boutons d'achat et aux gains (texte Nuit dessus), Ambre `#FFB547` réservé à l'urgence, Corail `#C93D3A` pour les pertes et les prix barrés.
-- **Police** : Plus Jakarta Sans (Google Fonts).
+- **Matière** : la page emprunte au produit lui-même, le registre public des trades (papier, filets fins, chiffres alignés) et le terminal de trading (fond Nuit). Aucun coin arrondi, aucune ombre portée, des filets à la place des cartes.
+- **Couleurs** (variables en haut de `assets/css/base.css`) : Papier `#F4F1EA`, Nuit `#0A1628`, Signal `#19C37D` réservé aux boutons d'achat (texte Nuit dessus), Ambre `#FFB547` réservé à l'urgence, Corail `#B3312E` pour les pertes et les ratures.
+- **Trois polices** : Archivo condensée pour affirmer (titres, chiffres, boutons), Instrument Serif italique pour la voix humaine (le mot qui touche, les citations), IBM Plex Mono pour la preuve (numéros de rubrique, heures, valeurs, tickets).
 - **Logo** : `assets/brand/`, en version claire (`logo.svg`) et pour fond sombre (`logo-blanc.svg`), avec le symbole et les favicons.
 
-La structure de la page reste celle de Freedom Cash IA ; seule l'identité visuelle change, avec quelques blocs ajoutés pour la conversion (voir la charte, partie 05).
+La structure de la page reste celle de Freedom Cash IA. Les principes de neuromarketing et de copywriting appliqués à chaque bloc sont détaillés dans la partie 05 de la charte.
 
 ## Ajouter les images
 

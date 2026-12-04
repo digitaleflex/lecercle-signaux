@@ -1,291 +1,703 @@
 /* ============================================================
    COMPOSANTS · éléments réutilisés dans plusieurs sections
+   1. En-tête de pièce (§ 04 — rubrique)
+   2. Bouton d'achat
+   3. Listes de registre (+ / − / numérotées)
+   4. Emplacements d'images
+   5. Téléphone « exemple de signal »
+   6. Calculateur de mise
+   7. Ticket de caisse (valeur → prix)
+   8. Tampon de garantie
+   9. Grille des 27 places
+   10. Bandeau défilant
+   11. FAQ
+   12. Barre d'achat mobile, bouton WhatsApp
    ============================================================ */
 
-/* ---------- Boutons ---------- */
-.cta {
-  margin-top: 36px;
-  text-align: center;
+/* 1. En-tête de pièce -------------------------------------------- */
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.cta--tight {
-  margin-top: 22px;
-}
-
-.cta small {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.85rem;
+.head span:last-child {
+  margin-left: auto;
   color: var(--muted);
 }
 
+.dark .head {
+  border-top-color: var(--rule-dark);
+}
+
+.dark .head span:last-child {
+  color: var(--on-dark-muted);
+}
+
+/* 2. Bouton d'achat : un seul vert sur toute la page ---------------- */
+.cta {
+  margin-top: 44px;
+}
+
+.cta--center {
+  text-align: center;
+}
+
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: stretch;
   max-width: 100%;
-  padding: 18px 34px;
-  border-radius: 999px;
+  border: 0;
   background: var(--signal);
   color: var(--nuit);
-  font-size: clamp(0.92rem, 2.4vw, 1.05rem);
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
   font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: 0.3px;
+  line-height: 1.1;
+  text-align: left;
   text-decoration: none;
   text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(25, 195, 125, 0.38), inset 0 -3px 0 rgba(10, 22, 40, 0.12);
-  transition: transform 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn__text {
+  padding: 20px 22px;
+}
+
+/* La flèche dans sa case : le bouton « avance » au survol */
+.btn__go {
+  display: flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid var(--nuit);
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-stretch: normal;
+  transition: transform 0.2s ease;
 }
 
 .btn:hover {
   background: var(--signal-hover);
-  transform: translateY(-2px);
 }
 
-.btn--big {
-  padding: 22px 40px;
-  font-size: clamp(1rem, 2.8vw, 1.15rem);
+.btn:hover .btn__go {
+  transform: translateX(4px);
 }
 
-/* ---------- Emplacements à remplir [NEED] ---------- */
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Sous le bouton : le prix et la garantie, en petites lettres de contrat */
+.cta__note {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.dark .cta__note {
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 600px) {
+  .cta .btn {
+    width: 100%;
+  }
+
+  .btn__text {
+    flex: 1;
+  }
+}
+
+/* 3. Listes de registre -------------------------------------------- */
+.ledger {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger li {
+  position: relative;
+  padding: 14px 0 14px 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger li::before {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ledger--plus li::before {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--minus li::before {
+  content: "−";
+  color: var(--loss);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--num {
+  counter-reset: row;
+}
+
+.ledger--num li::before {
+  counter-increment: row;
+  content: counter(row, decimal-leading-zero);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dark .ledger,
+.dark .ledger li {
+  border-color: var(--rule-dark);
+}
+
+.dark .ledger--plus li::before {
+  color: var(--signal);
+}
+
+/* Ce dont tu n'as PAS besoin : barré à la main */
+.struck {
+  list-style: none;
+}
+
+.struck li {
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
+  color: var(--muted);
+}
+
+/* 4. Emplacements d'images ------------------------------------------ */
 .ph {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 160px;
-  padding: 18px;
-  border: 2px dashed #a9b8cb;
-  border-radius: 16px;
-  background: var(--mist);
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px dashed var(--muted);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(10, 22, 40, 0.035) 10px 11px);
+  font-family: var(--mono);
+  font-size: 0.78rem;
   text-align: center;
+  color: var(--muted);
 }
 
 .ph b {
   display: block;
   margin-bottom: 4px;
-  font-size: 0.75rem;
-  letter-spacing: 0.5px;
-  color: var(--nuit);
+  color: var(--text);
 }
 
-.ph--mockup { min-height: 300px; }
-.ph--portrait { min-height: 340px; }
-.ph--mentor { min-height: 380px; }
-.ph--price { min-height: 150px; margin-bottom: 18px; }
-.ph--box { min-height: 130px; margin-top: 18px; }
+.ph small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+}
+
+.dark .ph {
+  border-color: var(--on-dark-muted);
+  color: var(--on-dark-muted);
+}
+
+.dark .ph b {
+  color: #fff;
+}
+
+.ph--portrait { min-height: 420px; }
+.ph--wide { min-height: 260px; }
 .ph--inline { display: block; min-height: 0; padding: 12px; }
 
-/* ---------- Listes ---------- */
-.checks,
-.crosses {
+.ph.has-img,
+.slot.has-img {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.ph.has-img img,
+.slot.has-img img {
+  width: 100%;
+  height: auto;
+}
+
+/* 5. Téléphone : seul objet arrondi, parce que c'en est un vrai ------ */
+.phone {
+  width: min(290px, 100%);
+  margin: 0 auto;
+  padding: 11px;
+  border-radius: 42px;
+  background: #050c17;
+  box-shadow: 0 40px 70px -30px rgba(10, 22, 40, 0.55), inset 0 0 0 2px #22344d;
+}
+
+.phone__screen {
+  overflow: hidden;
+  padding: 18px 14px 16px;
+  border-radius: 32px;
+  background: var(--nuit);
+  color: var(--on-dark);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.phone__notch {
+  width: 80px;
+  height: 6px;
+  margin: -4px auto 14px;
+  border-radius: 999px;
+  background: #22344d;
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.phone__app img {
+  width: 24px;
+  height: 24px;
+}
+
+.phone__app small {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--on-dark-muted);
+}
+
+.signal-card {
+  padding: 12px;
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  border-radius: 14px;
+  background: var(--encre);
+}
+
+.signal-card__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.signal-card__pair {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: #fff;
+}
+
+.signal-card__side {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.signal-card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-family: var(--mono);
+}
+
+.signal-card dt { color: #8496ad; }
+.signal-card dd { color: #fff; text-align: right; }
+.signal-card dd.is-stop { color: #ff8a87; }
+.signal-card dd.is-target { color: var(--signal); }
+
+.signal-card__ai {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #2a3d57;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #1b2d47;
+}
+
+.voice__play {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230a1628'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+.voice__wave {
+  flex: 1;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cg stroke='%236f819a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 7v4M5 4v10M9 6v6M13 2v14M17 5v8M21 7v4M25 3v12M29 6v6M33 4v10M37 7v4M41 2v14M45 5v8M49 7v4M53 4v10M57 6v6'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% repeat-x;
+}
+
+.voice small {
+  font-family: var(--mono);
+  color: #8496ad;
+}
+
+.phone__mise {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: rgba(255, 181, 71, 0.12);
+  color: #ffd79a;
+}
+
+/* 6. Calculateur : un terminal, pas une carte --------------------- */
+.calc {
+  margin-top: 56px;
+  padding: 26px 22px;
+  background: var(--nuit);
+  color: var(--on-dark);
+}
+
+.calc h3 {
+  color: #fff;
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-dark);
+  margin-top: 18px;
+}
+
+.calc__cell {
+  padding: 14px 16px;
+}
+
+.calc__cell + .calc__cell {
+  border-left: 1px solid var(--rule-dark);
+}
+
+.calc label,
+.calc__cell .label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--on-dark-muted);
+}
+
+.calc__input {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.calc input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid var(--signal);
+  background: none;
+  color: #fff;
+  font: 600 1.5rem var(--mono);
+  outline: none;
+}
+
+.calc__input span,
+.calc__out span {
+  font-family: var(--mono);
+  color: var(--on-dark-muted);
+}
+
+.calc__out b {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--signal);
+}
+
+.calc__note {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 560px) {
+  .calc__row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc__cell + .calc__cell {
+    border-left: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+}
+
+/* 7. Ticket de caisse : la valeur s'additionne, puis le vrai prix ---- */
+.receipt {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 34px 26px 30px;
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  /* Bords dentelés en haut et en bas */
+  -webkit-mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+  mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+}
+
+.receipt__brand {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.receipt__meta {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--nuit);
+  text-align: center;
+  color: var(--muted);
+}
+
+.receipt__lines {
   list-style: none;
 }
 
-.checks li,
-.crosses li {
-  position: relative;
-  margin: 12px 0;
-  padding-left: 34px;
+.receipt__lines li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
 }
 
-.checks li::before,
-.crosses li::before {
+/* Pointillés entre le libellé et la valeur, comme sur un vrai ticket */
+.receipt__lines li::after {
   content: "";
-  position: absolute;
-  top: 3px;
-  left: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+  flex: 1;
+  order: 1;
+  border-bottom: 1px dotted var(--muted);
 }
 
-.checks li::before {
-  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1628' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 13px no-repeat;
+.receipt__lines span:last-child {
+  order: 2;
+  white-space: nowrap;
 }
 
-.crosses li::before {
-  background: var(--loss-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c93d3a' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 12px no-repeat;
-}
-
-.checks--spaced {
+.receipt__total {
+  display: flex;
+  justify-content: space-between;
   margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--nuit);
 }
 
-/* ---------- Cartes et encadrés ---------- */
-.card {
-  padding: 28px 24px;
-  border-radius: var(--radius);
-  background: var(--tint);
+.receipt__total s {
+  color: var(--loss);
+  text-decoration-thickness: 2px;
 }
 
-.card--white {
-  background: #fff;
-  box-shadow: var(--shadow);
-}
-
-.prob-box {
-  padding: 24px 26px;
-  border-left: 6px solid var(--accent);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: var(--shadow);
-}
-
-.prob-box--spaced {
-  margin-top: 26px;
-}
-
-blockquote {
-  margin: 20px 0;
-  padding: 22px 24px;
-  border-radius: 16px;
-  background: var(--tint);
-  font-style: italic;
-  font-weight: 500;
-}
-
-.val {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* ---------- Bloc prix ---------- */
-.price-box {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 30px;
-  align-items: center;
-  margin-top: 34px;
-  padding: 32px 28px;
-  border: 2px solid var(--line);
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 0 0 6px var(--tint), var(--shadow);
-}
-
-@media (max-width: 820px) {
-  .price-box {
-    grid-template-columns: 1fr;
-  }
-}
-
-.price {
+.receipt__pay {
+  margin-top: 16px;
+  padding: 16px 0 6px;
+  border-top: 3px double var(--nuit);
   text-align: center;
 }
 
-.price__now {
-  font-size: clamp(2rem, 9vw, 3.4rem);
-  white-space: nowrap;
+.receipt__pay .label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.receipt__price {
+  display: block;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(3rem, 13vw, 4.2rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -1px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.receipt__day {
+  display: block;
+  margin-top: 8px;
   color: var(--accent);
 }
 
-.price__instead {
-  margin-top: 8px;
-  font-weight: 600;
-  text-transform: uppercase;
+.receipt__foot {
+  margin-top: 16px;
+  text-align: center;
   color: var(--muted);
 }
 
-.price__was {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--loss);
-  text-decoration: line-through;
-  text-decoration-thickness: 3px;
-}
-
-.price__once {
-  margin-top: 6px;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-/* ---------- Sceau de garantie ---------- */
-.guarantee {
+/* 8. Tampon de garantie -------------------------------------------- */
+.stamp {
+  position: relative;
   display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 30px;
-  align-items: center;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 32px;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: var(--shadow);
+  width: 190px;
+  height: 190px;
+  place-items: center;
+  color: var(--accent);
+  transform: rotate(-9deg);
 }
 
-.guarantee h2 {
-  margin-bottom: 12px;
-  text-align: left;
+.stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.seal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  height: 160px;
-  margin: 0 auto;
-  border: 8px solid var(--signal);
-  border-radius: 50%;
-  background: var(--nuit);
-  color: #fff;
-  box-shadow: 0 0 0 6px var(--tint);
-  font-weight: 800;
-  line-height: 1.1;
+.stamp__text {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  fill: currentColor;
+}
+
+.stamp__core {
+  position: relative;
   text-align: center;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
   text-transform: uppercase;
 }
 
-.seal__big {
-  font-size: 2.6rem;
+.stamp__core b {
+  display: block;
+  font-size: 4rem;
 }
 
-.seal__small {
-  margin-top: 4px;
-  padding: 0 12px;
-  font-size: 0.75rem;
+/* Grain d'encre : le tampon ne doit pas avoir l'air imprimé par ordinateur */
+.stamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 9 -5'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: lighten;
+  pointer-events: none;
 }
 
-@media (max-width: 700px) {
-  .guarantee {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .guarantee h2 {
-    text-align: center;
-  }
+.alt .stamp::after {
+  filter: brightness(0.96);
 }
 
-/* ---------- FAQ (accordéon natif <details>) ---------- */
+/* 9. Grille des 27 places ------------------------------------------- */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  max-width: 420px;
+  margin: 20px 0 10px;
+  list-style: none;
+}
+
+.seats li {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ambre);
+}
+
+.seats li.is-taken {
+  background: var(--ambre);
+}
+
+/* 10. Bandeau défilant ---------------------------------------------- */
+.ticker {
+  overflow: hidden;
+  padding: 12px 0;
+  border-block: 1px solid var(--nuit);
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__track {
+  display: inline-flex;
+  animation: ticker 32s linear infinite;
+}
+
+.ticker__track span {
+  padding-right: 28px;
+}
+
+.ticker__track span::after {
+  content: "✕";
+  padding-left: 28px;
+  opacity: 0.5;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* 11. FAQ ------------------------------------------------------------ */
 .faq {
-  max-width: 820px;
-  margin: 0 auto;
+  border-top: 1px solid var(--rule-strong);
 }
 
 .faq details {
-  margin-bottom: 14px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(10, 22, 40, 0.06);
+  border-bottom: 1px solid var(--rule);
 }
 
 .faq summary {
-  position: relative;
-  padding: 20px 56px 20px 22px;
-  font-weight: 700;
+  display: grid;
+  grid-template-columns: 1fr 32px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.25;
   list-style: none;
   cursor: pointer;
 }
@@ -296,36 +708,23 @@ blockquote {
 
 .faq summary::after {
   content: "+";
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--accent);
-  font-weight: 800;
-  line-height: 1;
-  transform: translateY(-50%);
-}
-
-.faq details[open] summary {
-  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-style: normal;
+  text-align: right;
+  transition: transform 0.2s ease;
 }
 
 .faq details[open] summary::after {
-  content: "–";
+  transform: rotate(45deg);
 }
 
 .faq__answer {
-  padding: 0 22px 22px;
-  color: var(--encre);
+  max-width: 680px;
+  padding: 0 0 22px;
 }
 
-/* ---------- Barre d'achat collante (mobile) ---------- */
+/* 12. Barre d'achat mobile, bouton WhatsApp --------------------------- */
 .sticky {
   position: fixed;
   right: 0;
@@ -333,81 +732,70 @@ blockquote {
   left: 0;
   z-index: 50;
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  align-items: stretch;
+  border-top: 1px solid var(--rule-dark);
   background: var(--nuit);
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+  padding-bottom: env(safe-area-inset-bottom);
   transform: translateY(110%);
-  visibility: hidden; /* hors de l'écran = hors du clavier et des lecteurs d'écran */
+  visibility: hidden;
   transition: transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .sticky.is-visible {
-  transform: translateY(0);
+  transform: none;
   visibility: visible;
   transition: transform 0.25s ease, visibility 0s;
 }
 
 .sticky__price {
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
+  padding: 10px 16px;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
   white-space: nowrap;
   color: #fff;
 }
 
 .sticky__price small {
-  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-stretch: normal;
+  font-weight: 400;
   white-space: normal;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #9fb0c6;
+  color: var(--on-dark-muted);
 }
 
 .sticky .btn {
-  flex-shrink: 0;
-  padding: 13px 20px;
-  font-size: 0.82rem;
-  box-shadow: none;
+  flex: 1;
+  justify-content: flex-end;
+  font-size: 1.1rem;
 }
 
-@media (max-width: 820px) {
+.sticky .btn__text {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.sticky .btn__go {
+  flex-basis: 48px;
+}
+
+.sticky__short {
+  display: none;
+}
+
+@media (max-width: 860px) {
   .sticky {
     display: flex;
   }
-}
-
-/* Chemin du fichier attendu, affiché sous l'étiquette [NEED] */
-.ph small {
-  display: block;
-  margin-top: 8px;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-/* Une fois l'image trouvée, le cadre pointillé disparaît */
-.ph.has-img {
-  display: block;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.ph.has-img img {
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-}
-
-/* Très petits écrans : la barre garde seulement le prix et le bouton */
-.sticky__short {
-  display: none;
 }
 
 @media (max-width: 380px) {
@@ -421,10 +809,57 @@ blockquote {
   }
 }
 
-/* Emplacement d'image avec un contenu de remplacement déjà présentable
-   (ex. le téléphone dessiné en HTML) : pas de cadre [NEED] */
-.slot.has-img img {
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
+.wa {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--nuit);
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: bottom 0.25s ease;
+}
+
+.wa svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 860px) {
+  .wa {
+    padding: 9px;
+  }
+
+  .wa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  body.has-sticky .wa {
+    bottom: 78px;
+  }
+}
+
+/* Moyens de paiement : écrits comme sur un ticket */
+.pay {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.dark .pay {
+  color: var(--on-dark-muted);
 }
