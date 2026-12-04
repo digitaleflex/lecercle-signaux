@@ -5,6 +5,8 @@
    3. Lien du bon de commande sur tous les boutons d'achat
    4. Compteur des places restantes
    5. Barre d'achat collante sur mobile
+   6. Calculateur de mise
+   7. Bouton WhatsApp
    ============================================================ */
 
 (function () {
@@ -121,8 +123,48 @@
     if (!sticky || !hero || !("IntersectionObserver" in window)) return;
 
     new IntersectionObserver(function (entries) {
-      sticky.classList.toggle("is-visible", !entries[0].isIntersecting);
+      var visible = !entries[0].isIntersecting;
+      sticky.classList.toggle("is-visible", visible);
+      document.body.classList.toggle("has-sticky", visible); // remonte le bouton WhatsApp
     }).observe(hero);
+  }
+
+  /* 6. Calculateur de mise -------------------------------------- */
+  function formatFcfa(n) {
+    // Espaces entre les milliers, sans dépendre de la langue du téléphone
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+  }
+
+  function setCalculator() {
+    var input = document.getElementById("calc-capital");
+    var output = document.getElementById("calc-result");
+    if (!input || !output) return;
+
+    var pct = typeof config.risquePct === "number" ? config.risquePct : 1;
+    document.querySelectorAll(".js-risk").forEach(function (el) {
+      el.textContent = String(pct).replace(".", ",");
+    });
+
+    function update() {
+      var capital = parseInt(input.value.replace(/\D/g, ""), 10) || 0;
+      // Réaffiche le nombre avec ses espaces, curseur en fin de saisie
+      input.value = capital ? formatFcfa(capital).replace(" FCFA", "") : "";
+      output.textContent = formatFcfa((capital * pct) / 100);
+    }
+
+    input.addEventListener("input", update);
+    update();
+  }
+
+  /* 7. Bouton WhatsApp ------------------------------------------ */
+  function setWhatsApp() {
+    var button = document.getElementById("wa");
+    var number = String(config.whatsappNumber || "").replace(/\D/g, "");
+    if (!button || !number) return;
+
+    button.href = "https://wa.me/" + number +
+      (config.whatsappMessage ? "?text=" + encodeURIComponent(config.whatsappMessage) : "");
+    button.hidden = false;
   }
 
   setVideo();
@@ -130,4 +172,6 @@
   setCheckoutLinks();
   setCounter();
   setStickyBar();
+  setCalculator();
+  setWhatsApp();
 })();

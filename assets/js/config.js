@@ -25,4 +25,16 @@ window.CERCLE_CONFIG = {
      Exemple : 12 affiche « Plus que 12 places sur 27 ».
      null masque le compteur. À mettre à jour à la main. */
   placesRestantes: null,
+
+  /* Numéro WhatsApp pour le bouton « Une question ? », au format international
+     sans « + » ni espaces. Exemple : "22890123456".
+     Vide ("") = le bouton n'apparaît pas. */
+  whatsappNumber: "",
+
+  /* Message déjà écrit quand le visiteur ouvre WhatsApp. */
+  whatsappMessage: "Bonjour, j'ai une question sur le Cercle Signaux X.",
+
+  /* Calculateur de mise : part du capital à risquer au maximum par trade (en %).
+     À faire valider par Emerson avant la mise en ligne. */
+  risquePct: 1,
 };

@@ -1,0 +1,468 @@
+/* ============================================================
+   CONVERSION · blocs ajoutés pour lever les doutes et faire agir
+   1. Téléphone « exemple de signal » (remplace le mockup tant qu'il manque)
+   2. Calculateur de mise
+   3. Ancrage du prix au jour
+   4. Étapes après le paiement
+   5. Frise de la garantie
+   6. Moyens de paiement
+   7. Bouton WhatsApp
+   ============================================================ */
+
+/* 1. Téléphone : exemple de signal ------------------------------ */
+.phone {
+  width: min(300px, 100%);
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 40px;
+  background: #050c17;
+  box-shadow: 0 30px 60px rgba(10, 22, 40, 0.35), inset 0 0 0 2px #22344d;
+}
+
+.phone__screen {
+  overflow: hidden;
+  padding: 18px 14px 16px;
+  border-radius: 30px;
+  background: var(--nuit);
+  color: #c9d4e3;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.phone__notch {
+  width: 80px;
+  height: 6px;
+  margin: -4px auto 14px;
+  border-radius: 999px;
+  background: #22344d;
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.phone__app img {
+  width: 26px;
+  height: 26px;
+}
+
+.phone__app small {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1b2d47;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9fb0c6;
+}
+
+.signal-card {
+  padding: 14px;
+  border: 1px solid rgba(25, 195, 125, 0.35);
+  border-radius: 16px;
+  background: var(--encre);
+}
+
+.signal-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.signal-card__pair {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.signal-card__side {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--nuit);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.signal-card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.signal-card dt {
+  color: #8496ad;
+}
+
+.signal-card dd {
+  font-weight: 700;
+  color: #fff;
+  text-align: right;
+}
+
+.signal-card dd.is-stop {
+  color: #ff8a87;
+}
+
+.signal-card dd.is-target {
+  color: var(--signal);
+}
+
+.signal-card__ai {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #2a3d57;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #1b2d47;
+}
+
+.voice__play {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230a1628'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.voice__wave {
+  flex: 1;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cg stroke='%236f819a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 7v4M5 4v10M9 6v6M13 2v14M17 5v8M21 7v4M25 3v12M29 6v6M33 4v10M37 7v4M41 2v14M45 5v8M49 7v4M53 4v10M57 6v6'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% repeat-x;
+}
+
+.voice small {
+  color: #8496ad;
+}
+
+.phone__mise {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 181, 71, 0.12);
+  color: #ffd79a;
+}
+
+/* 2. Calculateur de mise ----------------------------------------- */
+.calc {
+  max-width: 820px;
+  margin: 34px auto 0;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: var(--nuit);
+  color: #c9d4e3;
+}
+
+.calc h3 {
+  color: #fff;
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: end;
+  margin-top: 18px;
+}
+
+.calc label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9fb0c6;
+}
+
+.calc__input {
+  display: flex;
+  align-items: center;
+  border: 2px solid #22344d;
+  border-radius: 14px;
+  background: var(--encre);
+}
+
+.calc__input:focus-within {
+  border-color: var(--signal);
+}
+
+.calc input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 1.2rem var(--font);
+  outline: none;
+}
+
+.calc__input span {
+  padding-right: 14px;
+  font-weight: 700;
+  color: #6f819a;
+}
+
+.calc__out {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(25, 195, 125, 0.12);
+}
+
+.calc__out b {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--signal);
+}
+
+.calc__note {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #8496ad;
+}
+
+@media (max-width: 560px) {
+  .calc__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Ancrage du prix au jour -------------------------------------- */
+.per-day {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.final-offer .per-day {
+  background: rgba(25, 195, 125, 0.14);
+  color: #a7f0cf;
+}
+
+/* 4. Étapes après le paiement ------------------------------------- */
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 860px;
+  margin: 22px auto 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.next-steps li {
+  position: relative;
+  padding: 18px 16px 16px 58px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.next-steps li::before {
+  counter-increment: next;
+  content: counter(next);
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--nuit);
+  color: var(--signal);
+  font-weight: 800;
+}
+
+.next-steps b {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .next-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5. Frise de la garantie ------------------------------------------ */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 860px;
+  margin: 26px auto 0;
+  list-style: none;
+  text-align: center;
+}
+
+.timeline li {
+  position: relative;
+  padding: 34px 10px 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* La ligne relie les points */
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--line);
+}
+
+.timeline li:last-child::after {
+  display: none;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.timeline b {
+  display: block;
+  color: var(--nuit);
+}
+
+@media (max-width: 560px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: left;
+  }
+
+  .timeline li {
+    padding: 0 0 0 36px;
+  }
+
+  .timeline li::before {
+    left: 0;
+  }
+
+  .timeline li::after {
+    top: 20px;
+    left: 9px;
+    width: 3px;
+    height: calc(100% + 18px);
+  }
+}
+
+/* 6. Moyens de paiement --------------------------------------------- */
+.pay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.pay li {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--encre);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pay li.pay__secure {
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+.final-offer .pay li {
+  border-color: #22344d;
+  background: var(--encre);
+  color: #e6edf6;
+}
+
+.final-offer .pay li.pay__secure {
+  background: none;
+  color: #9fb0c6;
+}
+
+/* 7. Bouton WhatsApp ----------------------------------------------- */
+.wa {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--nuit);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(10, 22, 40, 0.25);
+  transition: bottom 0.25s ease;
+}
+
+.wa[hidden] {
+  display: none;
+}
+
+.wa svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+/* Au-dessus de la barre d'achat mobile quand elle est affichée */
+@media (max-width: 820px) {
+  .wa {
+    padding: 12px;
+  }
+
+  .wa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  body.has-sticky .wa {
+    bottom: 86px;
+  }
+}

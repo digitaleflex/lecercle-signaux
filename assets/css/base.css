@@ -4,17 +4,30 @@
    ============================================================ */
 
 :root {
-  --blue: #038ef0;
-  --blue-dark: #0272c2;
-  --blue-light: #e6f3fe;
-  --blue-soft: #cde6fb;
-  --bg-alt: #f4f9ff;
-  --text: #2a2a2a;
-  --muted: #5b5f66;
-  --red: #e02424;
-  --green: #14a44d;
+  /* Charte « Signal » : voir brand/charte.html
+     Nuit   = fond sombre, titres, texte
+     Signal = boutons d'achat, gains, coches (texte Nuit dessus, jamais blanc)
+     Ambre  = urgence uniquement (27 places)
+     Corail = pertes, croix, prix barré */
+  --nuit: #0a1628;
+  --encre: #13233a;
+  --signal: #19c37d;
+  --signal-hover: #14ad6e;
+  --accent: #087a4b;        /* vert lisible sur fond clair (titres, liens) */
+  --accent-dark: #06603b;
+  --tint: #e7f7ef;          /* fond vert très clair */
+  --line: #dce3ec;
+  --mist: #f3f6fa;          /* fond des sections alternées */
+  --ambre: #ffb547;
+  --ambre-ink: #8a5300;
+  --loss: #c93d3a;          /* corail foncé, lisible en texte */
+  --loss-soft: #fde8e7;
+  --gain: #087a4b;
+  --text: #0a1628;
+  --muted: #55637a;
   --radius: 20px;
-  --shadow: 0 10px 30px rgba(20, 60, 100, 0.08);
+  --shadow: 0 10px 30px rgba(10, 22, 40, 0.08);
+  --font: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
 /* Reset */
@@ -31,7 +44,7 @@ html {
 }
 
 body {
-  font-family: "Montserrat", Arial, sans-serif;
+  font-family: var(--font);
   font-size: 17px;
   overflow-wrap: break-word;
   line-height: 1.65;
@@ -50,12 +63,12 @@ img {
 }
 
 a {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 /* Contour visible au clavier, invisible au toucher */
 :focus-visible {
-  outline: 3px solid var(--blue-dark);
+  outline: 3px solid var(--accent-dark);
   outline-offset: 3px;
 }
 
@@ -81,8 +94,8 @@ h1 {
   font-size: clamp(1.7rem, 7vw, 3rem);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: 0.5px;
-  color: var(--blue);
+  letter-spacing: -0.5px;
+  color: var(--nuit);
 }
 
 h2 {
@@ -91,8 +104,13 @@ h2 {
   font-weight: 800;
   line-height: 1.25;
   text-align: center;
-  text-transform: uppercase;
-  color: var(--blue);
+  letter-spacing: -0.3px;
+  color: var(--nuit);
+}
+
+h2 .accent,
+h1 .accent {
+  color: var(--accent);
 }
 
 h3 {
@@ -100,8 +118,7 @@ h3 {
   font-size: 1.15rem;
   font-weight: 800;
   line-height: 1.3;
-  text-transform: uppercase;
-  color: var(--blue);
+  color: var(--nuit);
 }
 
 p + p {
@@ -112,7 +129,7 @@ p + p {
   font-size: clamp(1.05rem, 2.6vw, 1.3rem);
   font-weight: 700;
   line-height: 1.45;
-  color: #3a3a3a;
+  color: var(--encre);
 }
 
 .sub {
@@ -125,7 +142,7 @@ p + p {
 
 /* Utilitaires */
 .center { text-align: center; }
-.blue { color: var(--blue); }
+.accent { color: var(--accent); }
 .muted { color: var(--muted); }
 .nowrap { white-space: nowrap; }
 .h2-left { text-align: left; }
@@ -163,7 +180,7 @@ section {
 }
 
 .alt {
-  background: var(--bg-alt);
+  background: var(--mist);
 }
 
 .two {

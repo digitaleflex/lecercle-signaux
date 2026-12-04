@@ -9,7 +9,7 @@ Tant qu'une image manque, la page affiche à sa place un cadre en pointillés `[
 ```
 assets/img/
 ├── mockups/
-│   ├── telephone-signal       S2-S3 · Téléphone avec une alerte de signal, la note vocale et le calculateur
+│   ├── telephone-signal       S2-S3 · Facultatif : remplace le téléphone dessiné en HTML (alerte de signal)
 │   ├── cercle                 S13   · Visuel 3D du Cercle Signaux X (bloc prix)
 │   └── cercle-accelerateurs   S15   · Visuel 3D « box » du Cercle + 7 accélérateurs (bloc prix)
 ├── emerson/
@@ -23,7 +23,7 @@ assets/img/
 └── partage.jpg                       Aperçu affiché quand le lien est partagé (WhatsApp, Facebook)
 ```
 
-`partage.jpg` est un cas à part : il n'apparaît pas sur la page, et son nom et son format sont fixes (JPG, 1200 × 630 px). Une fois le domaine choisi, son adresse complète doit être indiquée dans la balise `og:image` de `index.html` (Facebook et WhatsApp l'exigent).
+`partage.jpg` est un cas à part : il n'apparaît pas sur la page, et son nom et son format sont fixes (JPG, 1200 × 630 px). Une version aux couleurs de la marque est déjà en place ; elle peut être remplacée par une version avec la photo d'Emerson. Une fois le domaine choisi, son adresse complète doit être indiquée dans la balise `og:image` de `index.html` (Facebook et WhatsApp l'exigent).
 
 ## Formats acceptés
 
@@ -47,6 +47,8 @@ Tant que le nom n'a pas d'extension, la page essaie jusqu'à 4 formats, ce qui c
 ```
 
 La page ne fait alors plus qu'un seul essai par image.
+
+Pour la façon de photographier Emerson (lumière, fond, tenue, cadrage), voir la partie 06 de [`docs/charte-graphique.html`](../../docs/charte-graphique.html).
 
 ## Tailles conseillées
 

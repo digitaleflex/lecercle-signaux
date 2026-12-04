@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cercle Signaux X : copie les trades d'une équipe pro</title>
 <meta name="description" content="Copie chaque jour, depuis ton téléphone, les trades d'une équipe de traders vérifiés par une IA. 15 000 FCFA, accès à vie, garantie 14 jours.">
-<meta name="theme-color" content="#038ef0">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <!-- Aperçu du lien quand il est partagé (WhatsApp, Facebook, Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -16,10 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/conversion.css">
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
@@ -27,15 +31,20 @@
 
 <main>
 
+<!-- Bandeau d'annonce : rappelle dès l'arrivée la rareté des 27 places -->
+<div class="announce">Les 7 accélérateurs sont offerts aux <span class="nowrap">27 premiers inscrits</span></div>
+
 <!-- S1 · HERO -->
 <header class="hero">
   <div class="wrap">
-    <h1>LE CERCLE <span class="nowrap">SIGNAUX X</span></h1>
+    <img class="hero__logo" src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="190" height="52">
+    <p class="eyebrow">Signaux Forex et indices, vérifiés par IA</p>
+    <h1>Le Cercle <span class="nowrap accent">Signaux X</span></h1>
     <p class="lead">Le cercle qui te permet, partout en Afrique francophone, d'aller chercher un revenu en plus en copiant chaque jour les trades d'une équipe de traders, vérifiés un par un par une IA.</p>
     <p class="hero__desc">Avec ton téléphone, sans ordinateur, sans avoir jamais tradé, et une seule envie : arrêter de tourner en rond.</p>
 
     <div class="video-box">
-      <div class="video-box__label">Regarde la vidéo ci-dessous</div>
+      <div class="video-box__label"><span>Regarde la vidéo ci-dessous</span><span class="video-box__sound">Active le son</span></div>
       <!-- La vidéo se règle dans assets/js/config.js (vslUrl) -->
       <div class="video" id="vsl">
         <div class="video__play" aria-hidden="true"></div>
@@ -47,11 +56,41 @@
   </div>
 </header>
 
+<!-- Bande de preuves : chiffres repris de la section « Emerson, ton mentor » (à confirmer, issue #11) -->
+<div class="proof">
+  <ul class="wrap proof__list">
+    <li><b>1 000+</b><span>élèves formés</span></li>
+    <li><b>7 ans</b><span>de la même méthode</span></li>
+    <li><b>10+</b><span>traders dans l'équipe</span></li>
+    <li><b>14 jours</b><span>pour essayer, sans risque</span></li>
+  </ul>
+</div>
+
 <!-- S2 + S3 · RECADRAGE + IMAGINE -->
 <section>
   <div class="wrap two">
     <div>
-      <div class="ph ph--mockup" data-img="assets/img/mockups/telephone-signal" data-alt="Téléphone avec une alerte de signal du Cercle Signaux X"><div><b>[NEED] MOCKUP</b>Téléphone avec une alerte de signal, la note vocale et le calculateur<small>assets/img/mockups/telephone-signal</small></div></div>
+      <!-- Le téléphone ci-dessous est dessiné en HTML. Il est remplacé automatiquement
+           par assets/img/mockups/telephone-signal.(webp|jpg|png) si ce fichier existe. -->
+      <div class="slot" data-img="assets/img/mockups/telephone-signal" data-alt="Téléphone avec une alerte de signal du Cercle Signaux X">
+        <div class="phone" role="img" aria-label="Exemple d'alerte de signal reçue sur le téléphone : paire EUR/USD, achat, avec le prix d'entrée, le stop, l'objectif, la vérification par Signaux X AI et la note vocale d'Emerson">
+          <div class="phone__screen" aria-hidden="true">
+            <div class="phone__notch"></div>
+            <div class="phone__app"><img src="assets/brand/favicon.svg" alt="">Cercle Signaux X<small>Exemple</small></div>
+            <div class="signal-card">
+              <div class="signal-card__head"><span class="signal-card__pair">EUR/USD</span><span class="signal-card__side">ACHAT</span></div>
+              <dl>
+                <dt>Entrée</dt><dd>1.0842</dd>
+                <dt>Stop</dt><dd class="is-stop">1.0822</dd>
+                <dt>Objectif</dt><dd class="is-target">1.0882</dd>
+              </dl>
+              <div class="signal-card__ai">✔ Vérifié par Signaux X AI</div>
+            </div>
+            <div class="voice"><span class="voice__play"></span><span class="voice__wave"></span><small>0:42</small></div>
+            <div class="phone__mise">Mise conseillée : 1 % de ton capital</div>
+          </div>
+        </div>
+      </div>
       <div class="quote-bubble quote-bubble--overlap">
         Ce n'est pas de la loterie.<br>C'est un <strong>système</strong>.<br><br>Et ce système tient maintenant dans ton téléphone, avec le <strong>Cercle Signaux X</strong>.
       </div>
@@ -215,6 +254,23 @@
 
     <p class="center step-summary">En 3 étapes, le Cercle te donne un cadre, une équipe et un système.</p>
     <p class="signature">Tu copies, tu colles, tu encaisses.</p>
+
+    <!-- Calculateur de mise : le pourcentage se règle dans config.js (risquePct) -->
+    <div class="calc" id="calc">
+      <h3>Essaie : combien mettre sur un trade ?</h3>
+      <p>Entre ce que tu as sur ton compte de trading. Dans le Cercle, le calculateur fait ce calcul pour chaque signal.</p>
+      <div class="calc__row">
+        <div>
+          <label for="calc-capital">Ton capital</label>
+          <div class="calc__input"><input id="calc-capital" type="text" inputmode="numeric" value="50 000" autocomplete="off"><span>FCFA</span></div>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          Risque maximum sur ce trade
+          <b id="calc-result">500 FCFA</b>
+        </div>
+      </div>
+      <p class="calc__note">Règle de prudence : ne jamais risquer plus de <span class="js-risk">1</span> % de ton capital sur un seul trade.</p>
+    </div>
   </div>
 </section>
 
@@ -271,7 +327,12 @@
     </div>
 
     <div class="access"><span>Accès immédiat</span><span>À vie</span><span>100 % sur ton téléphone</span></div>
-    <p class="center narrow"><strong>Dès ton inscription :</strong> tu reçois ton accès, tu regardes la vidéo de démarrage, tu copies ton premier signal.</p>
+    <p class="center narrow"><strong>Dès ton inscription :</strong></p>
+    <ol class="next-steps">
+      <li><b>Tu paies</b>Mobile Money, carte ou crypto, depuis ton téléphone.</li>
+      <li><b>Tu reçois ton accès</b>Tout de suite, avec la vidéo de démarrage.</li>
+      <li><b>Tu copies ton premier signal</b>Le jour même, avec la mise calculée.</li>
+    </ol>
 
     <div class="price-box">
       <div>
@@ -290,9 +351,10 @@
         <div class="price__instead">au lieu de</div>
         <div class="price__was">487 800 FCFA</div>
         <div class="price__once">Une seule fois · accès à vie</div>
+        <div class="per-day">Soit moins de 42 FCFA par jour la première année</div>
       </div>
     </div>
-    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a></div>
+    <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a><ul class="pay" aria-label="Moyens de paiement"><li>Mobile Money</li><li>Wave</li><li>Carte</li><li>Crypto</li><li class="pay__secure">🔒 Paiement sécurisé</li></ul></div>
   </div>
 </section>
 
@@ -333,6 +395,7 @@
         <div class="price__instead">au lieu de</div>
         <div class="price__was">567 800 FCFA</div>
         <div class="price__once">Une seule fois · accès à vie</div>
+        <div class="per-day">Soit moins de 42 FCFA par jour la première année</div>
       </div>
     </div>
     <div class="cta"><a class="btn btn--big js-cta" href="#offre">Je sécurise ma place parmi les 27</a></div>
@@ -375,6 +438,11 @@
         <p><strong>Tu prends zéro risque sur ton inscription : c'est Emerson qui le prend à ta place.</strong></p>
       </div>
     </div>
+    <ol class="timeline">
+      <li><b>Jour 0</b>Tu rejoins et tu copies tes premiers signaux.</li>
+      <li><b>Jusqu'au jour 14</b>Tu testes tout : signaux, notes vocales, live.</li>
+      <li><b>Pas convaincu ?</b>Un message suffit : remboursé sous 7 jours.</li>
+    </ol>
   </div>
 </section>
 
@@ -389,7 +457,7 @@
         <li>Parti de 16 élèves, il en a formé plus de 1 000, partout en Afrique francophone.</li>
         <li>Il dirige une équipe de plus de 10 traders, qui cumulent plus de 15 ans d'expérience.</li>
       </ul>
-      <div class="why"><strong class="blue">Pourquoi le Cercle ?</strong> Parce qu'Emerson a connu le coach qui disparaît. Il a créé un endroit où ceux qui veulent un revenu en plus copient des trades vérifiés, avec une équipe qui reste.</div>
+      <div class="why"><strong class="accent">Pourquoi le Cercle ?</strong> Parce qu'Emerson a connu le coach qui disparaît. Il a créé un endroit où ceux qui veulent un revenu en plus copient des trades vérifiés, avec une équipe qui reste.</div>
     </div>
   </div>
 </section>
@@ -450,7 +518,8 @@
       <div class="final-offer__name">Le Cercle Signaux X</div>
       <div class="final-offer__price">15 000 FCFA</div>
       <p><strong>Une fois, accès à vie</strong><br>+ 7 accélérateurs pour les 27 premiers</p>
-      <div class="cta cta--tight"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a><small>Mobile Money · Carte · Crypto — accès immédiat</small></div>
+      <div class="per-day">Moins de 42 FCFA par jour la première année</div>
+      <div class="cta cta--tight"><a class="btn btn--big js-cta" href="#offre">Je rejoins le Cercle maintenant</a><ul class="pay" aria-label="Moyens de paiement"><li>Mobile Money</li><li>Wave</li><li>Carte</li><li>Crypto</li><li class="pay__secure">🔒 Paiement sécurisé</li></ul></div>
     </div>
   </div>
 </section>
@@ -474,6 +543,7 @@
 
 <footer class="footer">
   <div class="wrap">
+    <img class="footer__logo" src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="150" height="41" loading="lazy">
     <div class="footer__risk"><b>Avertissement sur les risques :</b> le trading sur le Forex et les indices synthétiques comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les signaux partagés dans le Cercle Signaux X sont fournis à titre éducatif et ne constituent pas un conseil en investissement personnalisé. N'investis que l'argent que tu peux te permettre de perdre.</div>
     <p>Ce site n'appartient pas à Facebook et n'est pas affilié à Facebook Inc. Le contenu de ce site n'a pas été vérifié par Facebook. Facebook est une marque déposée de Meta Platforms, Inc.</p>
     <!-- Liens à renseigner quand les pages existent (issue #8) -->
@@ -492,6 +562,12 @@
   <div class="sticky__price">15 000 FCFA<small>Accès à vie · Garantie 14 jours</small></div>
   <a class="btn js-cta" href="#offre"><span class="sticky__long">Je rejoins le Cercle</span><span class="sticky__short">Rejoindre</span></a>
 </div>
+
+<!-- Bouton WhatsApp : s'affiche seulement si whatsappNumber est renseigné dans config.js -->
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" hidden>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="16" fill="#19c37d"/><path fill="#0a1628" d="M16 7.5a8.4 8.4 0 0 0-7.2 12.7L7.6 24.5l4.4-1.2A8.4 8.4 0 1 0 16 7.5Zm4.9 11.9c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.6 11.5 11.5 0 0 1-4.4-3.9c-.3-.5-1-1.4-1-2.6s.7-1.9.9-2.1a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1Z"/></svg>
+  <span>Une question ?</span>
+</a>
 
 </body>
 </html>

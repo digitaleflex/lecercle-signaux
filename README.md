@@ -13,14 +13,20 @@ Site statique : HTML, CSS et JavaScript, sans framework ni étape de build.
 │   ├── css/
 │   │   ├── base.css           # Variables (couleurs, police), reset, typographie, grilles
 │   │   ├── components.css     # Éléments réutilisés : boutons, listes, prix, garantie, FAQ, barre mobile
-│   │   └── sections.css       # Styles propres à chaque section, dans l'ordre de la page
+│   │   ├── sections.css       # Styles propres à chaque section, dans l'ordre de la page
+│   │   └── conversion.css     # Blocs de conversion : téléphone signal, calculateur, garantie, paiement, WhatsApp
 │   ├── js/
 │   │   ├── config.js          # Réglages : vidéo, lien du bon de commande, compteur des 27 places
-│   │   └── main.js            # Comportements : vidéo, images, liens d'achat, compteur, barre mobile
+│   │   └── main.js            # Comportements : vidéo, images, liens d'achat, compteur, barre mobile, calculateur, WhatsApp
+│   ├── brand/                 # Logo, symbole, favicons (SVG + PNG)
 │   └── img/                   # Images : voir assets/img/README.md
 │       ├── mockups/           # Visuels du produit (téléphone, mockups 3D)
 │       ├── emerson/           # Photos d'Emerson
-│       └── temoignages/       # Captures des témoignages
+│       ├── temoignages/       # Captures des témoignages
+│       └── partage.jpg        # Aperçu des partages WhatsApp / Facebook (aux couleurs de la marque)
+├── docs/
+│   ├── charte-graphique.html  # Charte graphique + guide photo et vidéo
+│   └── charte-graphique.pdf   # La même, à envoyer au commanditaire et au vidéaste
 └── README.md
 ```
 
@@ -34,8 +40,19 @@ Tout se fait dans `assets/js/config.js` :
 | `checkoutUrl` | Lien du bon de commande, appliqué à tous les boutons d'achat | `#offre` (provisoire) |
 | `placesTotal` | Nombre de places donnant droit aux 7 accélérateurs | `27` |
 | `placesRestantes` | Affiche « Plus que X places sur 27 » ; `null` masque le compteur | `null` |
+| `whatsappNumber` | Numéro du bouton « Une question ? » (ex. `"22890123456"`) ; vide = bouton masqué | `""` |
+| `whatsappMessage` | Message déjà écrit à l'ouverture de WhatsApp | texte par défaut |
+| `risquePct` | Pourcentage du capital utilisé par le calculateur de mise (à valider par Emerson) | `1` |
 
-Les couleurs et la police se changent dans les variables en haut de `assets/css/base.css`.
+## Identité visuelle
+
+La charte complète est dans [`docs/charte-graphique.html`](docs/charte-graphique.html) (et en PDF). En bref :
+
+- **Couleurs** (variables en haut de `assets/css/base.css`) : Nuit `#0A1628` pour les fonds sombres et les titres, Signal `#19C37D` réservé aux boutons d'achat et aux gains (texte Nuit dessus), Ambre `#FFB547` réservé à l'urgence, Corail `#C93D3A` pour les pertes et les prix barrés.
+- **Police** : Plus Jakarta Sans (Google Fonts).
+- **Logo** : `assets/brand/`, en version claire (`logo.svg`) et pour fond sombre (`logo-blanc.svg`), avec le symbole et les favicons.
+
+La structure de la page reste celle de Freedom Cash IA ; seule l'identité visuelle change, avec quelques blocs ajoutés pour la conversion (voir la charte, partie 05).
 
 ## Ajouter les images
 
@@ -67,7 +84,7 @@ python3 -m http.server 8000
 Les emplacements à remplir sont des cadres en pointillés marqués **[NEED]** dans la page. Le suivi détaillé de chaque élément est dans les [issues du dépôt](https://github.com/digitaleflex/lecercle-signaux/issues).
 
 - [ ] La vidéo VSL (`vslUrl` dans `assets/js/config.js`)
-- [ ] Le mockup du téléphone (`assets/img/mockups/telephone-signal`)
+- [ ] Le mockup du téléphone (`assets/img/mockups/telephone-signal`) : facultatif, un téléphone dessiné en HTML le remplace en attendant
 - [ ] Les 2 mockups 3D (`assets/img/mockups/cercle` et `cercle-accelerateurs`)
 - [ ] Les 2 photos d'Emerson (`assets/img/emerson/`)
 - [ ] Les témoignages, avec accord écrit (`assets/img/temoignages/`)
@@ -76,5 +93,8 @@ Les emplacements à remplir sont des cadres en pointillés marqués **[NEED]** d
 - [ ] Le vrai compteur des 27 places et la règle après la 27e inscription
 - [ ] Les pages légales du pied de page : mentions légales, confidentialité, CGV, politique de remboursement
 - [ ] La validation de l'avertissement sur les risques du trading (pied de page)
-- [ ] L'image de partage `assets/img/partage.jpg` et son adresse complète dans `og:image`
+- [x] L'image de partage `assets/img/partage.jpg` (générée aux couleurs de la marque)
+- [ ] L'adresse complète de `partage.jpg` dans `og:image`, une fois le domaine choisi
+- [ ] La validation des nouveaux textes : bande de chiffres (1 000+, 7 ans, 10+), règle de 1 % du calculateur, « moins de 42 FCFA par jour », moyens de paiement affichés (Wave, carte, crypto)
+- [ ] Le numéro WhatsApp (`whatsappNumber`)
 - [ ] L'extension réelle dans chaque `data-img`, une fois les images définitives en place
