@@ -54,7 +54,7 @@ Tout se fait dans `assets/js/config.js` :
 - **Finitions** : reflet sur les boutons d'achat, barre de progression en haut de l'écran, lueur qui suit le doigt dans le haut de page, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
 
-Aucune bibliothèque : environ 10 Ko de CSS et de JavaScript. Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
+Aucune bibliothèque : environ 17 Ko de CSS et de JavaScript (moins de 5 Ko une fois compressés par l’hébergeur). Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
 
 ## Identité visuelle
 
