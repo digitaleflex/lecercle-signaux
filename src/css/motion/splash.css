@@ -1,4 +1,6 @@
-/* Intro : le logo se trace (une fois par visite) */
+/* Intro : le logo se trace (0,9 s, une fois par visite)
+   Courte exprès : un visiteur venu d'une publicité doit lire le titre
+   en moins d'une seconde. Le hero monte pendant que l'intro s'efface. */
 
 /* 1. Intro --------------------------------------------------------- */
 .splash {
@@ -16,7 +18,7 @@ html.has-intro .splash {
   gap: 18px;
   background: var(--nuit);
   pointer-events: none;
-  animation: splash-out 0.45s ease 1.25s forwards;
+  animation: splash-out 0.3s ease 0.6s forwards;
 }
 
 .splash svg {
@@ -32,18 +34,18 @@ html.has-intro .splash {
 }
 
 .splash__ring {
-  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  animation: draw 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
 }
 
 .splash__line {
-  animation: draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+  animation: draw 0.25s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
 }
 
 .splash__dot {
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0);
-  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
+  animation: pop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
 }
 
 .splash__name {
@@ -53,7 +55,7 @@ html.has-intro .splash {
   letter-spacing: 0.3em;
   color: #fff;
   opacity: 0;
-  animation: fade-in 0.4s ease 0.7s forwards;
+  animation: fade-in 0.25s ease 0.3s forwards;
 }
 
 @keyframes draw { to { stroke-dashoffset: 0; } }

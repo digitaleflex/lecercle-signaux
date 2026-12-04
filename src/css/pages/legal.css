@@ -1,0 +1,135 @@
+/* Pages légales (pages/*.html) : même registre que la page de vente,
+   en version lecture longue. Les passages à compléter sont surlignés. */
+
+.legal-bar {
+  padding: 16px 0;
+  background: var(--nuit);
+}
+
+.legal-bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legal-bar img {
+  width: 150px;
+  height: auto;
+}
+
+.legal-bar a.label {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--on-dark);
+}
+
+.legal {
+  padding: clamp(40px, 8vw, 88px) 0 var(--section);
+}
+
+.legal h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(2.4rem, 10vw, 4.4rem);
+}
+
+.legal h2 {
+  margin: 44px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+}
+
+.legal h3 {
+  margin-top: 24px;
+}
+
+.legal p,
+.legal li {
+  max-width: 68ch;
+}
+
+.legal ul,
+.legal ol {
+  margin: 12px 0;
+  padding-left: 1.3em;
+}
+
+.legal li + li {
+  margin-top: 6px;
+}
+
+.legal dl {
+  display: grid;
+  grid-template-columns: minmax(0, 13em) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+
+.legal dt,
+.legal dd {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.legal dt {
+  padding-right: 16px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 560px) {
+  .legal dl {
+    grid-template-columns: 1fr;
+  }
+
+  .legal dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+/* Avertissement « modèle à faire valider » */
+.legal-draft {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--ambre-ink);
+  background: #fff4de;
+  font-size: 0.95rem;
+}
+
+/* Passage à compléter */
+.todo {
+  padding: 0 4px;
+  background: rgba(255, 181, 71, 0.45);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.legal-updated {
+  color: var(--muted);
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 56px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.legal-links a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+.legal-links a[aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}

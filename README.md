@@ -9,13 +9,15 @@ Site statique : HTML, CSS et JavaScript, sans framework ni dépendance. Le code 
 ```
 .
 ├── index.html                 # La page : 22 sections (S1 à S22)
+├── pages/                     # Pages légales : mentions, confidentialité, CGV, remboursement (modèles à faire valider)
 ├── config.js                  # ⚙️ Réglages : vidéo, bon de commande, 27 places, WhatsApp… (seul fichier à modifier au quotidien)
 ├── src/                       # Code source, un fichier par rôle
 │   ├── css/
-│   │   ├── settings/tokens.css   # Variables de la charte : couleurs, polices, espacements
+│   │   ├── settings/             # Polices hébergées (fonts.css) et variables de la charte (tokens.css)
 │   │   ├── base/                 # Reset, typographie (trois voix), mise en page et pièces
 │   │   ├── components/           # Bouton, registre, téléphone, calculateur, ticket, tampon, 27 places, FAQ, barre mobile…
 │   │   ├── sections/             # Un fichier par section, dans l'ordre de la page (hero, offre, garantie…)
+│   │   ├── pages/                # Mise en forme des pages légales
 │   │   └── motion/               # Animations : intro du logo, apparitions, ticket imprimé, tampon, fenêtre de sortie
 │   └── js/
 │       ├── core/                 # Espace de noms Cercle, outils DOM, stockage, format des nombres, lien WhatsApp
@@ -24,6 +26,7 @@ Site statique : HTML, CSS et JavaScript, sans framework ni dépendance. Le code 
 │       └── app.js                # Démarrage : lance chaque module, isolé des autres
 ├── assets/
 │   ├── dist/                  # ⚠️ Généré par « npm run build » : app.css et app.js, ne pas modifier à la main
+│   ├── fonts/                 # Polices hébergées avec le site (voir assets/fonts/README.md)
 │   ├── brand/                 # Logo, symbole, favicons (SVG + PNG)
 │   └── img/                   # Images : voir assets/img/README.md
 │       ├── mockups/           # Visuels du produit (téléphone, mockups 3D)
@@ -57,7 +60,7 @@ Tout se fait dans `config.js` :
 
 ## Animations
 
-- **Intro** : le logo se dessine (1,7 s), une seule fois par visite.
+- **Intro** : le logo se dessine (0,9 s, le titre monte pendant qu'il s'efface), une seule fois par visite.
 - **Défilement** : les filets se tracent, les blocs apparaissent, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le ticket s'imprime puis sa valeur se barre, le tampon de garantie s'appose, les 27 cases se posent une à une.
 - **Finitions** : bandeau défilant sous le haut de page, reflet sur les boutons d'achat, barre de progression en haut de l'écran, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
@@ -82,14 +85,15 @@ Dépose chaque image dans `assets/img/`, dans le bon sous-dossier et avec le nom
 ## Compatibilité
 
 - **Mobile d'abord** : vérifiée sans débordement de 320 px (petits Android) à 1440 px (ordinateur).
-- **Connexions lentes** : aucun framework, images chargées à la demande, police avec affichage immédiat du texte.
+- **Connexions lentes** : aucun framework, images chargées à la demande, polices hébergées sur le site (aucune connexion à Google), allégées aux seules variantes utilisées et préchargées, texte affiché immédiatement.
+- **Hors connexion de tiers** : la page ne contacte aucun autre service tant que la vidéo n'est pas lancée.
 - **Sans JavaScript** (Opera Mini en mode extrême, par exemple) : la page reste lisible et les boutons mènent à la section de l'offre. Seuls la vidéo, les images, le compteur et la barre mobile dépendent du JavaScript.
 - **Accessibilité** : contour visible au clavier, icônes décoratives masquées aux lecteurs d'écran, tableau comparatif lu « Oui / Non », zones de clic d'au moins 44 px, animations réduites si le téléphone le demande.
 - **Partage** : titre, description et image d'aperçu pour WhatsApp et Facebook (voir `partage.jpg` dans `assets/img/README.md`).
 
 ## Voir la page en local
 
-Ouvrir `index.html` dans un navigateur, ou lancer un petit serveur :
+Lancer un petit serveur, puis ouvrir <http://localhost:8000> (ouvrir `index.html` directement fonctionne aussi, mais certains navigateurs y bloquent les polices) :
 
 ```bash
 python3 -m http.server 8000
@@ -103,7 +107,7 @@ Les styles et les scripts se modifient dans `src/`, jamais dans `assets/dist/`. 
 npm run build
 ```
 
-Pendant un travail plus long, `npm run watch` reconstruit à chaque enregistrement. Node 18 ou plus suffit, aucune installation n'est nécessaire.
+Pendant un travail plus long, `npm run watch` reconstruit à chaque enregistrement. Le build met aussi à jour la version des fichiers dans `index.html` et les pages légales (`app.css?v=…`) : après une mise en ligne, les visiteurs reçoivent la nouvelle version au lieu de l'ancienne gardée en cache. Node 18 ou plus suffit, aucune installation n'est nécessaire.
 
 - **Ajouter un fichier** : le créer dans le bon dossier de `src/`, puis l'inscrire dans la liste de `scripts/build.mjs`. L'ordre de cette liste est l'ordre de la cascade CSS. Le build refuse un fichier oublié ou introuvable.
 - **Ajouter un comportement** : créer un module dans `src/js/features/` (ou `motion/` pour une animation) :
@@ -142,7 +146,7 @@ Les emplacements à remplir sont des cadres en pointillés marqués **[NEED]** d
 - [ ] La réponse FAQ « Je suis déjà inscrit chez un autre trader »
 - [ ] Le lien du bon de commande (`checkoutUrl`) et la plateforme de paiement Mobile Money
 - [ ] Le vrai compteur des 27 places et la règle après la 27e inscription
-- [ ] Les pages légales du pied de page : mentions légales, confidentialité, CGV, politique de remboursement
+- [ ] Les pages légales (`pages/`) : modèles prêts, à compléter (passages surlignés) et à faire valider par un juriste, puis retirer la ligne `noindex` et l'encadré « Modèle »
 - [ ] La validation de l'avertissement sur les risques du trading (pied de page)
 - [x] L'image de partage `assets/img/partage.jpg` (générée aux couleurs de la marque)
 - [ ] L'adresse complète de `partage.jpg` dans `og:image`, une fois le domaine choisi

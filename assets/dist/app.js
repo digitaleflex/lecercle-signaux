@@ -207,6 +207,8 @@ Cercle.define("checkout-links", function (config) {
 
 /* --- src/js/features/seats.js --- */
 /* Les 27 places : une case par place, pleine si elle est prise -----------
+   Les cases sont déjà écrites dans index.html (visibles sans JavaScript) ;
+   ce module en ajuste le nombre à placesTotal et remplit celles qui sont prises.
    Sans placesRestantes, toutes les cases restent vides et aucun chiffre
    n'est affiché : on ne montre jamais une rareté inventée. */
 
@@ -219,15 +221,14 @@ Cercle.define("seats", function (config) {
 
   if (seats) {
     var taken = known ? Math.max(0, Math.min(total, total - left)) : 0;
-    var fragment = document.createDocumentFragment();
 
-    for (var i = 0; i < total; i++) {
-      var li = document.createElement("li");
-      if (i < taken) li.className = "is-taken";
+    while (seats.children.length < total) seats.appendChild(document.createElement("li"));
+    while (seats.children.length > total) seats.removeChild(seats.lastElementChild);
+
+    Array.prototype.forEach.call(seats.children, function (li, i) {
+      li.classList.toggle("is-taken", i < taken);
       li.style.animationDelay = i * 30 + "ms"; // les cases se posent une à une
-      fragment.appendChild(li);
-    }
-    seats.appendChild(fragment);
+    });
   }
 
   if (!counter || !known) return;
@@ -257,24 +258,48 @@ Cercle.define("sticky-bar", function () {
 
 /* --- src/js/features/calculator.js --- */
 /* Calculateur de mise -------------------------------------------------------
-   Mise maximale par trade = capital × risquePct (config.js) ÷ 100. */
+   Mise maximale par trade = capital × risquePct (config.js) ÷ 100.
+   Le nombre est réécrit avec ses espaces pendant la saisie ; le curseur
+   reste à sa place (même nombre de chiffres à sa gauche). */
 
 Cercle.define("calculator", function (config) {
   var input = document.getElementById("calc-capital");
   var output = document.getElementById("calc-result");
   if (!input || !output) return;
 
+  var MAX_DIGITS = 12; // jusqu'à 999 milliards : au-delà, le nombre n'a plus de sens ici
   var pct = typeof config.risquePct === "number" ? config.risquePct : 1;
 
   Cercle.util.$$(".js-risk").forEach(function (el) {
     el.textContent = String(pct).replace(".", ",");
   });
 
+  function digitsBefore(value, position) {
+    return value.slice(0, position).replace(/\D/g, "").length;
+  }
+
+  function positionAfter(value, digits) {
+    if (!digits) return 0;
+    for (var i = 0, seen = 0; i < value.length; i++) {
+      if (/\d/.test(value[i]) && ++seen === digits) return i + 1;
+    }
+    return value.length;
+  }
+
   function update() {
-    var capital = parseInt(input.value.replace(/\D/g, ""), 10) || 0;
-    // Réaffiche le nombre avec ses espaces pendant la saisie
-    input.value = capital ? Cercle.util.formatNumber(capital) : "";
+    var raw = input.value;
+    var start = input.selectionStart == null ? raw.length : input.selectionStart;
+    var caret = digitsBefore(raw, start);
+    var digits = raw.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, MAX_DIGITS);
+    var capital = parseInt(digits, 10) || 0;
+
+    input.value = digits ? Cercle.util.formatNumber(capital) : "";
     output.textContent = Cercle.util.formatFcfa((capital * pct) / 100);
+
+    if (document.activeElement === input) {
+      var pos = positionAfter(input.value, Math.min(caret, digits.length));
+      input.setSelectionRange(pos, pos);
+    }
   }
 
   input.addEventListener("input", update);
