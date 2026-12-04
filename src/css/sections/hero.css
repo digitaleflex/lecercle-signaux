@@ -80,8 +80,29 @@
   max-width: 44ch;
 }
 
+/* Téléphone : le bouton vient juste sous la vidéo, dans le premier écran ;
+   le texte d'explication suit. */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__text .cta {
-  margin-top: 28px;
+  order: -1;
+  margin: -8px 0 28px;
+}
+
+/* Preuve dans le premier écran */
+.hero__proof {
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.hero__proof b {
+  color: #fff;
+  font-weight: 600;
 }
 
 .hero__video-label {
@@ -154,6 +175,11 @@
   .hero__title { grid-area: title; }
   .hero__video { grid-area: video; }
   .hero__text { grid-area: text; margin-top: 24px; }
+
+  .hero__text .cta {
+    order: 0;
+    margin: 28px 0 0;
+  }
 
   .hero h1 {
     max-width: none;

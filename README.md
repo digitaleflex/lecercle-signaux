@@ -61,7 +61,8 @@ Tout se fait dans `config.js` :
 ## Animations
 
 - **Intro** : le logo se dessine (0,9 s, le titre monte pendant qu'il s'efface), une seule fois par visite.
-- **Hero** : la rature « Apprendre à trader pendant des années » se trace, puis le bordereau du signal s'imprime, les coches tombent une à une et un curseur clignote sur la ligne vide « Copié par toi ».
+- **Hero** : la rature « Apprendre à trader pendant des années » se trace, puis le bordereau du signal s'imprime, les coches tombent une à une et un curseur clignote sur la ligne vide « Copié par toi ». Un toucher sur cette ligne y inscrit la coche, puis mène à l'offre.
+- **Barre d'achat (mobile)** : elle apparaît dès que le bouton du hero est passé.
 - **Défilement** : les filets se tracent, les blocs apparaissent, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le ticket s'imprime puis sa valeur se barre, le tampon de garantie s'appose, les 27 cases se posent une à une.
 - **Finitions** : bandeau défilant sous le haut de page, reflet sur les boutons d'achat, barre de progression en haut de l'écran, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.

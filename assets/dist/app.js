@@ -241,19 +241,22 @@ Cercle.define("seats", function (config) {
 
 /* --- src/js/features/sticky-bar.js --- */
 /* Barre d'achat collante (mobile) -----------------------------------------
-   Visible dès que le hero sort de l'écran. La classe has-sticky sur <body>
-   remonte le bouton WhatsApp pour qu'il ne passe pas sous la barre. */
+   Visible dès que le bouton du hero est passé (au-dessus de l'écran), et non
+   plus seulement à la fin du hero : le visiteur a toujours un bouton sous la
+   main. La classe has-sticky sur <body> remonte le bouton WhatsApp pour qu'il
+   ne passe pas sous la barre. */
 
 Cercle.define("sticky-bar", function () {
   var sticky = document.getElementById("sticky");
-  var hero = Cercle.util.$(".hero");
-  if (!sticky || !hero || !Cercle.util.hasObserver) return;
+  var anchor = Cercle.util.$(".hero .cta") || Cercle.util.$(".hero");
+  if (!sticky || !anchor || !Cercle.util.hasObserver) return;
 
   new IntersectionObserver(function (entries) {
-    var visible = !entries[0].isIntersecting;
-    sticky.classList.toggle("is-visible", visible);
-    document.body.classList.toggle("has-sticky", visible);
-  }).observe(hero);
+    var entry = entries[0];
+    var passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    sticky.classList.toggle("is-visible", passed);
+    document.body.classList.toggle("has-sticky", passed);
+  }).observe(anchor);
 });
 
 /* --- src/js/features/calculator.js --- */
@@ -339,6 +342,34 @@ Cercle.define("self-check", function () {
   }
 
   boxes.forEach(function (b) { b.addEventListener("change", update); });
+});
+
+/* --- src/js/features/slip.js --- */
+/* Bordereau du hero : la ligne vide « Copié par toi » se remplit au toucher --
+   La coche s'y inscrit, puis la page descend jusqu'à l'offre. Le visiteur a
+   terminé la ligne lui-même : un premier petit « oui » (micro-engagement).
+   Sans JavaScript, la ligne reste un simple lien vers l'offre. */
+
+Cercle.define("slip", function () {
+  var link = Cercle.util.$(".slip__cta");
+  if (!link) return;
+
+  var slip = link.closest(".slip");
+  var text = Cercle.util.$(".slip__foot-text", slip);
+  var target = Cercle.util.$(link.getAttribute("href"));
+
+  link.addEventListener("click", function (e) {
+    if (!target || slip.classList.contains("is-filled")) return; // déjà remplie : simple lien
+    e.preventDefault();
+
+    slip.classList.add("is-filled");
+    if (text) text.textContent = "C'est noté. Voici ta place.";
+
+    // Le temps de voir la coche s'inscrire, puis on descend à l'offre
+    setTimeout(function () {
+      location.hash = link.getAttribute("href");
+    }, Cercle.util.motion ? 650 : 0);
+  });
 });
 
 /* --- src/js/motion/reveal.js --- */
@@ -488,7 +519,8 @@ Cercle.define("exit-popup", function (config) {
     dialog.close();
   }
 
-  Cercle.util.$$(".js-cta").forEach(function (link) {
+  // Bouton d'achat ou ligne du bordereau : il s'est engagé, on ne le dérange plus
+  Cercle.util.$$(".js-cta, .slip__cta").forEach(function (link) {
     link.addEventListener("click", function () {
       done = true; // il a déjà cliqué pour acheter : on ne le dérange plus
       if (dialog.open) close();

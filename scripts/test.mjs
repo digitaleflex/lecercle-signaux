@@ -118,6 +118,31 @@ try {
   const who = await page.textContent("#who-result");
   check("cases « c'est pour toi »", /^2 cases sur 6/.test(who), who);
 
+  /* Hero : bouton et preuve dans le premier écran d'un téléphone (390 × 844) */
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const firstScreen = await page.evaluate(() => ({
+    btn: Math.round(document.querySelector(".hero .btn").getBoundingClientRect().bottom),
+    proof: Math.round(document.querySelector(".hero__proof").getBoundingClientRect().bottom),
+    sticky: document.getElementById("sticky").classList.contains("is-visible"),
+  }));
+  check("hero : bouton et preuve visibles sans défiler", firstScreen.btn <= 844 && firstScreen.proof <= 844, `bouton ${firstScreen.btn} px, preuve ${firstScreen.proof} px`);
+  check("barre d'achat cachée en haut de page", !firstScreen.sticky);
+
+  /* Hero : la ligne vide du bordereau se remplit et mène à l'offre */
+  await page.click(".slip__cta");
+  await page.waitForFunction(() => location.hash === "#offre", null, { timeout: 3000 });
+  // Le défilement est animé : on attend l'arrivée sur l'offre
+  await page.waitForFunction(() => Math.abs(document.getElementById("offre").getBoundingClientRect().top) < 5, null, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  const slip = await page.evaluate(() => ({
+    filled: document.querySelector(".slip").classList.contains("is-filled"),
+    text: document.querySelector(".slip__foot-text").textContent,
+    offer: Math.round(document.getElementById("offre").getBoundingClientRect().top),
+    sticky: document.getElementById("sticky").classList.contains("is-visible"),
+  }));
+  check("bordereau : la ligne se remplit et mène à l'offre", slip.filled && Math.abs(slip.offer) < 5, `${slip.text} · offre à ${slip.offer} px`);
+  check("barre d'achat visible une fois le bouton du hero passé", slip.sticky);
+
   await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
   for (let y = 0; y < 40000; y += 700) {
     await page.evaluate((v) => window.scrollTo(0, v), y);

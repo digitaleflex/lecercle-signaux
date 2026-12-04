@@ -1040,9 +1040,34 @@ section {
   font-weight: 600;
 }
 
-/* La ligne du visiteur : en gras, avec un blanc à remplir */
-.slip__you {
+/* La ligne du visiteur : en gras, avec un blanc à remplir. Toute la ligne
+   est un lien (zone de 44 px) : la toucher la remplit et mène à l'offre. */
+.slip__lines .slip__you {
+  display: block;
+  padding: 0;
   font-weight: 600;
+}
+
+.slip__cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0 -8px;
+  padding: 13px 8px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slip__cta:hover,
+.slip__cta:focus-visible {
+  background: rgba(25, 195, 125, 0.14);
+}
+
+.slip__cta:focus-visible {
+  outline-offset: 0;
 }
 
 .slip__blank {
@@ -1050,6 +1075,30 @@ section {
   width: 3.2em;
   height: 1.1em;
   border-bottom: 2px solid var(--nuit);
+  text-align: center;
+}
+
+.slip__cta:hover .slip__blank,
+.slip.is-filled .slip__blank {
+  border-bottom-color: var(--accent);
+}
+
+/* Remplie : la coche s'inscrit dans le blanc */
+/* Coche dessinée (la police mono n'a pas le symbole ✓) */
+.slip.is-filled .slip__blank::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-bottom: 0.25em;
+  border-right: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.slip.is-filled .slip__blank::after,
+.slip.is-filled .slip__hint {
+  display: none;
 }
 
 .slip__foot {
@@ -1058,6 +1107,18 @@ section {
   font-size: 1.15rem;
   font-style: italic;
   line-height: 1.2;
+}
+
+.slip__hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* --- src/css/components/stamp.css --- */
@@ -1474,8 +1535,29 @@ section {
   max-width: 44ch;
 }
 
+/* Téléphone : le bouton vient juste sous la vidéo, dans le premier écran ;
+   le texte d'explication suit. */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__text .cta {
-  margin-top: 28px;
+  order: -1;
+  margin: -8px 0 28px;
+}
+
+/* Preuve dans le premier écran */
+.hero__proof {
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.hero__proof b {
+  color: #fff;
+  font-weight: 600;
 }
 
 .hero__video-label {
@@ -1548,6 +1630,11 @@ section {
   .hero__title { grid-area: title; }
   .hero__video { grid-area: video; }
   .hero__text { grid-area: text; margin-top: 24px; }
+
+  .hero__text .cta {
+    order: 0;
+    margin: 28px 0 0;
+  }
 
   .hero h1 {
     max-width: none;
@@ -2822,6 +2909,16 @@ html.motion .slip.is-in .slip__blank::after {
   background: var(--signal);
   opacity: 0;
   animation: caret 1.1s steps(1) 2.1s infinite;
+}
+
+/* Remplie au toucher : la coche tombe comme les autres */
+html.motion .slip.is-filled .slip__blank::before {
+  animation: tick-draw 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tick-draw {
+  from { opacity: 0; transform: rotate(45deg) scale(2); }
+  to { opacity: 1; transform: rotate(45deg); }
 }
 
 @keyframes tick {

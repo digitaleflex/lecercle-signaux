@@ -20,7 +20,7 @@
 <!-- Polices hébergées sur le site : les deux utilisées dès l'ouverture sont préchargées -->
 <link rel="preload" href="assets/fonts/archivo-condensed-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/dist/app.css?v=a4789d4c">
+<link rel="stylesheet" href="assets/dist/app.css?v=10d6df75">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
 <script>
@@ -36,7 +36,7 @@
 })(document.documentElement);
 </script>
 <script src="config.js" defer></script>
-<script src="assets/dist/app.js?v=b3e79a5d" defer></script>
+<script src="assets/dist/app.js?v=edfd3830" defer></script>
 </head>
 <body>
 
@@ -86,20 +86,24 @@
         <div class="cta">
           <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
           <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
+          <!-- Preuve dans le premier écran : mêmes chiffres que la bande sous le hero (à confirmer, issue #11) -->
+          <p class="hero__proof label"><b>1 000+</b> élèves formés <span aria-hidden="true">·</span> <b>7 ans</b> de la même méthode</p>
         </div>
       </div>
 
       <!-- Bordereau : exemple du trajet d'un signal. La dernière ligne est vide exprès :
-           c'est la place du visiteur (une tâche inachevée appelle à être terminée). -->
+           c'est la place du visiteur (une tâche inachevée appelle à être terminée).
+           Elle est cliquable : la coche s'y inscrit, puis la page descend à l'offre
+           (src/js/features/slip.js). Sans JavaScript, le lien mène à l'offre. -->
       <figure class="slip">
         <figcaption class="slip__head"><span>Signal n° 0847</span><span>Exemple</span></figcaption>
         <ol class="slip__lines">
           <li><time>07:40</time><span>Préparé par l'équipe</span><b aria-label="fait">✓</b></li>
           <li><time>07:41</time><span>Vérifié par Signaux X AI</span><b aria-label="fait">✓</b></li>
           <li><time>07:42</time><span>Note vocale envoyée</span><b aria-label="fait">✓</b></li>
-          <li class="slip__you"><time>07:45</time><span>Copié par toi</span><b class="slip__blank" aria-label="à remplir"></b></li>
+          <li class="slip__you"><a class="slip__cta" href="#offre" aria-label="Copié par toi : remplir cette ligne et voir l'offre"><time>07:45</time><span>Copié par toi</span><b class="slip__blank"></b></a></li>
         </ol>
-        <p class="slip__foot">Ta place est encore vide.</p>
+        <p class="slip__foot" aria-live="polite"><span class="slip__foot-text">Ta place est encore vide.</span> <span class="slip__hint">Remplis la ligne pour la prendre ↑</span></p>
       </figure>
     </div>
   </div>

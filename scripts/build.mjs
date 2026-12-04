@@ -99,6 +99,7 @@ const JS = [
   "features/calculator.js",
   "features/whatsapp-button.js",
   "features/self-check.js",
+  "features/slip.js",
   // 3. Animations et fenêtre de sortie
   "motion/reveal.js",
   "motion/count-up.js",
