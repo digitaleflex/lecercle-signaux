@@ -6,3 +6,6 @@ node_modules/
 # Captures de test à la racine (les images du site vont dans assets/img/)
 /*.png
 /*.jpg
+
+# Export pour Vercel (généré par « node scripts/build.mjs --public »)
+/public/

@@ -6,11 +6,13 @@
      node scripts/build.mjs           construit une fois
      node scripts/build.mjs --watch   reconstruit à chaque modification
      node scripts/build.mjs --check   échoue si assets/dist/ n'est pas à jour
+     node scripts/build.mjs --public  construit, puis copie le site seul dans public/
+                                      (c'est ce que publie Vercel, voir vercel.json)
    L'ordre ci-dessous EST la cascade CSS : un fichier ajouté dans src/
    doit aussi être ajouté ici (le build refuse un fichier oublié).
    ============================================================ */
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, watch } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, watch, rmSync, cpSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -207,10 +209,27 @@ function build({ check = false } = {}) {
   console.log(`Construit : assets/dist/app.css (${size("app.css")}), assets/dist/app.js (${size("app.js")})`);
 }
 
+/* Dossier public/ : uniquement ce que le visiteur doit recevoir.
+   Ni src/, ni scripts/, ni la charte, ni les README ne sont publiés. */
+const PUBLIC = join(ROOT, "public");
+const PUBLISHED = ["index.html", "config.js", "pages", "assets"];
+
+function exportPublic() {
+  rmSync(PUBLIC, { recursive: true, force: true });
+  for (const entry of PUBLISHED) {
+    cpSync(join(ROOT, entry), join(PUBLIC, entry), {
+      recursive: true,
+      filter: (src) => !src.endsWith(".md"),
+    });
+  }
+  console.log(`Exporté : public/ (${PUBLISHED.join(", ")})`);
+}
+
 const args = process.argv.slice(2);
 
 try {
   build({ check: args.includes("--check") });
+  if (args.includes("--public")) exportPublic();
 } catch (error) {
   console.error(error.message);
   process.exit(1);
