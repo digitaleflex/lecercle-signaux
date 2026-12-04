@@ -1,0 +1,22 @@
+/* S10 · L'origine : le chiffre de la dette */
+
+/* ---------- S10 · L'origine : un chiffre qui raconte ---------- */
+.debt {
+  margin-bottom: 26px;
+}
+
+.debt b {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--loss);
+}
+
+.debt .label {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}

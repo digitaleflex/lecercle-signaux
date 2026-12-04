@@ -1,0 +1,79 @@
+/* S12 · Les 3 étapes et la signature */
+
+/* ---------- S12 · Les 3 étapes ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.steps li {
+  padding: 20px 24px 28px 0;
+}
+
+.steps li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.steps__num {
+  display: block;
+  margin-bottom: 14px;
+  font-stretch: 75%;
+  font-size: clamp(4.5rem, 14vw, 7rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--nuit);
+}
+
+.steps h3 {
+  margin-bottom: 2px;
+}
+
+.steps .label {
+  margin-bottom: 14px;
+}
+
+.steps__shift {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.95rem;
+}
+
+.steps__shift s {
+  color: var(--muted);
+  text-decoration-color: var(--loss);
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps li,
+  .steps li + li {
+    padding: 22px 0 28px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.signature {
+  margin-top: clamp(40px, 7vw, 72px);
+  font-stretch: 75%;
+  font-size: clamp(2.2rem, 8vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.signature em {
+  font-family: var(--serif);
+  font-stretch: normal;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--accent);
+}

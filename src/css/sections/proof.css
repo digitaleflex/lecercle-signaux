@@ -1,0 +1,46 @@
+/* Chiffres sous le hero */
+
+/* ---------- Chiffres ---------- */
+.proof {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.proof__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+}
+
+.proof__list li {
+  padding: 22px 16px 20px;
+}
+
+.proof__list li + li {
+  border-left: 1px solid var(--rule);
+}
+
+.proof__list b {
+  display: block;
+  font-stretch: 75%;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.proof__list .label {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .proof__list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proof__list li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .proof__list li:nth-child(n+3) {
+    border-top: 1px solid var(--rule);
+  }
+}

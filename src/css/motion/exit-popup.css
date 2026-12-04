@@ -1,0 +1,81 @@
+/* Fenêtre « avant de partir » */
+
+/* 8. Fenêtre « avant de partir » : un ticket posé sur la page ------------ */
+.exit {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 36px 26px 22px;
+  overflow: auto;
+  border: 0;
+  border-top: 6px solid var(--signal);
+  background: var(--white);
+  color: var(--nuit);
+}
+
+.exit[open] {
+  animation: exit-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exit::backdrop {
+  background: rgba(10, 22, 40, 0.8);
+}
+
+@keyframes exit-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.exit__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exit__eyebrow {
+  color: var(--ambre-ink);
+}
+
+.exit h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 8vw, 2.6rem);
+}
+
+.exit .ledger {
+  margin: 18px 0 22px;
+}
+
+.exit .btn {
+  width: 100%;
+}
+
+.exit .btn__text {
+  flex: 1;
+}
+
+.exit__wa,
+.exit__no {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 0.8rem var(--mono);
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exit__wa {
+  color: var(--accent);
+}

@@ -1,0 +1,27 @@
+/* S18 · Emerson, ton mentor */
+
+/* ---------- S18 · Mentor ---------- */
+.facts div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.facts div:first-child {
+  border-top: 1px solid var(--rule-dark);
+}
+
+.facts dt {
+  font-stretch: 75%;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.facts dd {
+  color: var(--on-dark-muted);
+}

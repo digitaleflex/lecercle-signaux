@@ -1,0 +1,135 @@
+/* Téléphone « exemple de signal » */
+
+/* 5. Téléphone : seul objet arrondi, parce que c'en est un vrai ------ */
+.phone {
+  width: min(290px, 100%);
+  margin: 0 auto;
+  padding: 11px;
+  border-radius: 42px;
+  background: #050c17;
+  box-shadow: 0 40px 70px -30px rgba(10, 22, 40, 0.55), inset 0 0 0 2px #22344d;
+}
+
+.phone__screen {
+  overflow: hidden;
+  padding: 18px 14px 16px;
+  border-radius: 32px;
+  background: var(--nuit);
+  color: var(--on-dark);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.phone__notch {
+  width: 80px;
+  height: 6px;
+  margin: -4px auto 14px;
+  border-radius: 999px;
+  background: #22344d;
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.phone__app img {
+  width: 24px;
+  height: 24px;
+}
+
+.phone__app small {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--on-dark-muted);
+}
+
+.signal-card {
+  padding: 12px;
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  border-radius: 14px;
+  background: var(--encre);
+}
+
+.signal-card__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.signal-card__pair {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: #fff;
+}
+
+.signal-card__side {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.signal-card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-family: var(--mono);
+}
+
+.signal-card dt { color: #8496ad; }
+.signal-card dd { color: #fff; text-align: right; }
+.signal-card dd.is-stop { color: #ff8a87; }
+.signal-card dd.is-target { color: var(--signal); }
+
+.signal-card__ai {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #2a3d57;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #1b2d47;
+}
+
+.voice__play {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230a1628'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+.voice__wave {
+  flex: 1;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cg stroke='%236f819a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 7v4M5 4v10M9 6v6M13 2v14M17 5v8M21 7v4M25 3v12M29 6v6M33 4v10M37 7v4M41 2v14M45 5v8M49 7v4M53 4v10M57 6v6'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% repeat-x;
+}
+
+.voice small {
+  font-family: var(--mono);
+  color: #8496ad;
+}
+
+.phone__mise {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: rgba(255, 181, 71, 0.12);
+  color: #ffd79a;
+}

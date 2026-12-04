@@ -1,0 +1,81 @@
+/* Bouton d'achat, la seule couleur verte de la page */
+
+/* 2. Bouton d'achat : un seul vert sur toute la page ---------------- */
+.cta {
+  margin-top: 44px;
+}
+
+.cta--center {
+  text-align: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 0;
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn__text {
+  padding: 20px 22px;
+}
+
+/* La flèche dans sa case : le bouton « avance » au survol */
+.btn__go {
+  display: flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid var(--nuit);
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-stretch: normal;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--signal-hover);
+}
+
+.btn:hover .btn__go {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Sous le bouton : le prix et la garantie, en petites lettres de contrat */
+.cta__note {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.dark .cta__note {
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 600px) {
+  .cta .btn {
+    width: 100%;
+  }
+
+  .btn__text {
+    flex: 1;
+  }
+}

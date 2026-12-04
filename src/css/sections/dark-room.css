@@ -1,0 +1,38 @@
+/* S8 + S9 · La pièce sombre */
+
+/* ---------- S8 + S9 · La pièce sombre ---------- */
+.statement {
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 9vw, 5.4rem);
+}
+
+.dark .narrow {
+  color: var(--on-dark);
+}
+
+.not-fault {
+  margin-top: clamp(64px, 10vw, 120px);
+  margin-bottom: 14px;
+}
+
+.quote {
+  max-width: 30ch;
+  margin: 24px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--signal);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.until {
+  margin-top: 40px;
+  font-stretch: 75%;
+  font-size: clamp(2.4rem, 10vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--signal);
+}

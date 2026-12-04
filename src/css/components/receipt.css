@@ -1,0 +1,105 @@
+/* Ticket de caisse : valeur additionnée, puis vrai prix */
+
+/* 7. Ticket de caisse : la valeur s'additionne, puis le vrai prix ---- */
+.receipt {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 34px 26px 30px;
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  /* Bords dentelés en haut et en bas */
+  -webkit-mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+  mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+}
+
+.receipt__brand {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.receipt__meta {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--nuit);
+  text-align: center;
+  color: var(--muted);
+}
+
+.receipt__lines {
+  list-style: none;
+}
+
+.receipt__lines li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+
+/* Pointillés entre le libellé et la valeur, comme sur un vrai ticket */
+.receipt__lines li::after {
+  content: "";
+  flex: 1;
+  order: 1;
+  border-bottom: 1px dotted var(--muted);
+}
+
+.receipt__lines span:last-child {
+  order: 2;
+  white-space: nowrap;
+}
+
+.receipt__total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--nuit);
+}
+
+.receipt__total s {
+  color: var(--loss);
+  text-decoration-thickness: 2px;
+}
+
+.receipt__pay {
+  margin-top: 16px;
+  padding: 16px 0 6px;
+  border-top: 3px double var(--nuit);
+  text-align: center;
+}
+
+.receipt__pay .label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.receipt__price {
+  display: block;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(3rem, 13vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.receipt__day {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.receipt__foot {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--muted);
+}

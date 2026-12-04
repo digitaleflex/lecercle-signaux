@@ -1,0 +1,41 @@
+/* Pied de page */
+
+/* ---------- Pied de page ---------- */
+.footer {
+  padding: 56px 0 120px;
+  font-size: 0.85rem;
+  color: var(--on-dark-muted);
+}
+
+.footer__logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+.footer__risk {
+  max-width: 760px;
+  padding: 16px 0;
+  border-block: 1px solid var(--rule-dark);
+}
+
+.footer__risk b {
+  color: #fff;
+}
+
+.footer p + p {
+  margin-top: 14px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 14px 0;
+}
+
+.footer__links a {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--on-dark);
+}

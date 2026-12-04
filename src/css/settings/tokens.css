@@ -1,0 +1,42 @@
+/* ============================================================
+   RÉGLAGES · système « Le Registre »
+   La page emprunte sa matière au produit lui-même :
+   - le registre (papier, filets fins, chiffres alignés)
+   - le terminal de trading (fond Nuit, police à chasse fixe)
+   Règles : aucun coin arrondi, aucune ombre portée (sauf le téléphone,
+   qui est un objet réel), le vert Signal est réservé à l'action.
+   ============================================================ */
+
+:root {
+  /* Matières */
+  --paper: #f4f1ea;        /* papier du registre */
+  --paper-2: #ebe6da;      /* papier plus dense, pièces alternées */
+  --white: #fffdf8;        /* ticket de caisse */
+  --nuit: #0a1628;         /* encre, terminal */
+  --encre: #13233a;
+  --rule: rgba(10, 22, 40, 0.18);
+  --rule-strong: #0a1628;
+  --rule-dark: rgba(255, 255, 255, 0.14);
+
+  /* Signaux */
+  --signal: #19c37d;       /* action et gains, jamais en texte sur papier */
+  --signal-hover: #2bd68f;
+  --accent: #076c42;       /* vert lisible sur papier (5,2:1 au minimum) */
+  --ambre: #ffb547;        /* urgence uniquement */
+  --ambre-ink: #8a5300;
+  --loss: #b3312e;         /* pertes, ratures (5:1 au minimum) */
+
+  /* Texte */
+  --text: #0a1628;
+  --muted: #5a6474;
+  --on-dark: #e8edf4;
+  --on-dark-muted: #9aa8bb;
+
+  /* Typographie : trois voix */
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --gutter: 20px;
+  --section: clamp(64px, 11vw, 128px);
+}

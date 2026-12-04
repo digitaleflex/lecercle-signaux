@@ -1,0 +1,30 @@
+/* S11 · Avant / après */
+
+/* ---------- S11 · Avant / après ---------- */
+.shift {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.shift dt {
+  padding-top: 14px;
+  color: var(--muted);
+}
+
+.shift dd {
+  padding: 4px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.shift__before {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 2px;
+}
+
+.shift__after {
+  font-style: italic;
+}

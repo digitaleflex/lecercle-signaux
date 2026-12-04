@@ -1,0 +1,141 @@
+/* S1 · Hero : le terminal */
+
+/* ---------- S1 · Hero : le terminal ---------- */
+.hero {
+  position: relative;
+  padding: 20px 0 clamp(48px, 8vw, 96px);
+  overflow: hidden;
+  /* Quadrillage de graphique, très discret */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 64px,
+    var(--nuit);
+}
+
+.hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: clamp(36px, 7vw, 72px);
+  border-bottom: 1px solid var(--rule-dark);
+  color: var(--on-dark-muted);
+}
+
+.hero__bar img {
+  width: 150px;
+  height: auto;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  color: #fff;
+}
+
+.hero h1 em {
+  display: block;
+  max-width: 20ch;
+  margin-top: 0.12em;
+  font-size: 0.62em;
+  line-height: 1.05;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  margin-top: clamp(28px, 5vw, 48px);
+}
+
+/* Sur téléphone, la vidéo vient juste sous le titre : c'est elle qui vend */
+.hero__video {
+  order: -1;
+}
+
+@media (max-width: 520px) {
+  .hero__bar .label {
+    display: none;
+  }
+}
+
+.hero__text .lead {
+  max-width: 34ch;
+}
+
+.hero__text .lead strong {
+  color: var(--signal);
+}
+
+.hero__text .muted {
+  margin-top: 12px;
+  max-width: 44ch;
+}
+
+.hero__text .cta {
+  margin-top: 28px;
+}
+
+.hero__video-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--on-dark);
+}
+
+.hero__sound {
+  color: var(--ambre);
+}
+
+.video {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule-dark);
+  background: #050c17;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  background: var(--signal);
+}
+
+.video__play::after {
+  content: "";
+  margin-left: 6px;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 24px solid var(--nuit);
+}
+
+@media (min-width: 980px) {
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .hero__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: end;
+  }
+
+  /* La vidéo est l'élément le plus large : la page « s'ouvre » sur elle */
+  .hero__video {
+    order: 2;
+  }
+}

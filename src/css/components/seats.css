@@ -1,0 +1,20 @@
+/* Grille des 27 places */
+
+/* 9. Grille des 27 places ------------------------------------------- */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  max-width: 420px;
+  margin: 20px 0 10px;
+  list-style: none;
+}
+
+.seats li {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ambre);
+}
+
+.seats li.is-taken {
+  background: var(--ambre);
+}

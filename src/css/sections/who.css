@@ -1,0 +1,85 @@
+/* S4 · Pour qui : cases à cocher, besoins */
+
+/* ---------- S4 · Pour qui : le visiteur coche ---------- */
+.who {
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.who legend {
+  padding: 12px 0 4px;
+  color: var(--muted);
+}
+
+.who label {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.who input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 2px solid var(--nuit);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.who input:checked {
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1628' stroke-width='3.5' stroke-linecap='square'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.who label:has(input:checked) span {
+  color: var(--nuit);
+}
+
+.who__result {
+  margin-top: 22px;
+  padding: 12px 14px;
+  background: var(--nuit);
+  color: var(--signal);
+}
+
+.needs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: clamp(48px, 8vw, 80px);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.needs .label {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.needs__yes {
+  list-style: none;
+}
+
+.needs__yes li {
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.needs__yes li::before {
+  content: "+ ";
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .needs {
+    grid-template-columns: 1fr;
+  }
+}

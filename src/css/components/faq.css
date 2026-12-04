@@ -1,0 +1,46 @@
+/* FAQ (accordéon natif <details>) */
+
+/* 11. FAQ ------------------------------------------------------------ */
+.faq {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq summary {
+  display: grid;
+  grid-template-columns: 1fr 32px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-style: normal;
+  text-align: right;
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__answer {
+  max-width: 680px;
+  padding: 0 0 22px;
+}

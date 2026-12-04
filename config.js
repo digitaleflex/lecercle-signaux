@@ -1,6 +1,7 @@
 /* ============================================================
    CONFIGURATION DE LA PAGE
    C'est le seul fichier à modifier pour les réglages courants.
+   Le reste de la page se modifie dans src/ (voir README.md).
    Les images, elles, se gèrent dans assets/img/ (voir assets/img/README.md).
    ============================================================ */
 

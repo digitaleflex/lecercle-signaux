@@ -1,0 +1,27 @@
+/* Reflet sur le bouton d'achat, bandeau figé sans animations */
+
+/* 7b. Reflet qui passe sur le bouton d'achat ---------------------------- */
+html.motion .btn {
+  position: relative;
+  overflow: hidden;
+}
+
+html.motion .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 6s ease-in-out 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 78% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Sans animations, le bandeau ne défile pas : il reste lisible */
+html:not(.motion) .ticker__track {
+  animation: none;
+}

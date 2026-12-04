@@ -1,0 +1,43 @@
+/* S21 · Dernier appel, rareté, prix final */
+
+/* ---------- S21 · Dernier appel ---------- */
+.last h2 {
+  max-width: 20ch;
+}
+
+.unlock-title {
+  margin: 28px 0 8px;
+}
+
+.scarcity {
+  padding: 20px;
+  border: 1px solid var(--ambre);
+}
+
+.counter {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ambre);
+}
+
+.final {
+  margin-top: 28px;
+}
+
+.final .label {
+  color: var(--on-dark-muted);
+}
+
+.final__price {
+  margin: 4px 0 8px;
+  font-stretch: 75%;
+  font-size: clamp(3.6rem, 16vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  white-space: nowrap;
+  color: var(--signal);
+}
+
+.final .cta {
+  margin-top: 24px;
+}
