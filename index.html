@@ -24,10 +24,36 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/sections.css">
 <link rel="stylesheet" href="assets/css/conversion.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<!-- Active les animations (sauf si le téléphone demande moins d'animations)
+     et l'intro du logo, une seule fois par visite -->
+<script>
+(function (html) {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    html.classList.add("motion");
+    if (!sessionStorage.getItem("cx-intro")) {
+      html.classList.add("has-intro");
+      sessionStorage.setItem("cx-intro", "1");
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
 </head>
 <body>
+
+<!-- Intro : le logo se dessine (1,7 s, une fois par visite, purement décoratif) -->
+<div class="splash" aria-hidden="true">
+  <svg viewBox="0 0 64 64">
+    <path class="splash__ring" pathLength="1" d="M38.21 8.82A24 24 0 1 0 54.55 23.79" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path class="splash__line" pathLength="1" d="M14 42L25 31L33 38L51 18" fill="none" stroke="#19c37d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="splash__dot" cx="55" cy="13" r="5" fill="#19c37d"/>
+  </svg>
+  <div class="splash__name">LE CERCLE SIGNAUX X</div>
+</div>
 
 <main>
 
@@ -562,6 +588,23 @@
   <div class="sticky__price">15 000 FCFA<small>Accès à vie · Garantie 14 jours</small></div>
   <a class="btn js-cta" href="#offre"><span class="sticky__long">Je rejoins le Cercle</span><span class="sticky__short">Rejoindre</span></a>
 </div>
+
+<!-- Fenêtre « avant de partir » : une fois par visiteur, réglable avec popupSortie dans config.js -->
+<dialog class="exit" id="exit" aria-labelledby="exit-title">
+  <button class="exit__close" type="button" aria-label="Fermer">×</button>
+  <img class="exit__logo" src="assets/brand/symbole-blanc.svg" alt="" width="54" height="54">
+  <p class="exit__eyebrow">Avant de partir</p>
+  <h2 id="exit-title">Essaie le Cercle 14 jours, sans risque</h2>
+  <p>Si ce n'est pas pour toi, tu envoies un message et tu es remboursé sous 7 jours, sans te justifier.</p>
+  <ul class="exit__list">
+    <li>Accès immédiat, à vie, pour <span class="nowrap">15 000 FCFA</span></li>
+    <li>Ton premier signal copié aujourd'hui</li>
+    <li>7 accélérateurs pour les 27 premiers</li>
+  </ul>
+  <a class="btn btn--big js-cta" href="#offre">J'essaie sans risque</a>
+  <a class="exit__wa" id="exit-wa" href="#" target="_blank" rel="noopener" hidden>Poser une question sur WhatsApp</a>
+  <button class="exit__no" type="button">Non merci</button>
+</dialog>
 
 <!-- Bouton WhatsApp : s'affiche seulement si whatsappNumber est renseigné dans config.js -->
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener" hidden>

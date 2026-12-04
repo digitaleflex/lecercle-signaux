@@ -37,4 +37,8 @@ window.CERCLE_CONFIG = {
   /* Calculateur de mise : part du capital à risquer au maximum par trade (en %).
      À faire valider par Emerson avant la mise en ligne. */
   risquePct: 1,
+
+  /* Fenêtre « avant de partir » (garantie 14 jours), montrée une seule fois
+     par visiteur quand il s'apprête à quitter la page. false = désactivée. */
+  popupSortie: true,
 };

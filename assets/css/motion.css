@@ -1,0 +1,374 @@
+/* ============================================================
+   MOTION · animations légères
+   Toutes les animations dépendent de la classe « motion » posée sur <html>
+   par le petit script du <head>. Elle n'est pas posée si le téléphone
+   demande moins d'animations : la page reste alors entièrement statique.
+   1. Intro du logo (une fois par visite)
+   2. Entrée du hero
+   3. Apparition au défilement
+   4. Téléphone : arrivée du signal
+   5. Prix barré, frise de garantie
+   6. Reflet sur les boutons d'achat
+   7. Barre de progression, lueur du hero
+   8. Fenêtre « avant de partir »
+   ============================================================ */
+
+/* 1. Intro du logo ---------------------------------------------- */
+.splash {
+  display: none;
+}
+
+html.has-intro .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--nuit);
+  pointer-events: none;
+  animation: intro-out 0.45s ease 1.25s forwards;
+}
+
+.splash svg {
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+}
+
+.splash__ring,
+.splash__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.splash__ring {
+  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+
+.splash__line {
+  animation: draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+}
+
+.splash__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
+}
+
+.splash__name {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: fade-in 0.4s ease 0.7s forwards;
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { transform: scale(1); } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+
+/* 2. Entrée du hero ---------------------------------------------- */
+html.motion .hero .wrap > * {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.motion .hero .wrap > :nth-child(2) { animation-delay: 0.06s; }
+html.motion .hero .wrap > :nth-child(3) { animation-delay: 0.12s; }
+html.motion .hero .wrap > :nth-child(4) { animation-delay: 0.18s; }
+html.motion .hero .wrap > :nth-child(5) { animation-delay: 0.24s; }
+html.motion .hero .wrap > :nth-child(n+6) { animation-delay: 0.3s; }
+
+/* Après l'intro, le hero attend que le logo ait fini de se dessiner */
+html.has-intro .hero .wrap > * {
+  animation-delay: calc(1.35s + var(--hero-i, 0) * 0.07s) !important;
+}
+
+html.has-intro .hero .wrap > :nth-child(2) { --hero-i: 1; }
+html.has-intro .hero .wrap > :nth-child(3) { --hero-i: 2; }
+html.has-intro .hero .wrap > :nth-child(4) { --hero-i: 3; }
+html.has-intro .hero .wrap > :nth-child(5) { --hero-i: 4; }
+html.has-intro .hero .wrap > :nth-child(n+6) { --hero-i: 5; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* 3. Apparition au défilement ------------------------------------- */
+html.motion .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease var(--d, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+
+html.motion .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 4. Téléphone : le signal arrive comme une notification ----------- */
+html.motion .phone.reveal .signal-card,
+html.motion .phone.reveal .voice,
+html.motion .phone.reveal .phone__mise {
+  opacity: 0;
+}
+
+html.motion .phone.is-in {
+  animation: buzz 0.45s ease 0.55s;
+}
+
+html.motion .phone.is-in .signal-card {
+  animation: notif 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.5s forwards;
+}
+
+html.motion .phone.is-in .voice {
+  animation: appear 0.5s ease 1.1s forwards;
+}
+
+html.motion .phone.is-in .phone__mise {
+  animation: appear 0.5s ease 1.4s forwards;
+}
+
+html.motion .phone.is-in .voice__wave {
+  animation: wave 1.6s linear 1.6s infinite;
+}
+
+html.motion .phone.is-in .voice__play {
+  animation: ping 2s ease-out 1.6s infinite;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes notif {
+  from { opacity: 0; transform: translateY(-24px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes buzz {
+  20%, 60% { transform: translateX(-3px) rotate(-0.6deg); }
+  40%, 80% { transform: translateX(3px) rotate(0.6deg); }
+}
+
+@keyframes wave {
+  to { background-position: -60px center; }
+}
+
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(25, 195, 125, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(25, 195, 125, 0); }
+}
+
+/* 5a. Prix barré en direct ------------------------------------------ */
+html.motion .price-box.reveal .price__was {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(var(--loss), var(--loss)) no-repeat 0 55% / 0 3px;
+  transition: background-size 0.6s ease 0.5s;
+}
+
+html.motion .price-box.is-in .price__was {
+  background-size: 100% 3px;
+}
+
+html.motion .price-box.is-in .price__now {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0.3; transform: scale(0.85); }
+}
+
+/* 5b. Frise de la garantie qui se remplit ---------------------------- */
+html.motion .timeline.reveal li::before {
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html.motion .timeline.reveal li::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+
+html.motion .timeline.is-in li::before { transform: scale(1); }
+html.motion .timeline.is-in li::after { transform: none; }
+html.motion .timeline li:nth-child(1)::before { transition-delay: 0.2s; }
+html.motion .timeline li:nth-child(1)::after { transition-delay: 0.4s; }
+html.motion .timeline li:nth-child(2)::before { transition-delay: 0.9s; }
+html.motion .timeline li:nth-child(2)::after { transition-delay: 1.1s; }
+html.motion .timeline li:nth-child(3)::before { transition-delay: 1.6s; }
+
+@media (max-width: 560px) {
+  html.motion .timeline.reveal li::after {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+}
+
+/* 6. Reflet qui passe sur les boutons d'achat ------------------------- */
+html.motion .btn {
+  position: relative;
+  overflow: hidden;
+}
+
+html.motion .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 5s ease-in-out 2.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 72% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* 7a. Barre de progression de lecture ---------------------------------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* 7b. Lueur qui suit le doigt ou la souris dans le hero ----------------- */
+html.motion .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(25, 195, 125, 0.16), transparent 70%);
+  opacity: var(--glow, 0);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hero > .wrap {
+  position: relative;
+}
+
+/* 8. Fenêtre « avant de partir » ---------------------------------------- */
+.exit {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 34px 26px 24px;
+  overflow: auto;
+  border: 1px solid rgba(25, 195, 125, 0.35);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(25, 195, 125, 0.2), transparent 70%),
+    var(--nuit);
+  color: #c9d4e3;
+  text-align: center;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+
+.exit[open] {
+  animation: exit-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exit::backdrop {
+  background: rgba(5, 12, 23, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes exit-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+
+.exit__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #9fb0c6;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exit__logo {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+}
+
+.exit__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ambre);
+}
+
+.exit h2 {
+  margin: 8px 0 10px;
+  font-size: 1.45rem;
+  color: #fff;
+}
+
+.exit__list {
+  margin: 16px 0 20px;
+  list-style: none;
+  text-align: left;
+}
+
+.exit__list li {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 28px;
+  color: #e6edf6;
+}
+
+.exit__list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--signal);
+  font-weight: 800;
+}
+
+.exit .btn {
+  width: 100%;
+}
+
+.exit__wa,
+.exit__no {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: #9fb0c6;
+  font: 600 0.9rem var(--font);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exit__wa {
+  color: var(--signal);
+}

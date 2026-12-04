@@ -14,10 +14,12 @@ Site statique : HTML, CSS et JavaScript, sans framework ni étape de build.
 │   │   ├── base.css           # Variables (couleurs, police), reset, typographie, grilles
 │   │   ├── components.css     # Éléments réutilisés : boutons, listes, prix, garantie, FAQ, barre mobile
 │   │   ├── sections.css       # Styles propres à chaque section, dans l'ordre de la page
-│   │   └── conversion.css     # Blocs de conversion : téléphone signal, calculateur, garantie, paiement, WhatsApp
+│   │   ├── conversion.css     # Blocs de conversion : téléphone signal, calculateur, garantie, paiement, WhatsApp
+│   │   └── motion.css         # Animations : intro du logo, apparitions, reflet des boutons, fenêtre de sortie
 │   ├── js/
 │   │   ├── config.js          # Réglages : vidéo, lien du bon de commande, compteur des 27 places
-│   │   └── main.js            # Comportements : vidéo, images, liens d'achat, compteur, barre mobile, calculateur, WhatsApp
+│   │   ├── main.js            # Comportements : vidéo, images, liens d'achat, compteur, barre mobile, calculateur, WhatsApp
+│   │   └── motion.js          # Apparitions au défilement, chiffres animés, barre de progression, fenêtre de sortie
 │   ├── brand/                 # Logo, symbole, favicons (SVG + PNG)
 │   └── img/                   # Images : voir assets/img/README.md
 │       ├── mockups/           # Visuels du produit (téléphone, mockups 3D)
@@ -43,6 +45,16 @@ Tout se fait dans `assets/js/config.js` :
 | `whatsappNumber` | Numéro du bouton « Une question ? » (ex. `"22890123456"`) ; vide = bouton masqué | `""` |
 | `whatsappMessage` | Message déjà écrit à l'ouverture de WhatsApp | texte par défaut |
 | `risquePct` | Pourcentage du capital utilisé par le calculateur de mise (à valider par Emerson) | `1` |
+| `popupSortie` | Fenêtre « avant de partir » (garantie 14 jours), une fois par visiteur ; `false` la désactive | `true` |
+
+## Animations
+
+- **Intro** : le logo se dessine (1,7 s), une seule fois par visite.
+- **Défilement** : les blocs apparaissent en douceur, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le prix se barre en direct, la frise de garantie se remplit.
+- **Finitions** : reflet sur les boutons d'achat, barre de progression en haut de l'écran, lueur qui suit le doigt dans le haut de page, léger relief du téléphone sur ordinateur.
+- **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
+
+Aucune bibliothèque : environ 10 Ko de CSS et de JavaScript. Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
 
 ## Identité visuelle
 
