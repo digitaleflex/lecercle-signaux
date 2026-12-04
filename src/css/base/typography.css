@@ -72,3 +72,13 @@ p + p {
 .accent { color: var(--accent); }
 .nowrap { white-space: nowrap; }
 .center { text-align: center; }
+
+/* Lu par les lecteurs d'écran, invisible à l'écran */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
