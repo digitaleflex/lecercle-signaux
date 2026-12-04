@@ -1,0 +1,74 @@
+/* Listes de registre (+, −, numérotées) et liste barrée */
+
+/* 3. Listes de registre -------------------------------------------- */
+.ledger {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger li {
+  position: relative;
+  padding: 14px 0 14px 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger li::before {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ledger--plus li::before {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--minus li::before {
+  content: "−";
+  color: var(--loss);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--num {
+  counter-reset: row;
+}
+
+.ledger--num li::before {
+  counter-increment: row;
+  content: counter(row, decimal-leading-zero);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dark .ledger,
+.dark .ledger li {
+  border-color: var(--rule-dark);
+}
+
+.dark .ledger--plus li::before {
+  color: var(--signal);
+}
+
+/* Ce dont tu n'as PAS besoin : barré à la main */
+.struck {
+  list-style: none;
+}
+
+.struck li {
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
+  color: var(--muted);
+}

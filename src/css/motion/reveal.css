@@ -1,0 +1,32 @@
+/* Apparition au défilement, filets qui se tracent */
+
+/* 3. Apparition au défilement ---------------------------------------- */
+html.motion .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease var(--d, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+
+html.motion .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Les filets des en-têtes se tracent de gauche à droite */
+html.motion .head.reveal {
+  opacity: 1;
+  transform: none;
+  border-top-color: transparent;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) no-repeat 0 0 / 0 1px;
+  transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.motion .dark .head.reveal {
+  background-image: linear-gradient(var(--rule-dark), var(--rule-dark));
+}
+
+html.motion .head.reveal.is-in {
+  background-size: 100% 1px;
+}

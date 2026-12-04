@@ -1,0 +1,2526 @@
+/* Le Cercle Signaux X · CSS généré par scripts/build.mjs.
+   Ne pas modifier ce fichier : modifier src/ puis lancer « npm run build ». */
+
+/* --- src/css/settings/tokens.css --- */
+/* ============================================================
+   RÉGLAGES · système « Le Registre »
+   La page emprunte sa matière au produit lui-même :
+   - le registre (papier, filets fins, chiffres alignés)
+   - le terminal de trading (fond Nuit, police à chasse fixe)
+   Règles : aucun coin arrondi, aucune ombre portée (sauf le téléphone,
+   qui est un objet réel), le vert Signal est réservé à l'action.
+   ============================================================ */
+
+:root {
+  /* Matières */
+  --paper: #f4f1ea;        /* papier du registre */
+  --paper-2: #ebe6da;      /* papier plus dense, pièces alternées */
+  --white: #fffdf8;        /* ticket de caisse */
+  --nuit: #0a1628;         /* encre, terminal */
+  --encre: #13233a;
+  --rule: rgba(10, 22, 40, 0.18);
+  --rule-strong: #0a1628;
+  --rule-dark: rgba(255, 255, 255, 0.14);
+
+  /* Signaux */
+  --signal: #19c37d;       /* action et gains, jamais en texte sur papier */
+  --signal-hover: #2bd68f;
+  --accent: #076c42;       /* vert lisible sur papier (5,2:1 au minimum) */
+  --ambre: #ffb547;        /* urgence uniquement */
+  --ambre-ink: #8a5300;
+  --loss: #b3312e;         /* pertes, ratures (5:1 au minimum) */
+
+  /* Texte */
+  --text: #0a1628;
+  --muted: #5a6474;
+  --on-dark: #e8edf4;
+  --on-dark-muted: #9aa8bb;
+
+  /* Typographie : trois voix */
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --gutter: 20px;
+  --section: clamp(64px, 11vw, 128px);
+}
+
+/* --- src/css/base/reset.css --- */
+/* Remise à zéro, accessibilité, animations réduites */
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--paper);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Rien ne doit faire défiler la page sur le côté (animations comprises) */
+main {
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--nuit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- src/css/base/typography.css --- */
+/* Trois voix : titre condensé, italique humaine, mono de preuve */
+
+/* ---------- Typographie : titre condensé, voix humaine en italique, données en mono ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.9rem, 13vw, 7.2rem);
+}
+
+h2 {
+  margin-bottom: 28px;
+  font-size: clamp(2.2rem, 8.5vw, 4.6rem);
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+  line-height: 1.05;
+}
+
+/* La voix humaine : un mot, une phrase, en italique à empattements */
+.voice-serif,
+h1 em,
+h2 em,
+h3 em {
+  font-family: var(--serif);
+  font-stretch: normal;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+h1 em,
+h2 em {
+  color: var(--accent);
+}
+
+.dark h1 em,
+.dark h2 em {
+  color: var(--signal);
+}
+
+p + p {
+  margin-top: 14px;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* Étiquette mono : numéro de pièce, rubrique, mention */
+.label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.muted { color: var(--muted); }
+.accent { color: var(--accent); }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+
+/* --- src/css/base/layout.css --- */
+/* Conteneurs, pièces (papier, papier dense, terminal), grille à deux colonnes */
+
+/* ---------- Mise en page ---------- */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+section {
+  padding: var(--section) 0;
+}
+
+/* Pièces : papier, papier dense, terminal */
+.alt {
+  background: var(--paper-2);
+}
+
+.dark {
+  background: var(--nuit);
+  color: var(--on-dark);
+}
+
+.dark .muted {
+  color: var(--on-dark-muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  body {
+    font-size: 16px;
+  }
+
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* --- src/css/components/section-head.css --- */
+/* En-tête de pièce : § 04 — rubrique */
+
+/* 1. En-tête de pièce -------------------------------------------- */
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.head span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.dark .head {
+  border-top-color: var(--rule-dark);
+}
+
+.dark .head span:last-child {
+  color: var(--on-dark-muted);
+}
+
+/* --- src/css/components/button.css --- */
+/* Bouton d'achat, la seule couleur verte de la page */
+
+/* 2. Bouton d'achat : un seul vert sur toute la page ---------------- */
+.cta {
+  margin-top: 44px;
+}
+
+.cta--center {
+  text-align: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 0;
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn__text {
+  padding: 20px 22px;
+}
+
+/* La flèche dans sa case : le bouton « avance » au survol */
+.btn__go {
+  display: flex;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid var(--nuit);
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-stretch: normal;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--signal-hover);
+}
+
+.btn:hover .btn__go {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Sous le bouton : le prix et la garantie, en petites lettres de contrat */
+.cta__note {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.dark .cta__note {
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 600px) {
+  .cta .btn {
+    width: 100%;
+  }
+
+  .btn__text {
+    flex: 1;
+  }
+}
+
+/* --- src/css/components/ledger.css --- */
+/* Listes de registre (+, −, numérotées) et liste barrée */
+
+/* 3. Listes de registre -------------------------------------------- */
+.ledger {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger li {
+  position: relative;
+  padding: 14px 0 14px 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger li::before {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ledger--plus li::before {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--minus li::before {
+  content: "−";
+  color: var(--loss);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ledger--num {
+  counter-reset: row;
+}
+
+.ledger--num li::before {
+  counter-increment: row;
+  content: counter(row, decimal-leading-zero);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dark .ledger,
+.dark .ledger li {
+  border-color: var(--rule-dark);
+}
+
+.dark .ledger--plus li::before {
+  color: var(--signal);
+}
+
+/* Ce dont tu n'as PAS besoin : barré à la main */
+.struck {
+  list-style: none;
+}
+
+.struck li {
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
+  color: var(--muted);
+}
+
+/* --- src/css/components/placeholder.css --- */
+/* Emplacements d'images [NEED] et images chargées */
+
+/* 4. Emplacements d'images ------------------------------------------ */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px dashed var(--muted);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(10, 22, 40, 0.035) 10px 11px);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.ph b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.ph small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+}
+
+.dark .ph {
+  border-color: var(--on-dark-muted);
+  color: var(--on-dark-muted);
+}
+
+.dark .ph b {
+  color: #fff;
+}
+
+.ph--portrait { min-height: 420px; }
+.ph--wide { min-height: 260px; }
+.ph--inline { display: block; min-height: 0; padding: 12px; }
+
+.ph.has-img,
+.slot.has-img {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.ph.has-img img,
+.slot.has-img img {
+  width: 100%;
+  height: auto;
+}
+
+/* --- src/css/components/phone.css --- */
+/* Téléphone « exemple de signal » */
+
+/* 5. Téléphone : seul objet arrondi, parce que c'en est un vrai ------ */
+.phone {
+  width: min(290px, 100%);
+  margin: 0 auto;
+  padding: 11px;
+  border-radius: 42px;
+  background: #050c17;
+  box-shadow: 0 40px 70px -30px rgba(10, 22, 40, 0.55), inset 0 0 0 2px #22344d;
+}
+
+.phone__screen {
+  overflow: hidden;
+  padding: 18px 14px 16px;
+  border-radius: 32px;
+  background: var(--nuit);
+  color: var(--on-dark);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.phone__notch {
+  width: 80px;
+  height: 6px;
+  margin: -4px auto 14px;
+  border-radius: 999px;
+  background: #22344d;
+}
+
+.phone__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.phone__app img {
+  width: 24px;
+  height: 24px;
+}
+
+.phone__app small {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--on-dark-muted);
+}
+
+.signal-card {
+  padding: 12px;
+  border: 1px solid rgba(25, 195, 125, 0.45);
+  border-radius: 14px;
+  background: var(--encre);
+}
+
+.signal-card__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.signal-card__pair {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: #fff;
+}
+
+.signal-card__side {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.signal-card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-family: var(--mono);
+}
+
+.signal-card dt { color: #8496ad; }
+.signal-card dd { color: #fff; text-align: right; }
+.signal-card dd.is-stop { color: #ff8a87; }
+.signal-card dd.is-target { color: var(--signal); }
+
+.signal-card__ai {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #2a3d57;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #1b2d47;
+}
+
+.voice__play {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230a1628'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+.voice__wave {
+  flex: 1;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cg stroke='%236f819a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 7v4M5 4v10M9 6v6M13 2v14M17 5v8M21 7v4M25 3v12M29 6v6M33 4v10M37 7v4M41 2v14M45 5v8M49 7v4M53 4v10M57 6v6'/%3E%3C/g%3E%3C/svg%3E") left center / auto 100% repeat-x;
+}
+
+.voice small {
+  font-family: var(--mono);
+  color: #8496ad;
+}
+
+.phone__mise {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: rgba(255, 181, 71, 0.12);
+  color: #ffd79a;
+}
+
+/* --- src/css/components/calculator.css --- */
+/* Calculateur de mise */
+
+/* 6. Calculateur : un terminal, pas une carte --------------------- */
+.calc {
+  margin-top: 56px;
+  padding: 26px 22px;
+  background: var(--nuit);
+  color: var(--on-dark);
+}
+
+.calc h3 {
+  color: #fff;
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-dark);
+  margin-top: 18px;
+}
+
+.calc__cell {
+  padding: 14px 16px;
+}
+
+.calc__cell + .calc__cell {
+  border-left: 1px solid var(--rule-dark);
+}
+
+.calc label,
+.calc__cell .label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--on-dark-muted);
+}
+
+.calc__input {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.calc input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid var(--signal);
+  background: none;
+  color: #fff;
+  font: 600 1.5rem var(--mono);
+  outline: none;
+}
+
+.calc__input span,
+.calc__out span {
+  font-family: var(--mono);
+  color: var(--on-dark-muted);
+}
+
+.calc__out b {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--signal);
+}
+
+.calc__note {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 560px) {
+  .calc__row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc__cell + .calc__cell {
+    border-left: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+}
+
+/* --- src/css/components/receipt.css --- */
+/* Ticket de caisse : valeur additionnée, puis vrai prix */
+
+/* 7. Ticket de caisse : la valeur s'additionne, puis le vrai prix ---- */
+.receipt {
+  position: relative;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 34px 26px 30px;
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  /* Bords dentelés en haut et en bas */
+  -webkit-mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+  mask: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px) top left / 16px 51% repeat-x,
+    radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom left / 16px 51% repeat-x;
+}
+
+.receipt__brand {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.receipt__meta {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--nuit);
+  text-align: center;
+  color: var(--muted);
+}
+
+.receipt__lines {
+  list-style: none;
+}
+
+.receipt__lines li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+
+/* Pointillés entre le libellé et la valeur, comme sur un vrai ticket */
+.receipt__lines li::after {
+  content: "";
+  flex: 1;
+  order: 1;
+  border-bottom: 1px dotted var(--muted);
+}
+
+.receipt__lines span:last-child {
+  order: 2;
+  white-space: nowrap;
+}
+
+.receipt__total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--nuit);
+}
+
+.receipt__total s {
+  color: var(--loss);
+  text-decoration-thickness: 2px;
+}
+
+.receipt__pay {
+  margin-top: 16px;
+  padding: 16px 0 6px;
+  border-top: 3px double var(--nuit);
+  text-align: center;
+}
+
+.receipt__pay .label {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.receipt__price {
+  display: block;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: clamp(3rem, 13vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.receipt__day {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.receipt__foot {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* --- src/css/components/stamp.css --- */
+/* Tampon de garantie */
+
+/* 8. Tampon de garantie -------------------------------------------- */
+.stamp {
+  position: relative;
+  display: grid;
+  width: 190px;
+  height: 190px;
+  place-items: center;
+  color: var(--accent);
+  transform: rotate(-9deg);
+}
+
+.stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stamp__text {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  fill: currentColor;
+}
+
+.stamp__core {
+  position: relative;
+  text-align: center;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.stamp__core b {
+  display: block;
+  font-size: 4rem;
+}
+
+/* Grain d'encre : le tampon ne doit pas avoir l'air imprimé par ordinateur */
+.stamp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 9 -5'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.alt .stamp::after {
+  filter: brightness(0.96);
+}
+
+/* --- src/css/components/seats.css --- */
+/* Grille des 27 places */
+
+/* 9. Grille des 27 places ------------------------------------------- */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  max-width: 420px;
+  margin: 20px 0 10px;
+  list-style: none;
+}
+
+.seats li {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ambre);
+}
+
+.seats li.is-taken {
+  background: var(--ambre);
+}
+
+/* --- src/css/components/ticker.css --- */
+/* Bandeau défilant */
+
+/* 10. Bandeau défilant ---------------------------------------------- */
+.ticker {
+  overflow: hidden;
+  padding: 12px 0;
+  border-block: 1px solid var(--nuit);
+  background: var(--signal);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__track {
+  display: inline-flex;
+  animation: ticker 32s linear infinite;
+}
+
+.ticker__track span {
+  padding-right: 28px;
+}
+
+.ticker__track span::after {
+  content: "✕";
+  padding-left: 28px;
+  opacity: 0.5;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* --- src/css/components/faq.css --- */
+/* FAQ (accordéon natif <details>) */
+
+/* 11. FAQ ------------------------------------------------------------ */
+.faq {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq summary {
+  display: grid;
+  grid-template-columns: 1fr 32px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-style: normal;
+  text-align: right;
+  transition: transform 0.2s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__answer {
+  max-width: 680px;
+  padding: 0 0 22px;
+}
+
+/* --- src/css/components/sticky-bar.css --- */
+/* Barre d'achat collante sur mobile */
+
+/* 12. Barre d'achat mobile, bouton WhatsApp --------------------------- */
+.sticky {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  align-items: stretch;
+  border-top: 1px solid var(--rule-dark);
+  background: var(--nuit);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.sticky.is-visible {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s ease, visibility 0s;
+}
+
+.sticky__price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 16px;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.sticky__price small {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-stretch: normal;
+  font-weight: 400;
+  white-space: normal;
+  color: var(--on-dark-muted);
+}
+
+.sticky .btn {
+  flex: 1;
+  justify-content: flex-end;
+  font-size: 1.1rem;
+}
+
+.sticky .btn__text {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.sticky .btn__go {
+  flex-basis: 48px;
+}
+
+.sticky__short {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .sticky {
+    display: flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .sticky__price small,
+  .sticky__long {
+    display: none;
+  }
+
+  .sticky__short {
+    display: inline;
+  }
+}
+
+/* --- src/css/components/whatsapp.css --- */
+/* Bouton WhatsApp flottant */
+
+.wa {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--nuit);
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: bottom 0.25s ease;
+}
+
+.wa svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 860px) {
+  .wa {
+    padding: 9px;
+  }
+
+  .wa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  body.has-sticky .wa {
+    bottom: 78px;
+  }
+}
+
+/* --- src/css/components/pay.css --- */
+/* Moyens de paiement */
+
+/* Moyens de paiement : écrits comme sur un ticket */
+.pay {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.dark .pay {
+  color: var(--on-dark-muted);
+}
+
+/* --- src/css/sections/announce.css --- */
+/* Bandeau d'annonce (27 places) */
+
+/* ---------- Bandeau d'annonce ---------- */
+.announce {
+  padding: 9px var(--gutter);
+  background: var(--ambre);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* --- src/css/sections/hero.css --- */
+/* S1 · Hero : le terminal */
+
+/* ---------- S1 · Hero : le terminal ---------- */
+.hero {
+  position: relative;
+  padding: 20px 0 clamp(48px, 8vw, 96px);
+  overflow: hidden;
+  /* Quadrillage de graphique, très discret */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 64px,
+    var(--nuit);
+}
+
+.hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: clamp(36px, 7vw, 72px);
+  border-bottom: 1px solid var(--rule-dark);
+  color: var(--on-dark-muted);
+}
+
+.hero__bar img {
+  width: 150px;
+  height: auto;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  color: #fff;
+}
+
+.hero h1 em {
+  display: block;
+  max-width: 20ch;
+  margin-top: 0.12em;
+  font-size: 0.62em;
+  line-height: 1.05;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  margin-top: clamp(28px, 5vw, 48px);
+}
+
+/* Sur téléphone, la vidéo vient juste sous le titre : c'est elle qui vend */
+.hero__video {
+  order: -1;
+}
+
+@media (max-width: 520px) {
+  .hero__bar .label {
+    display: none;
+  }
+}
+
+.hero__text .lead {
+  max-width: 34ch;
+}
+
+.hero__text .lead strong {
+  color: var(--signal);
+}
+
+.hero__text .muted {
+  margin-top: 12px;
+  max-width: 44ch;
+}
+
+.hero__text .cta {
+  margin-top: 28px;
+}
+
+.hero__video-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--on-dark);
+}
+
+.hero__sound {
+  color: var(--ambre);
+}
+
+.video {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--rule-dark);
+  background: #050c17;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  background: var(--signal);
+}
+
+.video__play::after {
+  content: "";
+  margin-left: 6px;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 24px solid var(--nuit);
+}
+
+@media (min-width: 980px) {
+  .hero h1 {
+    max-width: 16ch;
+  }
+
+  .hero__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 56px;
+    align-items: end;
+  }
+
+  /* La vidéo est l'élément le plus large : la page « s'ouvre » sur elle */
+  .hero__video {
+    order: 2;
+  }
+}
+
+/* --- src/css/sections/proof.css --- */
+/* Chiffres sous le hero */
+
+/* ---------- Chiffres ---------- */
+.proof {
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.proof__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+}
+
+.proof__list li {
+  padding: 22px 16px 20px;
+}
+
+.proof__list li + li {
+  border-left: 1px solid var(--rule);
+}
+
+.proof__list b {
+  display: block;
+  font-stretch: 75%;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.proof__list .label {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .proof__list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proof__list li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .proof__list li:nth-child(n+3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* --- src/css/sections/pull-quote.css --- */
+/* Citations en italique et phrases soulignées */
+
+/* ---------- Citation en italique, la voix humaine ---------- */
+.pull {
+  margin-top: 40px;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5.4vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.pull em {
+  color: var(--accent);
+}
+
+.pull--wide {
+  max-width: 24ch;
+  margin: clamp(56px, 9vw, 96px) 0 0;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+}
+
+.pull--dark em {
+  color: var(--signal);
+}
+
+.say {
+  margin: 26px 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--signal);
+  font-size: 1.15rem;
+}
+
+/* --- src/css/sections/imagine.css --- */
+/* S2 + S3 · La journée minutée */
+
+/* ---------- S2 + S3 · Une journée minutée ---------- */
+.imagine__visual {
+  position: relative;
+}
+
+.day {
+  margin-top: 26px;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.day li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.day time {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--accent);
+}
+
+@media (min-width: 861px) {
+  .imagine__visual {
+    position: sticky;
+    top: 40px;
+  }
+}
+
+/* --- src/css/sections/who.css --- */
+/* S4 · Pour qui : cases à cocher, besoins */
+
+/* ---------- S4 · Pour qui : le visiteur coche ---------- */
+.who {
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.who legend {
+  padding: 12px 0 4px;
+  color: var(--muted);
+}
+
+.who label {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.who input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 2px solid var(--nuit);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.who input:checked {
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1628' stroke-width='3.5' stroke-linecap='square'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+.who label:has(input:checked) span {
+  color: var(--nuit);
+}
+
+.who__result {
+  margin-top: 22px;
+  padding: 12px 14px;
+  background: var(--nuit);
+  color: var(--signal);
+}
+
+.needs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: clamp(48px, 8vw, 80px);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.needs .label {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.needs__yes {
+  list-style: none;
+}
+
+.needs__yes li {
+  font-stretch: 75%;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.needs__yes li::before {
+  content: "+ ";
+  font-family: var(--mono);
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .needs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- src/css/sections/lost.css --- */
+/* S6 + S7 · Pendant ce temps / perdu */
+
+/* ---------- S6 + S7 ---------- */
+.alt .split h3 {
+  margin-bottom: 18px;
+}
+
+/* --- src/css/sections/dark-room.css --- */
+/* S8 + S9 · La pièce sombre */
+
+/* ---------- S8 + S9 · La pièce sombre ---------- */
+.statement {
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 9vw, 5.4rem);
+}
+
+.dark .narrow {
+  color: var(--on-dark);
+}
+
+.not-fault {
+  margin-top: clamp(64px, 10vw, 120px);
+  margin-bottom: 14px;
+}
+
+.quote {
+  max-width: 30ch;
+  margin: 24px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--signal);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.until {
+  margin-top: 40px;
+  font-stretch: 75%;
+  font-size: clamp(2.4rem, 10vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+/* --- src/css/sections/origin.css --- */
+/* S10 · L'origine : le chiffre de la dette */
+
+/* ---------- S10 · L'origine : un chiffre qui raconte ---------- */
+.debt {
+  margin-bottom: 26px;
+}
+
+.debt b {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--loss);
+}
+
+.debt .label {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+/* --- src/css/sections/solution.css --- */
+/* S11 · Avant / après */
+
+/* ---------- S11 · Avant / après ---------- */
+.shift {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.shift dt {
+  padding-top: 14px;
+  color: var(--muted);
+}
+
+.shift dd {
+  padding: 4px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.shift__before {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 2px;
+}
+
+.shift__after {
+  font-style: italic;
+}
+
+/* --- src/css/sections/steps.css --- */
+/* S12 · Les 3 étapes et la signature */
+
+/* ---------- S12 · Les 3 étapes ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.steps li {
+  padding: 20px 24px 28px 0;
+}
+
+.steps li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.steps__num {
+  display: block;
+  margin-bottom: 14px;
+  font-stretch: 75%;
+  font-size: clamp(4.5rem, 14vw, 7rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--nuit);
+}
+
+.steps h3 {
+  margin-bottom: 2px;
+}
+
+.steps .label {
+  margin-bottom: 14px;
+}
+
+.steps__shift {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.95rem;
+}
+
+.steps__shift s {
+  color: var(--muted);
+  text-decoration-color: var(--loss);
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .steps li,
+  .steps li + li {
+    padding: 22px 0 28px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+.signature {
+  margin-top: clamp(40px, 7vw, 72px);
+  font-stretch: 75%;
+  font-size: clamp(2.2rem, 8vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.signature em {
+  font-family: var(--serif);
+  font-stretch: normal;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--accent);
+}
+
+/* --- src/css/sections/offer.css --- */
+/* S13 · L'offre et le passage en caisse */
+
+/* ---------- S13 · L'offre ---------- */
+#offre h2 {
+  max-width: 18ch;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin-top: 40px;
+}
+
+.offer__item {
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.offer__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.offer__top h3 {
+  margin: 0;
+}
+
+.offer__top .label {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .offer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkout {
+  align-items: center;
+  margin-top: clamp(48px, 8vw, 88px);
+}
+
+.checkout__side .ph {
+  margin-bottom: 28px;
+}
+
+.next-title {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.dark .receipt {
+  color: var(--nuit);
+}
+
+/* --- src/css/sections/accelerators.css --- */
+/* S14 + S15 · Les 7 accélérateurs */
+
+/* ---------- S14 + S15 · Les accélérateurs ---------- */
+.scarce {
+  color: var(--ambre);
+}
+
+.head .scarce {
+  color: var(--ambre);
+}
+
+.bridge {
+  margin-bottom: clamp(48px, 8vw, 80px);
+}
+
+.acc {
+  margin-top: 32px;
+  list-style: none;
+  border-top: 1px solid var(--rule-dark);
+  counter-reset: acc;
+}
+
+.acc li {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 16px 40px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule-dark);
+  counter-increment: acc;
+}
+
+/* L'objection, dite avec les mots du visiteur, en grand */
+.acc__said {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.acc__said::before {
+  content: counter(acc, decimal-leading-zero) " / 07";
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--on-dark-muted);
+}
+
+.acc h3 {
+  color: var(--signal);
+}
+
+.acc .label {
+  margin-top: 10px;
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 760px) {
+  .acc li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.delivery {
+  margin-top: 20px;
+}
+
+/* --- src/css/sections/compare.css --- */
+/* S16 · Comparatif et équation */
+
+/* ---------- S16 · Comparatif ---------- */
+.compare {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.compare th,
+.compare td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.compare thead th {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.compare tbody th {
+  padding-left: 0;
+  font-weight: 500;
+}
+
+.compare td,
+.compare thead th:not(:first-child) {
+  width: 22%;
+  text-align: center;
+}
+
+.compare td:nth-child(2) {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  color: var(--loss);
+}
+
+/* La colonne du Cercle : la seule colonne « allumée » */
+.compare td:last-child,
+.compare thead th:last-child {
+  background: var(--nuit);
+  color: var(--signal);
+}
+
+.compare td:last-child {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  border-bottom-color: var(--rule-dark);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .compare th,
+  .compare td {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+  }
+
+  .compare thead th {
+    font-size: 0.62rem;
+  }
+}
+
+.equation {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.equation p {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  font-stretch: 75%;
+  font-size: clamp(1.3rem, 4.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.equation .label {
+  font-stretch: normal;
+  color: var(--muted);
+}
+
+.equation s {
+  color: var(--muted);
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
+}
+
+@media (max-width: 560px) {
+  .equation p {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* --- src/css/sections/guarantee.css --- */
+/* S17 · Garantie et frise des 14 jours */
+
+/* ---------- S17 · Garantie ---------- */
+.guarantee {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.guarantee .stamp {
+  margin-top: 30px;
+}
+
+.timeline {
+  margin-top: 28px;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline .label {
+  line-height: 1.9;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .guarantee {
+    grid-template-columns: 1fr;
+  }
+
+  .guarantee .stamp {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* --- src/css/sections/mentor.css --- */
+/* S18 · Emerson, ton mentor */
+
+/* ---------- S18 · Mentor ---------- */
+.facts div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.facts div:first-child {
+  border-top: 1px solid var(--rule-dark);
+}
+
+.facts dt {
+  font-stretch: 75%;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.facts dd {
+  color: var(--on-dark-muted);
+}
+
+/* --- src/css/sections/testimonials.css --- */
+/* S19 · Témoignages */
+
+/* ---------- S19 · Témoignages ---------- */
+.testi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.testi .ph {
+  min-height: 240px;
+}
+
+@media (max-width: 700px) {
+  .testi {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- src/css/sections/last-call.css --- */
+/* S21 · Dernier appel, rareté, prix final */
+
+/* ---------- S21 · Dernier appel ---------- */
+.last h2 {
+  max-width: 20ch;
+}
+
+.unlock-title {
+  margin: 28px 0 8px;
+}
+
+.scarcity {
+  padding: 20px;
+  border: 1px solid var(--ambre);
+}
+
+.counter {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ambre);
+}
+
+.final {
+  margin-top: 28px;
+}
+
+.final .label {
+  color: var(--on-dark-muted);
+}
+
+.final__price {
+  margin: 4px 0 8px;
+  font-stretch: 75%;
+  font-size: clamp(3.6rem, 16vw, 6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  white-space: nowrap;
+  color: var(--signal);
+}
+
+.final .cta {
+  margin-top: 24px;
+}
+
+/* --- src/css/sections/choice.css --- */
+/* S22 · Le choix A / B */
+
+/* ---------- S22 · Le choix ---------- */
+.question-intro {
+  margin-top: clamp(48px, 8vw, 88px);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.choice {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.choice p {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-stretch: 75%;
+  font-size: clamp(1.5rem, 5.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.choice__a {
+  color: var(--muted);
+}
+
+.choice__b .label {
+  color: var(--accent);
+}
+
+/* --- src/css/sections/footer.css --- */
+/* Pied de page */
+
+/* ---------- Pied de page ---------- */
+.footer {
+  padding: 56px 0 120px;
+  font-size: 0.85rem;
+  color: var(--on-dark-muted);
+}
+
+.footer__logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+.footer__risk {
+  max-width: 760px;
+  padding: 16px 0;
+  border-block: 1px solid var(--rule-dark);
+}
+
+.footer__risk b {
+  color: #fff;
+}
+
+.footer p + p {
+  margin-top: 14px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 14px 0;
+}
+
+.footer__links a {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--on-dark);
+}
+
+/* --- src/css/motion/splash.css --- */
+/* Intro : le logo se trace (une fois par visite) */
+
+/* 1. Intro --------------------------------------------------------- */
+.splash {
+  display: none;
+}
+
+html.has-intro .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--nuit);
+  pointer-events: none;
+  animation: splash-out 0.45s ease 1.25s forwards;
+}
+
+.splash svg {
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+}
+
+.splash__ring,
+.splash__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.splash__ring {
+  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+
+.splash__line {
+  animation: draw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+}
+
+.splash__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards;
+}
+
+.splash__name {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #fff;
+  opacity: 0;
+  animation: fade-in 0.4s ease 0.7s forwards;
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { transform: scale(1); } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+
+/* --- src/css/motion/hero-entrance.css --- */
+/* Entrée du hero, et images clés partagées */
+
+/* 2. Entrée du hero -------------------------------------------------- */
+html.motion .hero .wrap > * {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.motion .hero .wrap > :nth-child(2) { animation-delay: 0.08s; }
+html.motion .hero .wrap > :nth-child(3) { animation-delay: 0.18s; }
+
+html.has-intro .hero .wrap > * { animation-delay: 1.3s; }
+html.has-intro .hero .wrap > :nth-child(2) { animation-delay: 1.38s; }
+html.has-intro .hero .wrap > :nth-child(3) { animation-delay: 1.48s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- src/css/motion/reveal.css --- */
+/* Apparition au défilement, filets qui se tracent */
+
+/* 3. Apparition au défilement ---------------------------------------- */
+html.motion .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease var(--d, 0s),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+
+html.motion .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Les filets des en-têtes se tracent de gauche à droite */
+html.motion .head.reveal {
+  opacity: 1;
+  transform: none;
+  border-top-color: transparent;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) no-repeat 0 0 / 0 1px;
+  transition: background-size 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.motion .dark .head.reveal {
+  background-image: linear-gradient(var(--rule-dark), var(--rule-dark));
+}
+
+html.motion .head.reveal.is-in {
+  background-size: 100% 1px;
+}
+
+/* --- src/css/motion/phone.css --- */
+/* Téléphone : le signal arrive comme une notification */
+
+/* 4. Téléphone : le signal arrive comme une notification ------------- */
+html.motion .phone.reveal .signal-card,
+html.motion .phone.reveal .voice,
+html.motion .phone.reveal .phone__mise {
+  opacity: 0;
+}
+
+html.motion .phone.is-in {
+  animation: buzz 0.45s ease 0.55s;
+}
+
+html.motion .phone.is-in .signal-card {
+  animation: notif 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.5s forwards;
+}
+
+html.motion .phone.is-in .voice {
+  animation: appear 0.5s ease 1.1s forwards;
+}
+
+html.motion .phone.is-in .phone__mise {
+  animation: appear 0.5s ease 1.4s forwards;
+}
+
+html.motion .phone.is-in .voice__wave {
+  animation: wave 1.6s linear 1.6s infinite;
+}
+
+@keyframes notif {
+  from { opacity: 0; transform: translateY(-24px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes buzz {
+  20%, 60% { transform: translateX(-3px) rotate(-0.6deg); }
+  40%, 80% { transform: translateX(3px) rotate(0.6deg); }
+}
+
+@keyframes wave {
+  to { background-position: -60px center; }
+}
+
+/* --- src/css/motion/receipt.css --- */
+/* Ticket : il s'imprime, puis le total se barre */
+
+/* 5. Ticket : il sort de l'imprimante par à-coups, puis le total se barre */
+html.motion .receipt.reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s steps(12, end);
+}
+
+html.motion .receipt.reveal.is-in {
+  clip-path: inset(0 0 -2px 0);
+}
+
+html.motion .receipt.reveal .receipt__total s {
+  text-decoration: none;
+  background: linear-gradient(var(--loss), var(--loss)) no-repeat 0 55% / 0 2px;
+  transition: background-size 0.5s ease 1.4s;
+}
+
+html.motion .receipt.is-in .receipt__total s {
+  background-size: 100% 2px;
+}
+
+html.motion .receipt.is-in .receipt__price {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+/* --- src/css/motion/stamp.css --- */
+/* Tampon : il s'appose */
+
+/* 6. Tampon : il tombe et s'écrase sur le papier ----------------------- */
+html.motion .stamp.reveal {
+  opacity: 0;
+  transform: rotate(-9deg) scale(1.6);
+  transition:
+    opacity 0.15s ease 0.2s,
+    transform 0.35s cubic-bezier(0.5, 0, 0.75, 0) 0.2s;
+}
+
+html.motion .stamp.reveal.is-in {
+  opacity: 1;
+  transform: rotate(-9deg) scale(1);
+}
+
+/* --- src/css/motion/seats.css --- */
+/* Les 27 cases se posent une à une */
+
+/* 7a. Les 27 cases se posent une à une --------------------------------- */
+html.motion .scarcity.reveal .seats li {
+  opacity: 0;
+}
+
+html.motion .scarcity.reveal.is-in .seats li {
+  animation: appear 0.3s ease forwards;
+}
+
+/* --- src/css/motion/button-shine.css --- */
+/* Reflet sur le bouton d'achat, bandeau figé sans animations */
+
+/* 7b. Reflet qui passe sur le bouton d'achat ---------------------------- */
+html.motion .btn {
+  position: relative;
+  overflow: hidden;
+}
+
+html.motion .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 6s ease-in-out 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0%, 78% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Sans animations, le bandeau ne défile pas : il reste lisible */
+html:not(.motion) .ticker__track {
+  animation: none;
+}
+
+/* --- src/css/motion/progress.css --- */
+/* Barre de progression de lecture */
+
+/* 7c. Barre de progression de lecture ----------------------------------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: 3px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* --- src/css/motion/exit-popup.css --- */
+/* Fenêtre « avant de partir » */
+
+/* 8. Fenêtre « avant de partir » : un ticket posé sur la page ------------ */
+.exit {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 36px 26px 22px;
+  overflow: auto;
+  border: 0;
+  border-top: 6px solid var(--signal);
+  background: var(--white);
+  color: var(--nuit);
+}
+
+.exit[open] {
+  animation: exit-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exit::backdrop {
+  background: rgba(10, 22, 40, 0.8);
+}
+
+@keyframes exit-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.exit__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.exit__eyebrow {
+  color: var(--ambre-ink);
+}
+
+.exit h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 8vw, 2.6rem);
+}
+
+.exit .ledger {
+  margin: 18px 0 22px;
+}
+
+.exit .btn {
+  width: 100%;
+}
+
+.exit .btn__text {
+  flex: 1;
+}
+
+.exit__wa,
+.exit__no {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 0.8rem var(--mono);
+  text-align: center;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exit__wa {
+  color: var(--accent);
+}

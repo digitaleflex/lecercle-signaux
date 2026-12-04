@@ -1,0 +1,44 @@
+/* Bouton WhatsApp flottant */
+
+.wa {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--nuit);
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: bottom 0.25s ease;
+}
+
+.wa svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 860px) {
+  .wa {
+    padding: 9px;
+  }
+
+  .wa span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  body.has-sticky .wa {
+    bottom: 78px;
+  }
+}

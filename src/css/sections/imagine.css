@@ -1,0 +1,35 @@
+/* S2 + S3 · La journée minutée */
+
+/* ---------- S2 + S3 · Une journée minutée ---------- */
+.imagine__visual {
+  position: relative;
+}
+
+.day {
+  margin-top: 26px;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.day li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.day time {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--accent);
+}
+
+@media (min-width: 861px) {
+  .imagine__visual {
+    position: sticky;
+    top: 40px;
+  }
+}

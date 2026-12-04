@@ -1,0 +1,13 @@
+/* Moyens de paiement */
+
+/* Moyens de paiement : écrits comme sur un ticket */
+.pay {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.dark .pay {
+  color: var(--on-dark-muted);
+}

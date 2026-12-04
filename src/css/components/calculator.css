@@ -1,0 +1,83 @@
+/* Calculateur de mise */
+
+/* 6. Calculateur : un terminal, pas une carte --------------------- */
+.calc {
+  margin-top: 56px;
+  padding: 26px 22px;
+  background: var(--nuit);
+  color: var(--on-dark);
+}
+
+.calc h3 {
+  color: #fff;
+}
+
+.calc__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-dark);
+  margin-top: 18px;
+}
+
+.calc__cell {
+  padding: 14px 16px;
+}
+
+.calc__cell + .calc__cell {
+  border-left: 1px solid var(--rule-dark);
+}
+
+.calc label,
+.calc__cell .label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--on-dark-muted);
+}
+
+.calc__input {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.calc input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 2px solid var(--signal);
+  background: none;
+  color: #fff;
+  font: 600 1.5rem var(--mono);
+  outline: none;
+}
+
+.calc__input span,
+.calc__out span {
+  font-family: var(--mono);
+  color: var(--on-dark-muted);
+}
+
+.calc__out b {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--signal);
+}
+
+.calc__note {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--on-dark-muted);
+}
+
+@media (max-width: 560px) {
+  .calc__row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc__cell + .calc__cell {
+    border-left: 0;
+    border-top: 1px solid var(--rule-dark);
+  }
+}

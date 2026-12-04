@@ -1,0 +1,56 @@
+/* Emplacements d'images [NEED] et images chargées */
+
+/* 4. Emplacements d'images ------------------------------------------ */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 20px;
+  border: 1px dashed var(--muted);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(10, 22, 40, 0.035) 10px 11px);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.ph b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.ph small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.7rem;
+}
+
+.dark .ph {
+  border-color: var(--on-dark-muted);
+  color: var(--on-dark-muted);
+}
+
+.dark .ph b {
+  color: #fff;
+}
+
+.ph--portrait { min-height: 420px; }
+.ph--wide { min-height: 260px; }
+.ph--inline { display: block; min-height: 0; padding: 12px; }
+
+.ph.has-img,
+.slot.has-img {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.ph.has-img img,
+.slot.has-img img {
+  width: 100%;
+  height: auto;
+}

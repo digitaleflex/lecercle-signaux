@@ -1,0 +1,10 @@
+/* Les 27 cases se posent une à une */
+
+/* 7a. Les 27 cases se posent une à une --------------------------------- */
+html.motion .scarcity.reveal .seats li {
+  opacity: 0;
+}
+
+html.motion .scarcity.reveal.is-in .seats li {
+  animation: appear 0.3s ease forwards;
+}

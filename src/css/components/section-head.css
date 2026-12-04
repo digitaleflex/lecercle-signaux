@@ -1,0 +1,29 @@
+/* En-tête de pièce : § 04 — rubrique */
+
+/* 1. En-tête de pièce -------------------------------------------- */
+.head {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.head span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.dark .head {
+  border-top-color: var(--rule-dark);
+}
+
+.dark .head span:last-child {
+  color: var(--on-dark-muted);
+}

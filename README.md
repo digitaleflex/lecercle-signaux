@@ -2,38 +2,47 @@
 
 Page de vente du **Cercle Signaux X** (15 000 FCFA, accès à vie), construite sur le format de la page Freedom Cash IA. Le texte suit le document « Scripts VSL & pages · V2 ».
 
-Site statique : HTML, CSS et JavaScript, sans framework ni étape de build.
+Site statique : HTML, CSS et JavaScript, sans framework ni dépendance. Le code est rangé par rôle dans `src/`, puis assemblé en deux fichiers dans `assets/dist/` : le dossier se publie tel quel.
 
 ## Structure
 
 ```
 .
 ├── index.html                 # La page : 22 sections (S1 à S22)
-├── assets/
+├── config.js                  # ⚙️ Réglages : vidéo, bon de commande, 27 places, WhatsApp… (seul fichier à modifier au quotidien)
+├── src/                       # Code source, un fichier par rôle
 │   ├── css/
-│   │   ├── base.css           # Système « Le Registre » : couleurs, trois polices, reset, mise en page
-│   │   ├── components.css     # Bouton, listes de registre, téléphone, calculateur, ticket, tampon, 27 places, FAQ, barre mobile
-│   │   ├── sections.css       # Styles propres à chaque section (§ 01 à § 16), dans l'ordre de la page
-│   │   └── motion.css         # Animations : intro du logo, apparitions, ticket imprimé, tampon, fenêtre de sortie
-│   ├── js/
-│   │   ├── config.js          # Réglages : vidéo, lien du bon de commande, compteur des 27 places
-│   │   ├── main.js            # Comportements : vidéo, images, liens d'achat, 27 places, barre mobile, calculateur, WhatsApp, cases à cocher
-│   │   └── motion.js          # Apparitions au défilement, chiffres animés, barre de progression, fenêtre de sortie
+│   │   ├── settings/tokens.css   # Variables de la charte : couleurs, polices, espacements
+│   │   ├── base/                 # Reset, typographie (trois voix), mise en page et pièces
+│   │   ├── components/           # Bouton, registre, téléphone, calculateur, ticket, tampon, 27 places, FAQ, barre mobile…
+│   │   ├── sections/             # Un fichier par section, dans l'ordre de la page (hero, offre, garantie…)
+│   │   └── motion/               # Animations : intro du logo, apparitions, ticket imprimé, tampon, fenêtre de sortie
+│   └── js/
+│       ├── core/                 # Espace de noms Cercle, outils DOM, stockage, format des nombres, lien WhatsApp
+│       ├── features/             # Vidéo, images, liens d'achat, 27 places, barre mobile, calculateur, WhatsApp, cases à cocher
+│       ├── motion/               # Apparitions, chiffres animés, barre de progression, fenêtre de sortie
+│       └── app.js                # Démarrage : lance chaque module, isolé des autres
+├── assets/
+│   ├── dist/                  # ⚠️ Généré par « npm run build » : app.css et app.js, ne pas modifier à la main
 │   ├── brand/                 # Logo, symbole, favicons (SVG + PNG)
 │   └── img/                   # Images : voir assets/img/README.md
 │       ├── mockups/           # Visuels du produit (téléphone, mockups 3D)
 │       ├── emerson/           # Photos d'Emerson
 │       ├── temoignages/       # Captures des témoignages
 │       └── partage.jpg        # Aperçu des partages WhatsApp / Facebook (aux couleurs de la marque)
+├── scripts/
+│   ├── build.mjs              # Assemble src/ dans assets/dist/ (sans dépendance, Node 18+)
+│   └── test.mjs               # Vérifie la page dans Chromium (erreurs, débordements, fonctions)
 ├── docs/
 │   ├── charte-graphique.html  # Charte graphique + guide photo et vidéo
 │   └── charte-graphique.pdf   # La même, à envoyer au commanditaire et au vidéaste
+├── package.json               # Raccourcis npm : build, watch, check, test
 └── README.md
 ```
 
 ## Réglages courants
 
-Tout se fait dans `assets/js/config.js` :
+Tout se fait dans `config.js` :
 
 | Réglage | Rôle | Valeur actuelle |
 | --- | --- | --- |
@@ -53,14 +62,14 @@ Tout se fait dans `assets/js/config.js` :
 - **Finitions** : bandeau défilant sous le haut de page, reflet sur les boutons d'achat, barre de progression en haut de l'écran, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
 
-Aucune bibliothèque : environ 15 Ko de CSS et de JavaScript (environ 5 Ko une fois compressés par l’hébergeur). Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
+Aucune bibliothèque : toute la page pèse 47 Ko de CSS et 18 Ko de JavaScript (11 Ko et 6,5 Ko une fois compressés par l’hébergeur). Si le téléphone demande moins d'animations, tout est désactivé, sauf la fenêtre de sortie. Si le JavaScript ne se charge pas, la page reste entièrement visible.
 
 ## Identité visuelle : le système « Le Registre »
 
 La charte complète est dans [`docs/charte-graphique.html`](docs/charte-graphique.html) (et en PDF). En bref :
 
 - **Matière** : la page emprunte au produit lui-même, le registre public des trades (papier, filets fins, chiffres alignés) et le terminal de trading (fond Nuit). Aucun coin arrondi, aucune ombre portée, des filets à la place des cartes.
-- **Couleurs** (variables en haut de `assets/css/base.css`) : Papier `#F4F1EA`, Nuit `#0A1628`, Signal `#19C37D` réservé aux boutons d'achat (texte Nuit dessus), Ambre `#FFB547` réservé à l'urgence, Corail `#B3312E` pour les pertes et les ratures.
+- **Couleurs** (variables dans `src/css/settings/tokens.css`) : Papier `#F4F1EA`, Nuit `#0A1628`, Signal `#19C37D` réservé aux boutons d'achat (texte Nuit dessus), Ambre `#FFB547` réservé à l'urgence, Corail `#B3312E` pour les pertes et les ratures.
 - **Trois polices** : Archivo condensée pour affirmer (titres, chiffres, boutons), Instrument Serif italique pour la voix humaine (le mot qui touche, les citations), IBM Plex Mono pour la preuve (numéros de rubrique, heures, valeurs, tickets).
 - **Logo** : `assets/brand/`, en version claire (`logo.svg`) et pour fond sombre (`logo-blanc.svg`), avec le symbole et les favicons.
 
@@ -86,16 +95,46 @@ Ouvrir `index.html` dans un navigateur, ou lancer un petit serveur :
 python3 -m http.server 8000
 ```
 
+## Modifier le code
+
+Les styles et les scripts se modifient dans `src/`, jamais dans `assets/dist/`. Après une modification :
+
+```bash
+npm run build
+```
+
+Pendant un travail plus long, `npm run watch` reconstruit à chaque enregistrement. Node 18 ou plus suffit, aucune installation n'est nécessaire.
+
+- **Ajouter un fichier** : le créer dans le bon dossier de `src/`, puis l'inscrire dans la liste de `scripts/build.mjs`. L'ordre de cette liste est l'ordre de la cascade CSS. Le build refuse un fichier oublié ou introuvable.
+- **Ajouter un comportement** : créer un module dans `src/js/features/` (ou `motion/` pour une animation) :
+
+  ```js
+  Cercle.define("nom-du-module", function (config) {
+    // config = les réglages de config.js
+  });
+  ```
+
+  Avec `{ motion: true }` en troisième argument, le module ne tourne pas si le téléphone demande moins d'animations. Chaque module est isolé : s'il plante, les autres continuent.
+- **Outils partagés** (`Cercle.util`) : `$`, `$$`, `onVisible`, `storage`, `formatNumber`, `formatFcfa`, `whatsappLink`, `motion`.
+
+### Vérifier
+
+```bash
+npm test
+```
+
+Vérifie que `assets/dist/` est à jour, puis ouvre la page dans Chromium : aucune erreur JavaScript, aucun débordement de 320 à 1440 px, 27 places, calculateur, cases à cocher, animations, page statique quand les animations sont coupées. Demande Playwright (`npm i -D playwright && npx playwright install chromium`). Sur GitHub, chaque envoi vérifie aussi que `assets/dist/` correspond bien à `src/`.
+
 ## Mise en ligne
 
-- **Netlify, Vercel ou GitHub Pages** : publier le dossier tel quel, aucune configuration n'est nécessaire.
-- **Systeme.io** : possible, mais plus délicat. Le bloc « Code HTML » ne reçoit que le contenu de `<body>` : les fichiers CSS, JS et les images doivent alors être hébergés ailleurs (Netlify, GitHub Pages) et appelés par leur adresse complète (`https://…/assets/css/base.css`, etc.). Le plus simple reste d'héberger la page entière sur Netlify ou GitHub Pages et de garder Systeme.io pour le paiement ou l'e-mailing.
+- **Netlify, Vercel ou GitHub Pages** : publier le dossier tel quel, aucune configuration n'est nécessaire (`assets/dist/` est déjà construit et versionné).
+- **Systeme.io** : possible, mais plus délicat. Le bloc « Code HTML » ne reçoit que le contenu de `<body>` : les fichiers CSS, JS et les images doivent alors être hébergés ailleurs (Netlify, GitHub Pages) et appelés par leur adresse complète (`https://…/assets/dist/app.css`, `https://…/assets/dist/app.js`, `https://…/config.js`). Le plus simple reste d'héberger la page entière sur Netlify ou GitHub Pages et de garder Systeme.io pour le paiement ou l'e-mailing.
 
 ## Avant de publier : éléments à compléter
 
 Les emplacements à remplir sont des cadres en pointillés marqués **[NEED]** dans la page. Le suivi détaillé de chaque élément est dans les [issues du dépôt](https://github.com/digitaleflex/lecercle-signaux/issues).
 
-- [ ] La vidéo VSL (`vslUrl` dans `assets/js/config.js`)
+- [ ] La vidéo VSL (`vslUrl` dans `config.js`)
 - [ ] Le mockup du téléphone (`assets/img/mockups/telephone-signal`) : facultatif, un téléphone dessiné en HTML le remplace en attendant
 - [ ] Les 2 mockups 3D (`assets/img/mockups/cercle` et `cercle-accelerateurs`)
 - [ ] Les 2 photos d'Emerson (`assets/img/emerson/`)

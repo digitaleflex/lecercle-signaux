@@ -1,0 +1,30 @@
+/* Citations en italique et phrases soulignées */
+
+/* ---------- Citation en italique, la voix humaine ---------- */
+.pull {
+  margin-top: 40px;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5.4vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.pull em {
+  color: var(--accent);
+}
+
+.pull--wide {
+  max-width: 24ch;
+  margin: clamp(56px, 9vw, 96px) 0 0;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+}
+
+.pull--dark em {
+  color: var(--signal);
+}
+
+.say {
+  margin: 26px 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--signal);
+  font-size: 1.15rem;
+}

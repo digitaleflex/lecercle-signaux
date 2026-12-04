@@ -1,0 +1,50 @@
+/* S17 · Garantie et frise des 14 jours */
+
+/* ---------- S17 · Garantie ---------- */
+.guarantee {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.guarantee .stamp {
+  margin-top: 30px;
+}
+
+.timeline {
+  margin-top: 28px;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.timeline .label {
+  line-height: 1.9;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .guarantee {
+    grid-template-columns: 1fr;
+  }
+
+  .guarantee .stamp {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

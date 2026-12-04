@@ -1,0 +1,86 @@
+/* Barre d'achat collante sur mobile */
+
+/* 12. Barre d'achat mobile, bouton WhatsApp --------------------------- */
+.sticky {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  align-items: stretch;
+  border-top: 1px solid var(--rule-dark);
+  background: var(--nuit);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.sticky.is-visible {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.25s ease, visibility 0s;
+}
+
+.sticky__price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 16px;
+  font-family: var(--font);
+  font-stretch: 75%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.sticky__price small {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-stretch: normal;
+  font-weight: 400;
+  white-space: normal;
+  color: var(--on-dark-muted);
+}
+
+.sticky .btn {
+  flex: 1;
+  justify-content: flex-end;
+  font-size: 1.1rem;
+}
+
+.sticky .btn__text {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.sticky .btn__go {
+  flex-basis: 48px;
+}
+
+.sticky__short {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .sticky {
+    display: flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .sticky__price small,
+  .sticky__long {
+    display: none;
+  }
+
+  .sticky__short {
+    display: inline;
+  }
+}
