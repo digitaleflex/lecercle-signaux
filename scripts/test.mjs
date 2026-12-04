@@ -68,6 +68,19 @@ try {
   ]);
   check("calculateur", calc[0] === "250 000" && calc[1] === "2 500 FCFA", calc.join(" → "));
 
+  await page.fill("#calc-capital", "99999999999999999999999");
+  const huge = await page.inputValue("#calc-capital");
+  check("calculateur : nombre géant plafonné", huge === "999 999 999 999", huge);
+
+  await page.fill("#calc-capital", "250000");
+  await page.evaluate(() => document.getElementById("calc-capital").setSelectionRange(2, 2));
+  await page.keyboard.type("1");
+  const caret = await page.evaluate(() => {
+    const i = document.getElementById("calc-capital");
+    return [i.value, i.selectionStart];
+  });
+  check("calculateur : le curseur reste en place", caret[0] === "2 510 000" && caret[1] === 4, caret.join(" @ "));
+
   await page.locator(".who label").nth(0).click();
   await page.locator(".who label").nth(2).click();
   const who = await page.textContent("#who-result");

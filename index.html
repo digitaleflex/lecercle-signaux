@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dist/app.css">
+<link rel="stylesheet" href="assets/dist/app.css?v=cd60e88a">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
 <script>
@@ -36,7 +36,7 @@
 })(document.documentElement);
 </script>
 <script src="config.js" defer></script>
-<script src="assets/dist/app.js" defer></script>
+<script src="assets/dist/app.js?v=28fbfe5e" defer></script>
 </head>
 <body>
 
@@ -333,7 +333,7 @@
       <div class="calc__row">
         <div class="calc__cell">
           <label class="label" for="calc-capital">Ton capital</label>
-          <div class="calc__input"><input id="calc-capital" type="text" inputmode="numeric" value="50 000" autocomplete="off"><span>FCFA</span></div>
+          <div class="calc__input"><input id="calc-capital" type="text" inputmode="numeric" value="50 000" maxlength="16" autocomplete="off"><span>FCFA</span></div>
         </div>
         <div class="calc__cell calc__out" aria-live="polite">
           <span class="label">Risque maximum sur ce trade</span>

@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, watch } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -137,6 +138,22 @@ function buildJs() {
   return `${BANNER("JavaScript")}\n(function () {\n"use strict";\n\n${body}\n})();\n`;
 }
 
+/* Version dans index.html (app.css?v=1a2b3c4d) : elle change avec le contenu,
+   donc les navigateurs reprennent la nouvelle version après chaque mise à jour,
+   au lieu de garder l'ancienne en cache. */
+function versionedHtml(outputs) {
+  const path = join(ROOT, "index.html");
+  const html = readFileSync(path, "utf8");
+  let next = html;
+  for (const [name, content] of Object.entries(outputs)) {
+    const hash = createHash("sha1").update(content).digest("hex").slice(0, 8);
+    const pattern = new RegExp(`assets/dist/${name.replace(".", "\\.")}(\\?v=[0-9a-f]+)?"`, "g");
+    if (!pattern.test(next)) throw new Error(`index.html ne charge pas assets/dist/${name}`);
+    next = next.replace(pattern, `assets/dist/${name}?v=${hash}"`);
+  }
+  return { path, html, next };
+}
+
 function build({ check = false } = {}) {
   const outputs = { "app.css": buildCss(), "app.js": buildJs() };
   mkdirSync(DIST, { recursive: true });
@@ -149,6 +166,12 @@ function build({ check = false } = {}) {
     if (current === content) continue;
     if (check) stale.push(name);
     else writeFileSync(path, content);
+  }
+
+  const page = versionedHtml(outputs);
+  if (page.next !== page.html) {
+    if (check) stale.push("version dans index.html");
+    else writeFileSync(page.path, page.next);
   }
 
   if (check) {

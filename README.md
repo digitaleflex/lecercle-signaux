@@ -103,7 +103,7 @@ Les styles et les scripts se modifient dans `src/`, jamais dans `assets/dist/`. 
 npm run build
 ```
 
-Pendant un travail plus long, `npm run watch` reconstruit à chaque enregistrement. Node 18 ou plus suffit, aucune installation n'est nécessaire.
+Pendant un travail plus long, `npm run watch` reconstruit à chaque enregistrement. Le build met aussi à jour la version des fichiers dans `index.html` (`app.css?v=…`) : après une mise en ligne, les visiteurs reçoivent la nouvelle version au lieu de l'ancienne gardée en cache. Node 18 ou plus suffit, aucune installation n'est nécessaire.
 
 - **Ajouter un fichier** : le créer dans le bon dossier de `src/`, puis l'inscrire dans la liste de `scripts/build.mjs`. L'ordre de cette liste est l'ordre de la cascade CSS. Le build refuse un fichier oublié ou introuvable.
 - **Ajouter un comportement** : créer un module dans `src/js/features/` (ou `motion/` pour une animation) :
