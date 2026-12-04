@@ -20,7 +20,8 @@ const SRC = join(ROOT, "src");
 const DIST = join(ROOT, "assets", "dist");
 
 const CSS = [
-  // 1. Réglages : variables de la charte
+  // 1. Réglages : polices hébergées et variables de la charte
+  "settings/fonts.css",
   "settings/tokens.css",
   // 2. Socle
   "base/reset.css",
@@ -62,7 +63,9 @@ const CSS = [
   "sections/last-call.css",
   "sections/choice.css",
   "sections/footer.css",
-  // 5. Animations (toutes sous html.motion)
+  // 5. Pages légales (pages/*.html)
+  "pages/legal.css",
+  // 6. Animations (toutes sous html.motion)
   "motion/splash.css",
   "motion/hero-entrance.css",
   "motion/reveal.css",
@@ -138,17 +141,31 @@ function buildJs() {
   return `${BANNER("JavaScript")}\n(function () {\n"use strict";\n\n${body}\n})();\n`;
 }
 
-/* Version dans index.html (app.css?v=1a2b3c4d) : elle change avec le contenu,
-   donc les navigateurs reprennent la nouvelle version après chaque mise à jour,
-   au lieu de garder l'ancienne en cache. */
-function versionedHtml(outputs) {
-  const path = join(ROOT, "index.html");
+/* Version des fichiers dans les pages (app.css?v=1a2b3c4d) : elle change avec
+   le contenu, donc les navigateurs reprennent la nouvelle version après chaque
+   mise à jour, au lieu de garder l'ancienne en cache.
+   index.html doit charger app.css et app.js ; les pages de pages/ au moins app.css. */
+function htmlPages() {
+  const pages = [join(ROOT, "index.html")];
+  try {
+    for (const name of readdirSync(join(ROOT, "pages"))) {
+      if (name.endsWith(".html")) pages.push(join(ROOT, "pages", name));
+    }
+  } catch {}
+  return pages;
+}
+
+function versionedHtml(path, outputs) {
   const html = readFileSync(path, "utf8");
+  const isHome = path === join(ROOT, "index.html");
   let next = html;
   for (const [name, content] of Object.entries(outputs)) {
     const hash = createHash("sha1").update(content).digest("hex").slice(0, 8);
     const pattern = new RegExp(`assets/dist/${name.replace(".", "\\.")}(\\?v=[0-9a-f]+)?"`, "g");
-    if (!pattern.test(next)) throw new Error(`index.html ne charge pas assets/dist/${name}`);
+    if (!pattern.test(next)) {
+      if (isHome || name === "app.css") throw new Error(`${relative(ROOT, path)} ne charge pas assets/dist/${name}`);
+      continue;
+    }
     next = next.replace(pattern, `assets/dist/${name}?v=${hash}"`);
   }
   return { path, html, next };
@@ -168,9 +185,10 @@ function build({ check = false } = {}) {
     else writeFileSync(path, content);
   }
 
-  const page = versionedHtml(outputs);
-  if (page.next !== page.html) {
-    if (check) stale.push("version dans index.html");
+  for (const path of htmlPages()) {
+    const page = versionedHtml(path, outputs);
+    if (page.next === page.html) continue;
+    if (check) stale.push(`version dans ${relative(ROOT, path)}`);
     else writeFileSync(page.path, page.next);
   }
 

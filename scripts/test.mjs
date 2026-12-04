@@ -4,13 +4,16 @@
    Demande Playwright (npm i -D playwright && npx playwright install chromium),
    déjà présent sur certaines machines de travail.
    Vérifie : aucune erreur JavaScript, aucun débordement horizontal de 320
-   à 1440 px, les 27 places, le calculateur, les cases à cocher, les
-   animations, et une page entièrement statique si les animations sont coupées.
+   à 1440 px, les 27 places (même sans JavaScript), le calculateur, les cases
+   à cocher, les animations, une intro courte, les pages légales, et une page
+   entièrement statique si les animations sont coupées.
    ============================================================ */
 
 import { createRequire } from "node:module";
-import { join, dirname } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { join, dirname, extname, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -21,7 +24,28 @@ try {
   process.exit(1);
 }
 
-const PAGE = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), "..", "index.html")).href;
+/* Petit serveur local : la page est testée comme chez un hébergeur
+   (les polices préchargées, par exemple, ne se chargent pas en file://). */
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const TYPES = {
+  ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",
+  ".woff2": "font/woff2", ".json": "application/json",
+};
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
+  const file = join(ROOT, path || "index.html");
+  if (!file.startsWith(ROOT)) return res.writeHead(403).end();
+  try {
+    const body = await readFile(file);
+    res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const ORIGIN = `http://127.0.0.1:${server.address().port}`;
+const PAGE = `${ORIGIN}/index.html`;
 const WIDTHS = [320, 360, 390, 430, 768, 1024, 1366, 1440];
 
 let failures = 0;
@@ -34,20 +58,27 @@ async function open(browser, options = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ...options });
   const page = await context.newPage();
   const errors = [];
+  const external = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error" && !/ERR_FILE_NOT_FOUND|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  // Les polices Google ne sont pas nécessaires aux tests
-  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  // Les 404 attendus viennent des images pas encore fournies (cadres [NEED])
+  page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on("request", (r) => { if (!r.url().startsWith(ORIGIN) && !r.url().startsWith("data:")) external.push(r.url()); });
   await page.goto(PAGE);
   await page.waitForLoadState("load");
-  return { context, page, errors };
+  return { context, page, errors, external };
 }
 
 const browser = await chromium.launch();
 
 try {
   /* 1. Page normale, animations autorisées */
-  const { context, page, errors } = await open(browser);
+  const { context, page, errors, external } = await open(browser);
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() =>
+    ["800 condensed 20px Archivo", "400 20px Archivo", "italic 20px 'Instrument Serif'", "600 20px 'IBM Plex Mono'"]
+      .filter((f) => !document.fonts.check(f.replace("condensed ", ""))));
+  check("polices hébergées chargées", fonts.length === 0, fonts.join(", "));
+  check("aucune requête vers un service tiers", external.length === 0, external.slice(0, 3).join(", "));
   const state = await page.evaluate(() => ({
     motion: document.documentElement.classList.contains("motion"),
     seats: document.querySelectorAll("#seats li").length,
@@ -111,7 +142,43 @@ try {
   check("sans animations : page statique", s.cls === "" && s.reveal === 0 && s.seats === 27, JSON.stringify(s));
   await still.context.close();
 
-  /* 3. Aucun débordement horizontal */
+  /* 3. Sans JavaScript : la page reste complète (27 places comprises) */
+  const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+  const nj = await noJs.newPage();
+  await nj.goto(PAGE);
+  check("sans JavaScript : 27 places affichées", (await nj.locator("#seats li").count()) === 27);
+  await noJs.close();
+
+  /* 4. Première visite : le titre est lisible en moins d'une seconde et demie */
+  const first = await open(browser);
+  await first.page.evaluate(() => sessionStorage.removeItem("cx-intro"));
+  await first.page.reload();
+  const t1 = Date.now();
+  await first.page.waitForFunction(() =>
+    parseFloat(getComputedStyle(document.querySelector(".hero h1")).opacity) > 0.95 &&
+    getComputedStyle(document.querySelector(".splash")).visibility === "hidden", null, { timeout: 5000 });
+  const introMs = Date.now() - t1;
+  check("intro courte : titre lisible rapidement", introMs < 1500, `${introMs} ms`);
+  await first.context.close();
+
+  /* 5. Pages légales : chaque lien du pied de page mène à une vraie page */
+  const legal = await open(browser, { reducedMotion: "reduce" });
+  const hrefs = await legal.page.$$eval(".footer__links a", (as) => as.map((a) => a.href));
+  check("liens légaux renseignés", hrefs.length === 4 && hrefs.every((h) => h.endsWith(".html")), hrefs.length + " liens");
+  for (const href of hrefs) {
+    const resp = await legal.page.goto(href);
+    const info = await legal.page.evaluate(() => ({
+      h1: document.querySelector("h1")?.textContent,
+      styled: getComputedStyle(document.body).backgroundColor !== "rgba(0, 0, 0, 0)",
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+    const name = href.split("/").pop();
+    check(`page ${name}`, resp && resp.ok() && info.h1 && info.styled && info.overflow <= 0, info.h1 || "introuvable");
+  }
+  check("aucune erreur JavaScript (pages légales)", legal.errors.length === 0, legal.errors.join(" | "));
+  await legal.context.close();
+
+  /* 6. Aucun débordement horizontal */
   for (const width of WIDTHS) {
     const { context: c, page: p } = await open(browser, { viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -120,6 +187,7 @@ try {
   }
 } finally {
   await browser.close();
+  server.close();
 }
 
 console.log(failures ? `\n${failures} échec(s).` : "\nTout est bon.");

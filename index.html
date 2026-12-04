@@ -17,10 +17,10 @@
 <!-- Facebook et WhatsApp exigent une adresse complète : remplacer par https://<domaine>/assets/img/partage.jpg une fois le domaine choisi (issue #13) -->
 <meta property="og:image" content="assets/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dist/app.css?v=cd60e88a">
+<!-- Polices hébergées sur le site : les deux utilisées dès l'ouverture sont préchargées -->
+<link rel="preload" href="assets/fonts/archivo-condensed-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/dist/app.css?v=e46009a7">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
 <script>
@@ -36,11 +36,11 @@
 })(document.documentElement);
 </script>
 <script src="config.js" defer></script>
-<script src="assets/dist/app.js?v=28fbfe5e" defer></script>
+<script src="assets/dist/app.js?v=f2ae069c" defer></script>
 </head>
 <body>
 
-<!-- Intro : le logo se dessine (1,7 s, une fois par visite, purement décoratif) -->
+<!-- Intro : le logo se dessine (0,9 s, une fois par visite, purement décoratif) -->
 <div class="splash" aria-hidden="true">
   <svg viewBox="0 0 64 64">
     <path class="splash__ring" pathLength="1" d="M38.21 8.82A24 24 0 1 0 54.55 23.79" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
@@ -609,8 +609,9 @@
       <div>
         <div class="scarcity">
           <p class="label scarce">Les 7 accélérateurs sont réservés aux 27 premiers inscrits</p>
-          <!-- Grille générée par src/js/features/seats.js à partir de placesTotal et placesRestantes -->
-          <ul class="seats" id="seats" aria-hidden="true"></ul>
+          <!-- Les 27 cases sont écrites ici pour s'afficher même sans JavaScript ;
+               src/js/features/seats.js les ajuste ensuite à placesTotal et placesRestantes -->
+          <ul class="seats" id="seats" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
           <p class="counter" id="counter" hidden></p>
           <p class="muted">Pour que l'équipe puisse accompagner le démarrage de chacun.</p>
         </div>
@@ -654,12 +655,12 @@
     <img class="footer__logo" src="assets/brand/logo-blanc.svg" alt="Le Cercle Signaux X" width="150" height="41" loading="lazy">
     <p class="footer__risk"><b>Avertissement sur les risques :</b> le trading sur le Forex et les indices synthétiques comporte un risque élevé de perte en capital. Les performances passées ne préjugent pas des performances futures. Les signaux partagés dans le Cercle Signaux X sont fournis à titre éducatif et ne constituent pas un conseil en investissement personnalisé. N'investis que l'argent que tu peux te permettre de perdre.</p>
     <p>Ce site n'appartient pas à Facebook et n'est pas affilié à Facebook Inc. Le contenu de ce site n'a pas été vérifié par Facebook. Facebook est une marque déposée de Meta Platforms, Inc.</p>
-    <!-- Liens à renseigner quand les pages existent (issue #8) -->
+    <!-- Pages légales : modèles à compléter et à faire valider (issue #8) -->
     <nav class="footer__links" aria-label="Informations légales">
-      <a href="#">Mentions légales</a>
-      <a href="#">Politique de confidentialité</a>
-      <a href="#">Conditions générales de vente</a>
-      <a href="#">Politique de remboursement</a>
+      <a href="pages/mentions-legales.html">Mentions légales</a>
+      <a href="pages/confidentialite.html">Politique de confidentialité</a>
+      <a href="pages/cgv.html">Conditions générales de vente</a>
+      <a href="pages/remboursement.html">Politique de remboursement</a>
     </nav>
     <p class="label">Le Cercle Signaux X · Tous droits réservés</p>
   </div>
