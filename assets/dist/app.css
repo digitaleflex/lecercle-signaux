@@ -330,6 +330,16 @@ p + p {
 .nowrap { white-space: nowrap; }
 .center { text-align: center; }
 
+/* Lu par les lecteurs d'écran, invisible à l'écran */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* --- src/css/base/layout.css --- */
 /* Conteneurs, pièces (papier, papier dense, terminal), grille à deux colonnes */
 
@@ -962,6 +972,94 @@ section {
   color: var(--muted);
 }
 
+/* --- src/css/components/slip.css --- */
+/* Bordereau du signal (hero)
+   Un bout de papier posé de travers : le trajet d'un signal, ligne par ligne.
+   La dernière ligne est vide : c'est la place du visiteur. */
+
+.slip {
+  --tilt: -2.5deg;
+  position: relative;
+  z-index: 3;
+  width: min(100%, 340px);
+  padding: 18px 20px 26px;
+  background: var(--white);
+  color: var(--nuit);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  transform: rotate(var(--tilt));
+  /* Bord du bas déchiré, comme le ticket de caisse */
+  -webkit-mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 8px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 14px 8px repeat-x;
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 8px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 14px 8px repeat-x;
+}
+
+@media (min-width: 980px) {
+  .slip {
+    --tilt: 2deg;
+  }
+}
+
+.slip__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule-strong);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.slip__head span + span {
+  color: var(--muted);
+}
+
+.slip__lines {
+  list-style: none;
+}
+
+.slip__lines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.slip__lines time {
+  color: var(--muted);
+}
+
+.slip__lines b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* La ligne du visiteur : en gras, avec un blanc à remplir */
+.slip__you {
+  font-weight: 600;
+}
+
+.slip__blank {
+  display: inline-block;
+  width: 3.2em;
+  height: 1.1em;
+  border-bottom: 2px solid var(--nuit);
+}
+
+.slip__foot {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
 /* --- src/css/components/stamp.css --- */
 /* Tampon de garantie */
 
@@ -1294,17 +1392,16 @@ section {
 }
 
 /* --- src/css/sections/hero.css --- */
-/* S1 · Hero : le terminal */
+/* S1 · Hero : le terminal
+   Téléphone : rature, titre, vidéo, texte et bouton, puis le bordereau qui
+   déborde sur le bandeau vert (il invite à descendre).
+   Ordinateur : deux colonnes dès le haut, pour que la promesse, le bouton
+   et la vidéo soient visibles sans défiler. */
 
-/* ---------- S1 · Hero : le terminal ---------- */
 .hero {
   position: relative;
-  padding: 20px 0 clamp(48px, 8vw, 96px);
-  overflow: hidden;
-  /* Quadrillage de graphique, très discret */
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 64px,
-    var(--nuit);
+  padding: 20px 0 clamp(56px, 9vw, 96px);
+  background: var(--nuit);
 }
 
 .hero__bar {
@@ -1313,7 +1410,7 @@ section {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
-  margin-bottom: clamp(36px, 7vw, 72px);
+  margin-bottom: clamp(32px, 6vw, 56px);
   border-bottom: 1px solid var(--rule-dark);
   color: var(--on-dark-muted);
 }
@@ -1321,6 +1418,34 @@ section {
 .hero__bar img {
   width: 150px;
   height: auto;
+}
+
+@media (max-width: 520px) {
+  .hero__bar .label {
+    display: none;
+  }
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+/* La rature : ce qu'on n'a plus besoin de faire */
+.hero__strike {
+  margin-bottom: 14px;
+  color: var(--on-dark-muted);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 4.4vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.hero__strike s {
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
 }
 
 .hero h1 {
@@ -1334,24 +1459,6 @@ section {
   margin-top: 0.12em;
   font-size: 0.62em;
   line-height: 1.05;
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-  margin-top: clamp(28px, 5vw, 48px);
-}
-
-/* Sur téléphone, la vidéo vient juste sous le titre : c'est elle qui vend */
-.hero__video {
-  order: -1;
-}
-
-@media (max-width: 520px) {
-  .hero__bar .label {
-    display: none;
-  }
 }
 
 .hero__text .lead {
@@ -1419,20 +1526,44 @@ section {
   border-left: 24px solid var(--nuit);
 }
 
+/* Le bordereau dépasse du hero et se pose sur le bandeau vert */
+.hero .slip {
+  justify-self: end;
+  width: min(88%, 320px);
+  margin: 4px 6px calc(-1 * clamp(56px, 9vw, 96px) - 20px) 0;
+}
+
 @media (min-width: 980px) {
-  .hero h1 {
-    max-width: 16ch;
-  }
-
   .hero__grid {
-    grid-template-columns: 5fr 7fr;
-    gap: 56px;
-    align-items: end;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "title video"
+      "text  video"
+      "text  slip";
+    grid-template-rows: auto auto 1fr;
+    gap: 0 64px;
+    align-items: start;
   }
 
-  /* La vidéo est l'élément le plus large : la page « s'ouvre » sur elle */
-  .hero__video {
-    order: 2;
+  .hero__title { grid-area: title; }
+  .hero__video { grid-area: video; }
+  .hero__text { grid-area: text; margin-top: 24px; }
+
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(3.6rem, 5.4vw, 5rem);
+  }
+
+  .hero .slip {
+    grid-area: slip;
+    justify-self: end;
+    width: 330px;
+    margin-top: 40px;
+    margin-right: 24px;
+  }
+
+  .hero__bar {
+    margin-bottom: 44px;
   }
 }
 
@@ -2015,15 +2146,6 @@ section {
   border-bottom-color: var(--rule-dark);
 }
 
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 @media (max-width: 560px) {
   .compare th,
   .compare td {
@@ -2507,19 +2629,32 @@ html.has-intro .splash {
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
 
 /* --- src/css/motion/hero-entrance.css --- */
-/* Entrée du hero, et images clés partagées */
+/* Entrée du hero : les blocs montent, la rature se trace, puis le titre arrive.
+   Avec l'intro du logo (première visite), tout démarre 0,6 s plus tard. */
 
-/* 2. Entrée du hero -------------------------------------------------- */
-html.motion .hero .wrap > * {
+html.motion .hero__bar,
+html.motion .hero__grid > :not(.slip) {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--intro, 0s) + var(--i, 0) * 0.1s);
 }
 
-html.motion .hero .wrap > :nth-child(2) { animation-delay: 0.08s; }
-html.motion .hero .wrap > :nth-child(3) { animation-delay: 0.18s; }
+html.has-intro { --intro: 0.6s; }
 
-html.has-intro .hero .wrap > * { animation-delay: 0.6s; }
-html.has-intro .hero .wrap > :nth-child(2) { animation-delay: 0.68s; }
-html.has-intro .hero .wrap > :nth-child(3) { animation-delay: 0.78s; }
+html.motion .hero__title { --i: 1; }
+html.motion .hero__video { --i: 2; }
+html.motion .hero__text { --i: 3; }
+
+/* La rature se trace de gauche à droite, une fois la phrase lue */
+html.motion .hero__strike s {
+  text-decoration: none;
+  background: linear-gradient(var(--loss), var(--loss)) no-repeat 0 58% / 0 3px;
+  animation: strike 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--intro, 0s) + 0.7s);
+}
+
+@keyframes strike {
+  to { background-size: 100% 3px; }
+}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
@@ -2639,6 +2774,64 @@ html.motion .receipt.is-in .receipt__price {
 
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.8); }
+}
+
+/* --- src/css/motion/slip.css --- */
+/* Bordereau : il s'imprime, les coches tombent une à une,
+   puis un curseur clignote sur la ligne vide (la place du visiteur). */
+
+html.motion .slip.reveal {
+  opacity: 1;
+  transform: rotate(var(--tilt));
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s steps(8, end) 0.2s;
+}
+
+html.motion .slip.reveal.is-in {
+  clip-path: inset(-24px);
+}
+
+html.motion .slip.reveal .slip__lines b:not(.slip__blank),
+html.motion .slip.reveal .slip__foot {
+  opacity: 0;
+}
+
+html.motion .slip.is-in .slip__lines b:not(.slip__blank) {
+  animation: tick 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+html.motion .slip.is-in li:nth-child(1) b { animation-delay: 1.2s; }
+html.motion .slip.is-in li:nth-child(2) b { animation-delay: 1.5s; }
+html.motion .slip.is-in li:nth-child(3) b { animation-delay: 1.8s; }
+
+html.motion .slip.is-in .slip__foot {
+  animation: appear 0.5s ease 2.4s forwards;
+}
+
+html.motion .slip__blank {
+  position: relative;
+}
+
+html.motion .slip.is-in .slip__blank::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 3px;
+  width: 0.6em;
+  height: 1em;
+  background: var(--signal);
+  opacity: 0;
+  animation: caret 1.1s steps(1) 2.1s infinite;
+}
+
+@keyframes tick {
+  from { opacity: 0; transform: scale(2); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes caret {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* --- src/css/motion/stamp.css --- */

@@ -7,14 +7,14 @@ Cercle.define("reveal", function () {
   var REVEAL = [
     ".head", "section h2", ".pull", ".phone", ".day li", ".who label",
     ".needs", ".ledger li", ".say", ".quote", ".until", ".debt", ".shift",
-    ".steps li", ".signature", ".calc", ".offer__item", ".receipt",
+    ".steps li", ".signature", ".calc", ".offer__item", ".receipt", ".slip",
     ".acc li", ".compare", ".equation p", ".stamp", ".timeline li",
     ".facts div", ".testi > *", ".faq details", ".scarcity", ".final",
     ".choice p", ".cta",
   ].join(",");
 
   // Ces blocs ont leur propre animation, même dans un bloc qui apparaît déjà
-  var STANDALONE = ".phone, .receipt, .stamp, .scarcity";
+  var STANDALONE = ".phone, .receipt, .slip, .stamp, .scarcity";
 
   function staggerIndex(el) {
     var i = 0;

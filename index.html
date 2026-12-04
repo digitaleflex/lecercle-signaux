@@ -20,7 +20,7 @@
 <!-- Polices hébergées sur le site : les deux utilisées dès l'ouverture sont préchargées -->
 <link rel="preload" href="assets/fonts/archivo-condensed-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/dist/app.css?v=e46009a7">
+<link rel="stylesheet" href="assets/dist/app.css?v=a4789d4c">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
 <script>
@@ -36,7 +36,7 @@
 })(document.documentElement);
 </script>
 <script src="config.js" defer></script>
-<script src="assets/dist/app.js?v=f2ae069c" defer></script>
+<script src="assets/dist/app.js?v=b3e79a5d" defer></script>
 </head>
 <body>
 
@@ -55,7 +55,10 @@
 <!-- Bandeau : la rareté est visible dès la première seconde -->
 <p class="announce">Les 7 accélérateurs sont offerts aux <span class="nowrap">27 premiers inscrits</span></p>
 
-<!-- S1 · HERO -->
+<!-- S1 · HERO
+     1. La rature : l'objection n° 1 (« je n'y connais rien ») est levée avant la promesse
+     2. La promesse, puis la vidéo
+     3. Le bordereau : le trajet d'un signal, dont la dernière ligne reste à remplir -->
 <header class="hero dark">
   <div class="wrap">
     <div class="hero__bar">
@@ -63,16 +66,10 @@
       <span class="label">Forex · Indices synthétiques</span>
     </div>
 
-    <h1>Copie les trades d'une équipe pro <em>depuis ton téléphone.</em></h1>
-
     <div class="hero__grid">
-      <div class="hero__text">
-        <p class="lead">Chaque jour, une équipe de traders prépare les trades. Une IA les vérifie un par un. <strong>Toi, tu copies en 10 minutes</strong>, partout en Afrique francophone.</p>
-        <p class="muted">Sans ordinateur, sans avoir jamais tradé, et avec une seule envie : arrêter de tourner en rond.</p>
-        <div class="cta">
-          <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
-          <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
-        </div>
+      <div class="hero__title">
+        <p class="hero__strike"><s>Apprendre à trader pendant des années.</s><span class="sr"> Pas besoin.</span></p>
+        <h1>Copie les trades d'une équipe pro <em>depuis ton téléphone.</em></h1>
       </div>
 
       <div class="hero__video">
@@ -82,6 +79,28 @@
           <div class="video__play" aria-hidden="true"></div>
         </div>
       </div>
+
+      <div class="hero__text">
+        <p class="lead">Chaque jour, une équipe de traders prépare les trades. Une IA les vérifie un par un. <strong>Toi, tu copies en 10 minutes</strong>, partout en Afrique francophone.</p>
+        <p class="muted">Sans ordinateur, et avec une seule envie : arrêter de tourner en rond.</p>
+        <div class="cta">
+          <a class="btn js-cta" href="#offre"><span class="btn__text">Je prends ma place</span><span class="btn__go" aria-hidden="true">→</span></a>
+          <p class="cta__note">15 000 FCFA · une seule fois · garantie 14 jours</p>
+        </div>
+      </div>
+
+      <!-- Bordereau : exemple du trajet d'un signal. La dernière ligne est vide exprès :
+           c'est la place du visiteur (une tâche inachevée appelle à être terminée). -->
+      <figure class="slip">
+        <figcaption class="slip__head"><span>Signal n° 0847</span><span>Exemple</span></figcaption>
+        <ol class="slip__lines">
+          <li><time>07:40</time><span>Préparé par l'équipe</span><b aria-label="fait">✓</b></li>
+          <li><time>07:41</time><span>Vérifié par Signaux X AI</span><b aria-label="fait">✓</b></li>
+          <li><time>07:42</time><span>Note vocale envoyée</span><b aria-label="fait">✓</b></li>
+          <li class="slip__you"><time>07:45</time><span>Copié par toi</span><b class="slip__blank" aria-label="à remplir"></b></li>
+        </ol>
+        <p class="slip__foot">Ta place est encore vide.</p>
+      </figure>
     </div>
   </div>
 </header>

@@ -1,14 +1,13 @@
-/* S1 · Hero : le terminal */
+/* S1 · Hero : le terminal
+   Téléphone : rature, titre, vidéo, texte et bouton, puis le bordereau qui
+   déborde sur le bandeau vert (il invite à descendre).
+   Ordinateur : deux colonnes dès le haut, pour que la promesse, le bouton
+   et la vidéo soient visibles sans défiler. */
 
-/* ---------- S1 · Hero : le terminal ---------- */
 .hero {
   position: relative;
-  padding: 20px 0 clamp(48px, 8vw, 96px);
-  overflow: hidden;
-  /* Quadrillage de graphique, très discret */
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 64px,
-    var(--nuit);
+  padding: 20px 0 clamp(56px, 9vw, 96px);
+  background: var(--nuit);
 }
 
 .hero__bar {
@@ -17,7 +16,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
-  margin-bottom: clamp(36px, 7vw, 72px);
+  margin-bottom: clamp(32px, 6vw, 56px);
   border-bottom: 1px solid var(--rule-dark);
   color: var(--on-dark-muted);
 }
@@ -25,6 +24,34 @@
 .hero__bar img {
   width: 150px;
   height: auto;
+}
+
+@media (max-width: 520px) {
+  .hero__bar .label {
+    display: none;
+  }
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+/* La rature : ce qu'on n'a plus besoin de faire */
+.hero__strike {
+  margin-bottom: 14px;
+  color: var(--on-dark-muted);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 4.4vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.hero__strike s {
+  text-decoration: line-through;
+  text-decoration-color: var(--loss);
+  text-decoration-thickness: 3px;
 }
 
 .hero h1 {
@@ -38,24 +65,6 @@
   margin-top: 0.12em;
   font-size: 0.62em;
   line-height: 1.05;
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-  margin-top: clamp(28px, 5vw, 48px);
-}
-
-/* Sur téléphone, la vidéo vient juste sous le titre : c'est elle qui vend */
-.hero__video {
-  order: -1;
-}
-
-@media (max-width: 520px) {
-  .hero__bar .label {
-    display: none;
-  }
 }
 
 .hero__text .lead {
@@ -123,19 +132,43 @@
   border-left: 24px solid var(--nuit);
 }
 
+/* Le bordereau dépasse du hero et se pose sur le bandeau vert */
+.hero .slip {
+  justify-self: end;
+  width: min(88%, 320px);
+  margin: 4px 6px calc(-1 * clamp(56px, 9vw, 96px) - 20px) 0;
+}
+
 @media (min-width: 980px) {
-  .hero h1 {
-    max-width: 16ch;
-  }
-
   .hero__grid {
-    grid-template-columns: 5fr 7fr;
-    gap: 56px;
-    align-items: end;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "title video"
+      "text  video"
+      "text  slip";
+    grid-template-rows: auto auto 1fr;
+    gap: 0 64px;
+    align-items: start;
   }
 
-  /* La vidéo est l'élément le plus large : la page « s'ouvre » sur elle */
-  .hero__video {
-    order: 2;
+  .hero__title { grid-area: title; }
+  .hero__video { grid-area: video; }
+  .hero__text { grid-area: text; margin-top: 24px; }
+
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(3.6rem, 5.4vw, 5rem);
+  }
+
+  .hero .slip {
+    grid-area: slip;
+    justify-self: end;
+    width: 330px;
+    margin-top: 40px;
+    margin-right: 24px;
+  }
+
+  .hero__bar {
+    margin-bottom: 44px;
   }
 }
