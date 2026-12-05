@@ -13,6 +13,12 @@
   font-size: 0.78rem;
   text-align: center;
   color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere; /* les chemins d'images n'ont pas d'espace */
+}
+
+.ph > div {
+  min-width: 0;
 }
 
 .ph b {
@@ -24,7 +30,7 @@
 .ph small {
   display: block;
   margin-top: 8px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
 }
 
 .dark .ph {

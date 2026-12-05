@@ -211,6 +211,25 @@ try {
     check(`aucun débordement à ${width} px`, overflow <= 0, overflow > 0 ? `${overflow} px` : "");
     await c.close();
   }
+  /* 7. Export Vercel : référencement et aucune image cherchée pour rien */
+  if (process.env.SITE_ROOT) {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const html = readFileSync(join(ROOT, "index.html"), "utf8");
+    const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let types = [];
+    try { types = JSON.parse(ld[1])["@graph"].map((g) => g["@type"]); } catch { /* reste vide */ }
+    check("référencement : données structurées", ["Organization", "Product", "FAQPage"].every((t) => types.includes(t)), types.join(", "));
+    check("référencement : adresse canonique", /<link rel="canonical" href="https?:\/\//.test(html));
+    check("référencement : robots.txt et sitemap.xml", existsSync(join(ROOT, "robots.txt")) && existsSync(join(ROOT, "sitemap.xml")));
+    const { context: c, page: p } = await open(browser, { viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    const missing = [];
+    p.on("response", (r) => { if (r.status() >= 400) missing.push(r.url()); });
+    await p.goto(PAGE, { waitUntil: "load" });
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } });
+    await p.waitForTimeout(500);
+    check("export : aucune requête en erreur (404)", missing.length === 0, missing.slice(0, 3).join(", "));
+    await c.close();
+  }
 } finally {
   await browser.close();
   server.close();

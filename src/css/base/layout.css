@@ -5,6 +5,9 @@
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 var(--gutter);
+  /* iPhone en paysage : rien sous l'encoche */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .narrow {
@@ -31,14 +34,14 @@ section {
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
 
 @media (max-width: 860px) {
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

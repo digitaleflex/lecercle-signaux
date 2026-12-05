@@ -56,6 +56,24 @@
   white-space: nowrap;
 }
 
+/* Le libellé peut passer à la ligne : le ticket suit toujours la largeur
+   de sa colonne, jusqu'aux écrans pliables de 280 px */
+.receipt__lines span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 340px) {
+  .receipt {
+    padding-inline: 16px;
+  }
+}
+
 .receipt__total {
   display: flex;
   justify-content: space-between;

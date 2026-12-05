@@ -2,13 +2,18 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- iPhone : ne pas transformer les montants (487 800…) en numéros de téléphone -->
+<meta name="format-detection" content="telephone=no">
+<!-- La page a sa propre palette : pas d'inversion par le « mode sombre forcé » des Android -->
+<meta name="color-scheme" content="light only">
 <title>Cercle Signaux X : copie les trades d'une équipe pro</title>
 <meta name="description" content="Copie chaque jour, depuis ton téléphone, les trades d'une équipe de traders vérifiés par une IA. 15 000 FCFA, accès à vie, garantie 14 jours.">
 <meta name="theme-color" content="#0a1628">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <!-- Aperçu du lien quand il est partagé (WhatsApp, Facebook, Telegram) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -16,11 +21,17 @@
 <meta property="og:description" content="Copie chaque jour, depuis ton téléphone, les trades d'une équipe de traders vérifiés par une IA. 15 000 FCFA, accès à vie, garantie 14 jours.">
 <!-- Facebook et WhatsApp exigent une adresse complète : remplacer par https://<domaine>/assets/img/partage.jpg une fois le domaine choisi (issue #13) -->
 <meta property="og:image" content="assets/img/partage.jpg">
+<meta property="og:site_name" content="Le Cercle Signaux X">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le Cercle Signaux X : copie les trades d'une équipe pro depuis ton téléphone">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Cercle Signaux X : copie les trades d'une équipe pro">
+<meta name="twitter:description" content="Copie chaque jour, depuis ton téléphone, les trades d'une équipe de traders vérifiés par une IA. 15 000 FCFA, accès à vie, garantie 14 jours.">
 <!-- Polices hébergées sur le site : les deux utilisées dès l'ouverture sont préchargées -->
 <link rel="preload" href="assets/fonts/archivo-condensed-700-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/dist/app.css?v=10d6df75">
+<link rel="stylesheet" href="assets/dist/app.css?v=7c2dcc5c">
 <!-- Active les animations (sauf si le téléphone demande moins d'animations)
      et l'intro du logo, une seule fois par visite -->
 <script>
@@ -36,7 +47,7 @@
 })(document.documentElement);
 </script>
 <script src="config.js" defer></script>
-<script src="assets/dist/app.js?v=edfd3830" defer></script>
+<script src="assets/dist/app.js?v=cc29915d" defer></script>
 </head>
 <body>
 
@@ -53,7 +64,7 @@
 <main>
 
 <!-- Bandeau : la rareté est visible dès la première seconde -->
-<p class="announce">Les 7 accélérateurs sont offerts aux <span class="nowrap">27 premiers inscrits</span></p>
+<p class="announce"><span class="announce__long">Les 7 accélérateurs sont offerts aux </span><span class="announce__short">7 accélérateurs offerts aux </span><span class="nowrap">27 premiers inscrits</span></p>
 
 <!-- S1 · HERO
      1. La rature : l'objection n° 1 (« je n'y connais rien ») est levée avant la promesse

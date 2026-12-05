@@ -45,12 +45,14 @@
   transition: transform 0.2s ease;
 }
 
-.btn:hover {
-  background: var(--signal-hover);
-}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--signal-hover);
+  }
 
-.btn:hover .btn__go {
-  transform: translateX(4px);
+  .btn:hover .btn__go {
+    transform: translateX(4px);
+  }
 }
 
 .btn:active {

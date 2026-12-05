@@ -32,6 +32,7 @@
   }
 }
 
+
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -128,6 +129,20 @@
   background: #050c17;
 }
 
+@supports not (aspect-ratio: 1) {
+  .video {
+    height: 0;
+    padding-top: 56.25%;
+  }
+
+  .video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -42px 0 0 -42px;
+  }
+}
+
 .video iframe {
   position: absolute;
   inset: 0;
@@ -151,6 +166,39 @@
   border-top: 15px solid transparent;
   border-bottom: 15px solid transparent;
   border-left: 24px solid var(--nuit);
+}
+
+/* Téléphone : hero compact, pour que le bouton tienne dans l'écran visible
+   de Safari et de Chrome (barres d'adresse et d'outils comprises) */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 12px;
+  }
+
+  .hero__bar {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero__bar img {
+    width: 128px;
+  }
+
+  .hero__grid {
+    gap: 20px;
+  }
+
+  .hero__strike {
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 11.4vw, 3.4rem);
+  }
+
+  .hero__video-label {
+    margin-bottom: 8px;
+  }
 }
 
 /* Le bordereau dépasse du hero et se pose sur le bandeau vert */

@@ -86,9 +86,18 @@
   transition: background-color 0.2s ease;
 }
 
-.slip__cta:hover,
 .slip__cta:focus-visible {
   background: rgba(25, 195, 125, 0.14);
+}
+
+@media (hover: hover) {
+  .slip__cta:hover {
+    background: rgba(25, 195, 125, 0.14);
+  }
+
+  .slip__cta:hover .slip__blank {
+    border-bottom-color: var(--accent);
+  }
 }
 
 .slip__cta:focus-visible {
@@ -103,7 +112,6 @@
   text-align: center;
 }
 
-.slip__cta:hover .slip__blank,
 .slip.is-filled .slip__blank {
   border-bottom-color: var(--accent);
 }

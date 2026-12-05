@@ -8,6 +8,8 @@
    ============================================================ */
 
 :root {
+  color-scheme: light only;
+
   /* Matières */
   --paper: #f4f1ea;        /* papier du registre */
   --paper-2: #ebe6da;      /* papier plus dense, pièces alternées */
@@ -38,5 +40,13 @@
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
   --gutter: 20px;
-  --section: clamp(64px, 11vw, 128px);
+  --section: 64px;
+}
+
+/* Une variable ne peut pas avoir de valeur de secours en ligne : la version
+   fluide n'est donnée qu'aux navigateurs qui comprennent clamp() */
+@supports (width: clamp(1px, 1vw, 2px)) {
+  :root {
+    --section: clamp(64px, 11vw, 128px);
+  }
 }

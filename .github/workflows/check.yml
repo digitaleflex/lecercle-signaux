@@ -16,3 +16,5 @@ jobs:
         run: node scripts/build.mjs --check
       - name: Syntaxe JavaScript
         run: node --check assets/dist/app.js && node --check config.js
+      - name: Export Vercel (référencement)
+        run: SITE_URL=https://lecercle-signaux.vercel.app node scripts/build.mjs --public && grep -q 'application/ld+json' public/index.html && test -f public/sitemap.xml
