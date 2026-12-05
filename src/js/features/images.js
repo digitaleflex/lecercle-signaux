@@ -36,5 +36,7 @@ Cercle.define("images", function () {
     tryNext();
   }
 
-  Cercle.util.onVisible(Cercle.util.$$("[data-img]"), load, { rootMargin: "600px 0px" });
+  // data-img-pending : le build (sur Vercel) a vu que l'image n'existe pas encore,
+  // on ne la cherche pas (aucune requête perdue sur les forfaits mobiles)
+  Cercle.util.onVisible(Cercle.util.$$("[data-img]:not([data-img-pending])"), load, { rootMargin: "600px 0px" });
 });

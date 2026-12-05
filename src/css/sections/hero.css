@@ -32,6 +32,7 @@
   }
 }
 
+
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -80,8 +81,29 @@
   max-width: 44ch;
 }
 
+/* Téléphone : le bouton vient juste sous la vidéo, dans le premier écran ;
+   le texte d'explication suit. */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__text .cta {
-  margin-top: 28px;
+  order: -1;
+  margin: -8px 0 28px;
+}
+
+/* Preuve dans le premier écran */
+.hero__proof {
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.hero__proof b {
+  color: #fff;
+  font-weight: 600;
 }
 
 .hero__video-label {
@@ -105,6 +127,20 @@
   overflow: hidden;
   border: 1px solid var(--rule-dark);
   background: #050c17;
+}
+
+@supports not (aspect-ratio: 1) {
+  .video {
+    height: 0;
+    padding-top: 56.25%;
+  }
+
+  .video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -42px 0 0 -42px;
+  }
 }
 
 .video iframe {
@@ -132,6 +168,39 @@
   border-left: 24px solid var(--nuit);
 }
 
+/* Téléphone : hero compact, pour que le bouton tienne dans l'écran visible
+   de Safari et de Chrome (barres d'adresse et d'outils comprises) */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 12px;
+  }
+
+  .hero__bar {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero__bar img {
+    width: 128px;
+  }
+
+  .hero__grid {
+    gap: 20px;
+  }
+
+  .hero__strike {
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 11.4vw, 3.4rem);
+  }
+
+  .hero__video-label {
+    margin-bottom: 8px;
+  }
+}
+
 /* Le bordereau dépasse du hero et se pose sur le bandeau vert */
 .hero .slip {
   justify-self: end;
@@ -154,6 +223,11 @@
   .hero__title { grid-area: title; }
   .hero__video { grid-area: video; }
   .hero__text { grid-area: text; margin-top: 24px; }
+
+  .hero__text .cta {
+    order: 0;
+    margin: 28px 0 0;
+  }
 
   .hero h1 {
     max-width: none;

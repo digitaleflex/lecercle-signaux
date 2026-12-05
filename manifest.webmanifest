@@ -1,0 +1,14 @@
+{
+  "name": "Le Cercle Signaux X",
+  "short_name": "Cercle X",
+  "description": "Copie les trades d'une équipe pro depuis ton téléphone.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "icons": [
+    { "src": "assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/brand/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

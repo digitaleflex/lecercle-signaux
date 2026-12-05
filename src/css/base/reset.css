@@ -26,7 +26,18 @@ body {
 
 /* Rien ne doit faire défiler la page sur le côté (animations comprises) */
 main {
-  overflow-x: clip;
+  overflow-x: hidden; /* Safari avant 16 */
+}
+
+@supports (overflow: clip) {
+  main {
+    overflow-x: clip;
+  }
+}
+
+/* Navigateurs sans <dialog> (iOS avant 15.4) : la fenêtre de sortie reste cachée */
+dialog:not([open]) {
+  display: none;
 }
 
 [hidden] {

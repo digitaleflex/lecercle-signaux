@@ -61,7 +61,8 @@ Tout se fait dans `config.js` :
 ## Animations
 
 - **Intro** : le logo se dessine (0,9 s, le titre monte pendant qu'il s'efface), une seule fois par visite.
-- **Hero** : la rature « Apprendre à trader pendant des années » se trace, puis le bordereau du signal s'imprime, les coches tombent une à une et un curseur clignote sur la ligne vide « Copié par toi ».
+- **Hero** : la rature « Apprendre à trader pendant des années » se trace, puis le bordereau du signal s'imprime, les coches tombent une à une et un curseur clignote sur la ligne vide « Copié par toi ». Un toucher sur cette ligne y inscrit la coche, puis mène à l'offre.
+- **Barre d'achat (mobile)** : elle apparaît dès que le bouton du hero est passé.
 - **Défilement** : les filets se tracent, les blocs apparaissent, les chiffres défilent, le signal arrive dans le téléphone comme une notification, le ticket s'imprime puis sa valeur se barre, le tampon de garantie s'appose, les 27 cases se posent une à une.
 - **Finitions** : bandeau défilant sous le haut de page, reflet sur les boutons d'achat, barre de progression en haut de l'écran, léger relief du téléphone sur ordinateur.
 - **Fenêtre « avant de partir »** : une seule fois par visiteur, jamais dans les 8 premières secondes ni après un clic sur un bouton d'achat. Sur ordinateur quand la souris sort par le haut, sur téléphone lors d'une remontée rapide après avoir lu plus d'un tiers de la page.
@@ -85,7 +86,10 @@ Dépose chaque image dans `assets/img/`, dans le bon sous-dossier et avec le nom
 
 ## Compatibilité
 
-- **Mobile d'abord** : vérifiée sans débordement de 320 px (petits Android) à 1440 px (ordinateur).
+- **Mobile d'abord** : vérifiée sur 22 profils de téléphones (iPhone SE à 15 Pro Max, Galaxy S8 à S24, Pixel, Android d'entrée de gamme 360×640, Galaxy Z Fold plié à 280 px, paysage, iPad) : aucun débordement, aucun texte sous 11,5 px, aucun zoom automatique d'iOS sur les champs. Le bouton du hero tient dans le premier écran de 16 profils ; sur les autres (très petits écrans, paysage), la barre d'achat du bas prend le relais dès que ce bouton n'est pas visible.
+- **iPhone à encoche et Android plein écran** : `viewport-fit=cover` et marges de sécurité (`safe-area-inset`) ; numéros non transformés en liens d'appel ; thème clair imposé (le mode sombre du téléphone ne casse pas les couleurs).
+- **Anciens navigateurs** (Android 7-9, iOS 12-13) : le build ajoute une valeur de secours avant chaque `clamp()` et `inset`, et `overflow: clip`, `aspect-ratio` et `<dialog>` ont un repli.
+- **Survol** : les effets de survol ne s'appliquent qu'aux appareils qui ont une souris (pas d'état « collé » après un toucher).
 - **Connexions lentes** : aucun framework, images chargées à la demande, polices hébergées sur le site (aucune connexion à Google), allégées aux seules variantes utilisées et préchargées, texte affiché immédiatement.
 - **Hors connexion de tiers** : la page ne contacte aucun autre service tant que la vidéo n'est pas lancée.
 - **Sans JavaScript** (Opera Mini en mode extrême, par exemple) : la page reste lisible et les boutons mènent à la section de l'offre. Seuls la vidéo, les images, le compteur et la barre mobile dépendent du JavaScript.
@@ -143,7 +147,10 @@ Le site est déployé sur **Vercel**, branché sur le dépôt GitHub :
   - quelques en-têtes de sécurité sont ajoutés.
 - **Vérifier l'export en local** : `npm run export`, puis `SITE_ROOT=public npm test`.
 - **Dans Vercel**, lors de l'import du projet : laisser « Framework Preset » sur « Other ». Ne rien changer d'autre, `vercel.json` s'en charge.
-- **Domaine** : une fois le domaine branché dans Vercel, mettre son adresse complète dans `og:image` (issue #13).
+- **Référencement** (ajouté par le build dans `public/`, à partir de l'adresse du site Vercel ou de la variable `SITE_URL`) : adresse canonique, image de partage en adresse complète, données structurées (organisation, produit à 15 000 XOF, FAQ reprise des questions de la page), `robots.txt` et `sitemap.xml`. Les pages légales restent hors de Google (`noindex`).
+- **Images** : le build repère les images pas encore déposées et la page ne les cherche pas (aucune requête perdue sur les forfaits mobiles).
+- **Domaine** : une fois le domaine branché dans Vercel, l'ajouter comme variable `SITE_URL` (ex. `https://lecercle.com`) dans les réglages du projet Vercel (issue #13).
+- **Icône d'écran d'accueil** : `manifest.webmanifest` (nom « Cercle X », couleurs de la marque).
 - **Systeme.io** : à garder pour le paiement ou l'e-mailing, la page elle-même restant sur Vercel.
 
 ## Avant de publier : éléments à compléter

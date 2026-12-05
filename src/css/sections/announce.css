@@ -12,3 +12,22 @@
   text-align: center;
   text-transform: uppercase;
 }
+
+.announce__short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .announce {
+    padding-block: 8px;
+    font-size: 0.72rem;
+  }
+
+  .announce__long {
+    display: none;
+  }
+
+  .announce__short {
+    display: inline;
+  }
+}

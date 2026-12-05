@@ -12,6 +12,8 @@
   border-top: 1px solid var(--rule-dark);
   background: var(--nuit);
   padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   transform: translateY(110%);
   visibility: hidden;
   transition: transform 0.25s ease, visibility 0s linear 0.25s;
@@ -41,7 +43,7 @@
 .sticky__price small {
   margin-top: 4px;
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-stretch: normal;
   font-weight: 400;
   white-space: normal;

@@ -65,9 +65,43 @@
   font-weight: 600;
 }
 
-/* La ligne du visiteur : en gras, avec un blanc à remplir */
-.slip__you {
+/* La ligne du visiteur : en gras, avec un blanc à remplir. Toute la ligne
+   est un lien (zone de 44 px) : la toucher la remplit et mène à l'offre. */
+.slip__lines .slip__you {
+  display: block;
+  padding: 0;
   font-weight: 600;
+}
+
+.slip__cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0 -8px;
+  padding: 13px 8px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slip__cta:focus-visible {
+  background: rgba(25, 195, 125, 0.14);
+}
+
+@media (hover: hover) {
+  .slip__cta:hover {
+    background: rgba(25, 195, 125, 0.14);
+  }
+
+  .slip__cta:hover .slip__blank {
+    border-bottom-color: var(--accent);
+  }
+}
+
+.slip__cta:focus-visible {
+  outline-offset: 0;
 }
 
 .slip__blank {
@@ -75,6 +109,29 @@
   width: 3.2em;
   height: 1.1em;
   border-bottom: 2px solid var(--nuit);
+  text-align: center;
+}
+
+.slip.is-filled .slip__blank {
+  border-bottom-color: var(--accent);
+}
+
+/* Remplie : la coche s'inscrit dans le blanc */
+/* Coche dessinée (la police mono n'a pas le symbole ✓) */
+.slip.is-filled .slip__blank::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-bottom: 0.25em;
+  border-right: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.slip.is-filled .slip__blank::after,
+.slip.is-filled .slip__hint {
+  display: none;
 }
 
 .slip__foot {
@@ -83,4 +140,16 @@
   font-size: 1.15rem;
   font-style: italic;
   line-height: 1.2;
+}
+
+.slip__hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

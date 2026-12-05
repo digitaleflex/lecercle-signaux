@@ -147,6 +147,8 @@
    ============================================================ */
 
 :root {
+  color-scheme: light only;
+
   /* Matières */
   --paper: #f4f1ea;        /* papier du registre */
   --paper-2: #ebe6da;      /* papier plus dense, pièces alternées */
@@ -177,7 +179,15 @@
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
   --gutter: 20px;
-  --section: clamp(64px, 11vw, 128px);
+  --section: 64px;
+}
+
+/* Une variable ne peut pas avoir de valeur de secours en ligne : la version
+   fluide n'est donnée qu'aux navigateurs qui comprennent clamp() */
+@supports (width: clamp(1px, 1vw, 2px)) {
+  :root {
+    --section: clamp(64px, 11vw, 128px);
+  }
 }
 
 /* --- src/css/base/reset.css --- */
@@ -209,7 +219,18 @@ body {
 
 /* Rien ne doit faire défiler la page sur le côté (animations comprises) */
 main {
-  overflow-x: clip;
+  overflow-x: hidden; /* Safari avant 16 */
+}
+
+@supports (overflow: clip) {
+  main {
+    overflow-x: clip;
+  }
+}
+
+/* Navigateurs sans <dialog> (iOS avant 15.4) : la fenêtre de sortie reste cachée */
+dialog:not([open]) {
+  display: none;
 }
 
 [hidden] {
@@ -270,16 +291,19 @@ h3 {
 }
 
 h1 {
+  font-size: 2.9rem;
   font-size: clamp(2.9rem, 13vw, 7.2rem);
 }
 
 h2 {
   margin-bottom: 28px;
+  font-size: 2.2rem;
   font-size: clamp(2.2rem, 8.5vw, 4.6rem);
 }
 
 h3 {
   margin-bottom: 10px;
+  font-size: 1.35rem;
   font-size: clamp(1.35rem, 4.6vw, 1.75rem);
   line-height: 1.05;
 }
@@ -312,6 +336,7 @@ p + p {
 }
 
 .lead {
+  font-size: 1.1rem;
   font-size: clamp(1.1rem, 3vw, 1.35rem);
   line-height: 1.5;
 }
@@ -348,6 +373,9 @@ p + p {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 var(--gutter);
+  /* iPhone en paysage : rien sous l'encoche */
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
 .narrow {
@@ -374,14 +402,15 @@ section {
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
   gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
 
 @media (max-width: 860px) {
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -447,6 +476,7 @@ section {
   color: var(--nuit);
   font-family: var(--font);
   font-stretch: 75%;
+  font-size: 1.15rem;
   font-size: clamp(1.15rem, 4.4vw, 1.45rem);
   font-weight: 800;
   line-height: 1.1;
@@ -474,12 +504,14 @@ section {
   transition: transform 0.2s ease;
 }
 
-.btn:hover {
-  background: var(--signal-hover);
-}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--signal-hover);
+  }
 
-.btn:hover .btn__go {
-  transform: translateX(4px);
+  .btn:hover .btn__go {
+    transform: translateX(4px);
+  }
 }
 
 .btn:active {
@@ -575,6 +607,7 @@ section {
 .struck li {
   font-family: var(--font);
   font-stretch: 75%;
+  font-size: 1.4rem;
   font-size: clamp(1.4rem, 5vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
@@ -601,6 +634,12 @@ section {
   font-size: 0.78rem;
   text-align: center;
   color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere; /* les chemins d'images n'ont pas d'espace */
+}
+
+.ph > div {
+  min-width: 0;
 }
 
 .ph b {
@@ -612,7 +651,7 @@ section {
 .ph small {
   display: block;
   margin-top: 8px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
 }
 
 .dark .ph {
@@ -924,6 +963,24 @@ section {
   white-space: nowrap;
 }
 
+/* Le libellé peut passer à la ligne : le ticket suit toujours la largeur
+   de sa colonne, jusqu'aux écrans pliables de 280 px */
+.receipt__lines span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 340px) {
+  .receipt {
+    padding-inline: 16px;
+  }
+}
+
 .receipt__total {
   display: flex;
   justify-content: space-between;
@@ -953,6 +1010,7 @@ section {
   display: block;
   font-family: var(--font);
   font-stretch: 75%;
+  font-size: 3rem;
   font-size: clamp(3rem, 13vw, 4.2rem);
   font-weight: 800;
   line-height: 1;
@@ -1040,9 +1098,43 @@ section {
   font-weight: 600;
 }
 
-/* La ligne du visiteur : en gras, avec un blanc à remplir */
-.slip__you {
+/* La ligne du visiteur : en gras, avec un blanc à remplir. Toute la ligne
+   est un lien (zone de 44 px) : la toucher la remplit et mène à l'offre. */
+.slip__lines .slip__you {
+  display: block;
+  padding: 0;
   font-weight: 600;
+}
+
+.slip__cta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0 -8px;
+  padding: 13px 8px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slip__cta:focus-visible {
+  background: rgba(25, 195, 125, 0.14);
+}
+
+@media (hover: hover) {
+  .slip__cta:hover {
+    background: rgba(25, 195, 125, 0.14);
+  }
+
+  .slip__cta:hover .slip__blank {
+    border-bottom-color: var(--accent);
+  }
+}
+
+.slip__cta:focus-visible {
+  outline-offset: 0;
 }
 
 .slip__blank {
@@ -1050,6 +1142,29 @@ section {
   width: 3.2em;
   height: 1.1em;
   border-bottom: 2px solid var(--nuit);
+  text-align: center;
+}
+
+.slip.is-filled .slip__blank {
+  border-bottom-color: var(--accent);
+}
+
+/* Remplie : la coche s'inscrit dans le blanc */
+/* Coche dessinée (la police mono n'a pas le symbole ✓) */
+.slip.is-filled .slip__blank::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-bottom: 0.25em;
+  border-right: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.slip.is-filled .slip__blank::after,
+.slip.is-filled .slip__hint {
+  display: none;
 }
 
 .slip__foot {
@@ -1058,6 +1173,18 @@ section {
   font-size: 1.15rem;
   font-style: italic;
   line-height: 1.2;
+}
+
+.slip__hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* --- src/css/components/stamp.css --- */
@@ -1076,6 +1203,10 @@ section {
 
 .stamp svg {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1108,6 +1239,10 @@ section {
 .stamp::after {
   content: "";
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   border-radius: 50%;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 9 -5'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -1197,6 +1332,7 @@ section {
   align-items: baseline;
   padding: 20px 0;
   font-family: var(--serif);
+  font-size: 1.25rem;
   font-size: clamp(1.25rem, 4vw, 1.55rem);
   font-style: italic;
   line-height: 1.25;
@@ -1241,6 +1377,8 @@ section {
   border-top: 1px solid var(--rule-dark);
   background: var(--nuit);
   padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   transform: translateY(110%);
   visibility: hidden;
   transition: transform 0.25s ease, visibility 0s linear 0.25s;
@@ -1270,7 +1408,7 @@ section {
 .sticky__price small {
   margin-top: 4px;
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-stretch: normal;
   font-weight: 400;
   white-space: normal;
@@ -1391,6 +1529,25 @@ section {
   text-transform: uppercase;
 }
 
+.announce__short {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .announce {
+    padding-block: 8px;
+    font-size: 0.72rem;
+  }
+
+  .announce__long {
+    display: none;
+  }
+
+  .announce__short {
+    display: inline;
+  }
+}
+
 /* --- src/css/sections/hero.css --- */
 /* S1 · Hero : le terminal
    Téléphone : rature, titre, vidéo, texte et bouton, puis le bordereau qui
@@ -1400,6 +1557,7 @@ section {
 
 .hero {
   position: relative;
+  padding: 20px 0 56px;
   padding: 20px 0 clamp(56px, 9vw, 96px);
   background: var(--nuit);
 }
@@ -1410,6 +1568,7 @@ section {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
+  margin-bottom: 32px;
   margin-bottom: clamp(32px, 6vw, 56px);
   border-bottom: 1px solid var(--rule-dark);
   color: var(--on-dark-muted);
@@ -1426,6 +1585,7 @@ section {
   }
 }
 
+
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1437,6 +1597,7 @@ section {
   margin-bottom: 14px;
   color: var(--on-dark-muted);
   font-family: var(--serif);
+  font-size: 1.2rem;
   font-size: clamp(1.2rem, 4.4vw, 1.6rem);
   font-style: italic;
   line-height: 1.2;
@@ -1474,8 +1635,29 @@ section {
   max-width: 44ch;
 }
 
+/* Téléphone : le bouton vient juste sous la vidéo, dans le premier écran ;
+   le texte d'explication suit. */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__text .cta {
-  margin-top: 28px;
+  order: -1;
+  margin: -8px 0 28px;
+}
+
+/* Preuve dans le premier écran */
+.hero__proof {
+  margin-top: 14px;
+  color: var(--on-dark-muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.hero__proof b {
+  color: #fff;
+  font-weight: 600;
 }
 
 .hero__video-label {
@@ -1501,8 +1683,26 @@ section {
   background: #050c17;
 }
 
+@supports not (aspect-ratio: 1) {
+  .video {
+    height: 0;
+    padding-top: 56.25%;
+  }
+
+  .video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -42px 0 0 -42px;
+  }
+}
+
 .video iframe {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1526,10 +1726,45 @@ section {
   border-left: 24px solid var(--nuit);
 }
 
+/* Téléphone : hero compact, pour que le bouton tienne dans l'écran visible
+   de Safari et de Chrome (barres d'adresse et d'outils comprises) */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 12px;
+  }
+
+  .hero__bar {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero__bar img {
+    width: 128px;
+  }
+
+  .hero__grid {
+    gap: 20px;
+  }
+
+  .hero__strike {
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+    font-size: clamp(2.3rem, 11.4vw, 3.4rem);
+  }
+
+  .hero__video-label {
+    margin-bottom: 8px;
+  }
+}
+
 /* Le bordereau dépasse du hero et se pose sur le bandeau vert */
 .hero .slip {
   justify-self: end;
   width: min(88%, 320px);
+  margin: 4px 6px calc(-1 * 56px - 20px) 0;
   margin: 4px 6px calc(-1 * clamp(56px, 9vw, 96px) - 20px) 0;
 }
 
@@ -1549,8 +1784,14 @@ section {
   .hero__video { grid-area: video; }
   .hero__text { grid-area: text; margin-top: 24px; }
 
+  .hero__text .cta {
+    order: 0;
+    margin: 28px 0 0;
+  }
+
   .hero h1 {
     max-width: none;
+    font-size: 3.6rem;
     font-size: clamp(3.6rem, 5.4vw, 5rem);
   }
 
@@ -1592,6 +1833,7 @@ section {
 .proof__list b {
   display: block;
   font-stretch: 75%;
+  font-size: 2rem;
   font-size: clamp(2rem, 7vw, 3.4rem);
   font-weight: 800;
   line-height: 1;
@@ -1622,6 +1864,7 @@ section {
 .pull {
   margin-top: 40px;
   font-family: var(--serif);
+  font-size: 1.6rem;
   font-size: clamp(1.6rem, 5.4vw, 2.4rem);
   line-height: 1.15;
 }
@@ -1632,7 +1875,9 @@ section {
 
 .pull--wide {
   max-width: 24ch;
+  margin: 56px 0 0;
   margin: clamp(56px, 9vw, 96px) 0 0;
+  font-size: 2rem;
   font-size: clamp(2rem, 7vw, 3.6rem);
 }
 
@@ -1737,6 +1982,7 @@ section {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
+  margin-top: 48px;
   margin-top: clamp(48px, 8vw, 80px);
   padding-top: 18px;
   border-top: 1px solid var(--rule-strong);
@@ -1753,6 +1999,7 @@ section {
 
 .needs__yes li {
   font-stretch: 75%;
+  font-size: 1.4rem;
   font-size: clamp(1.4rem, 5vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
@@ -1785,6 +2032,7 @@ section {
 /* ---------- S8 + S9 · La pièce sombre ---------- */
 .statement {
   max-width: 18ch;
+  font-size: 2.4rem;
   font-size: clamp(2.4rem, 9vw, 5.4rem);
 }
 
@@ -1793,6 +2041,7 @@ section {
 }
 
 .not-fault {
+  margin-top: 64px;
   margin-top: clamp(64px, 10vw, 120px);
   margin-bottom: 14px;
 }
@@ -1803,6 +2052,7 @@ section {
   padding-left: 20px;
   border-left: 3px solid var(--signal);
   font-family: var(--serif);
+  font-size: 1.5rem;
   font-size: clamp(1.5rem, 5vw, 2.3rem);
   font-style: italic;
   line-height: 1.2;
@@ -1812,6 +2062,7 @@ section {
 .until {
   margin-top: 40px;
   font-stretch: 75%;
+  font-size: 2.4rem;
   font-size: clamp(2.4rem, 10vw, 5rem);
   font-weight: 800;
   line-height: 1;
@@ -1830,6 +2081,7 @@ section {
 .debt b {
   display: block;
   font-family: var(--mono);
+  font-size: 2.2rem;
   font-size: clamp(2.2rem, 9vw, 3.6rem);
   font-weight: 600;
   line-height: 1;
@@ -1860,6 +2112,7 @@ section {
   padding: 4px 0 16px;
   border-bottom: 1px solid var(--rule);
   font-family: var(--serif);
+  font-size: 1.5rem;
   font-size: clamp(1.5rem, 5vw, 2.1rem);
   line-height: 1.2;
 }
@@ -1899,6 +2152,7 @@ section {
   display: block;
   margin-bottom: 14px;
   font-stretch: 75%;
+  font-size: 4.5rem;
   font-size: clamp(4.5rem, 14vw, 7rem);
   font-weight: 800;
   line-height: 0.85;
@@ -1940,8 +2194,10 @@ section {
 }
 
 .signature {
+  margin-top: 40px;
   margin-top: clamp(40px, 7vw, 72px);
   font-stretch: 75%;
+  font-size: 2.2rem;
   font-size: clamp(2.2rem, 8vw, 4.4rem);
   font-weight: 800;
   line-height: 1;
@@ -2001,6 +2257,7 @@ section {
 
 .checkout {
   align-items: center;
+  margin-top: 48px;
   margin-top: clamp(48px, 8vw, 88px);
 }
 
@@ -2030,6 +2287,7 @@ section {
 }
 
 .bridge {
+  margin-bottom: 48px;
   margin-bottom: clamp(48px, 8vw, 80px);
 }
 
@@ -2052,6 +2310,7 @@ section {
 /* L'objection, dite avec les mots du visiteur, en grand */
 .acc__said {
   font-family: var(--serif);
+  font-size: 1.5rem;
   font-size: clamp(1.5rem, 5vw, 2.2rem);
   font-style: italic;
   line-height: 1.15;
@@ -2154,7 +2413,8 @@ section {
   }
 
   .compare thead th {
-    font-size: 0.62rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -2172,6 +2432,7 @@ section {
   padding: 16px 0;
   border-bottom: 1px solid var(--rule);
   font-stretch: 75%;
+  font-size: 1.3rem;
   font-size: clamp(1.3rem, 4.6vw, 2rem);
   font-weight: 800;
   line-height: 1.1;
@@ -2203,6 +2464,7 @@ section {
 .guarantee {
   display: grid;
   grid-template-columns: 240px 1fr;
+  gap: 32px;
   gap: clamp(32px, 6vw, 80px);
   align-items: start;
 }
@@ -2267,6 +2529,7 @@ section {
 
 .facts dt {
   font-stretch: 75%;
+  font-size: 2rem;
   font-size: clamp(2rem, 6vw, 2.8rem);
   font-weight: 800;
   line-height: 1;
@@ -2332,6 +2595,7 @@ section {
 .final__price {
   margin: 4px 0 8px;
   font-stretch: 75%;
+  font-size: 3.6rem;
   font-size: clamp(3.6rem, 16vw, 6rem);
   font-weight: 800;
   line-height: 0.9;
@@ -2348,8 +2612,10 @@ section {
 
 /* ---------- S22 · Le choix ---------- */
 .question-intro {
+  margin-top: 48px;
   margin-top: clamp(48px, 8vw, 88px);
   font-family: var(--serif);
+  font-size: 1.6rem;
   font-size: clamp(1.6rem, 5vw, 2.4rem);
   line-height: 1.2;
 }
@@ -2368,6 +2634,7 @@ section {
   padding: 18px 0;
   border-bottom: 1px solid var(--rule);
   font-stretch: 75%;
+  font-size: 1.5rem;
   font-size: clamp(1.5rem, 5.4vw, 2.6rem);
   font-weight: 800;
   line-height: 1.05;
@@ -2454,11 +2721,13 @@ section {
 }
 
 .legal {
+  padding: 40px 0 var(--section);
   padding: clamp(40px, 8vw, 88px) 0 var(--section);
 }
 
 .legal h1 {
   margin: 12px 0 20px;
+  font-size: 2.4rem;
   font-size: clamp(2.4rem, 10vw, 4.4rem);
 }
 
@@ -2466,6 +2735,7 @@ section {
   margin: 44px 0 14px;
   padding-top: 14px;
   border-top: 1px solid var(--rule-strong);
+  font-size: 1.45rem;
   font-size: clamp(1.45rem, 5vw, 1.9rem);
 }
 
@@ -2574,6 +2844,10 @@ section {
 
 html.has-intro .splash {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 100;
   display: flex;
@@ -2824,6 +3098,16 @@ html.motion .slip.is-in .slip__blank::after {
   animation: caret 1.1s steps(1) 2.1s infinite;
 }
 
+/* Remplie au toucher : la coche tombe comme les autres */
+html.motion .slip.is-filled .slip__blank::before {
+  animation: tick-draw 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tick-draw {
+  from { opacity: 0; transform: rotate(45deg) scale(2); }
+  to { opacity: 1; transform: rotate(45deg); }
+}
+
 @keyframes tick {
   from { opacity: 0; transform: scale(2); }
   to { opacity: 1; transform: none; }
@@ -2875,6 +3159,10 @@ html.motion .btn {
 html.motion .btn::after {
   content: "";
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
   transform: translateX(-120%);
@@ -2958,6 +3246,7 @@ html:not(.motion) .ticker__track {
 
 .exit h2 {
   margin: 8px 0 12px;
+  font-size: 2rem;
   font-size: clamp(2rem, 8vw, 2.6rem);
 }
 

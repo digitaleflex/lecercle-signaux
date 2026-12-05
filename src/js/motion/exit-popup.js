@@ -31,7 +31,8 @@ Cercle.define("exit-popup", function (config) {
     dialog.close();
   }
 
-  Cercle.util.$$(".js-cta").forEach(function (link) {
+  // Bouton d'achat ou ligne du bordereau : il s'est engagé, on ne le dérange plus
+  Cercle.util.$$(".js-cta, .slip__cta").forEach(function (link) {
     link.addEventListener("click", function () {
       done = true; // il a déjà cliqué pour acheter : on ne le dérange plus
       if (dialog.open) close();
